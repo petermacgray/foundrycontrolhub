@@ -1,0 +1,12 @@
+html.light body{background:#f2f4f6;color:#1b2631}html.light header{background:#fff;border-bottom:1px solid #d6dce2}
+html.light h1{color:var(--accent,#d9531e)}
+html.light button,html.light select,html.light input,html.light .btn{background:#fff;color:#1b2631;border-color:#c9d1d9}
+html.light button:hover,html.light .btn:hover{border-color:var(--accent,#d9531e)}
+html.light button.on{background:var(--accent,#d9531e);color:#fff;border-color:var(--accent,#d9531e)}
+html.light .card{background:#fff;border:1px solid #d6dce2}
+html.light td,html.light th{border-bottom-color:#e1e6eb}html.light th{background:#e8edf2;color:#2f3d4a}
+html.light small{color:#5a6876}html.light .bar{background:var(--accent,#d9531e)}
+html.light .card span[style*="background"],html.light .card td span[style*="background"]{color:#fff}
+html.light a[style*="color:#fb923c"]{color:var(--accent,#d9531e)!important}
+html.light #warn{color:#c0392b}
+html.light #board{background:#fff;border:1px solid #d6dce2}

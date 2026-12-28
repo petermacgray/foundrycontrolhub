@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MeltConnect – Suivi de développement produit</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0;
+    --accent: #f97316; --accent-dark: #ea580c; --ok: #16a34a; --warn: #d97706; --bad: #dc2626; --blue: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header.top { background: #0f172a; color: #fff; padding: 12px 24px 8px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; max-width: 1320px; margin: 0 auto; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: .5px; }
+  .logo .dot { width: 13px; height: 13px; border-radius: 50%; background: var(--accent); display: inline-block; box-shadow: 0 0 0 4px rgba(249,115,22,.25); }
+  .top-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  select.proj-sel { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 7px 10px; font-size: .82rem; max-width: 230px; }
+  .lang-switch { display: flex; border: 1px solid #475569; border-radius: 8px; overflow: hidden; }
+  .lang-switch button { background: transparent; color: #cbd5e1; border: none; padding: 7px 13px; cursor: pointer; font-weight: 600; font-size: .82rem; }
+  .lang-switch button.active { background: var(--accent); color: #fff; }
+  .btn { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 7px 12px; cursor: pointer; font-size: .8rem; font-weight: 600; }
+  .btn:hover { background: #334155; }
+  .btn.primary { background: var(--accent); border-color: var(--accent-dark); color: #fff; }
+  .btn.danger { background: transparent; border-color: #7f1d1d; color: #fca5a5; }
+  nav.subnav { max-width: 1320px; margin: 8px auto 0; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  nav.subnav a { color: #cbd5e1; text-decoration: none; font-size: .76rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; border: 1px solid #334155; white-space: nowrap; }
+  nav.subnav a:hover { background: #1e293b; color: #fff; border-color: var(--accent); }
+  main { max-width: 1320px; margin: 0 auto; padding: 20px 20px 60px; }
+  section { margin-bottom: 32px; scroll-margin-top: 150px; }
+  h2 { font-size: 1.12rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h2 .bar { width: 5px; height: 22px; background: var(--accent); border-radius: 3px; display: inline-block; }
+  h3 { font-size: .9rem; margin: 14px 0 8px; color: #334155; }
+  .hint { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 10px; padding: 9px 14px; font-size: .82rem; margin-bottom: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .kpi .lab { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; }
+  .kpi .val { font-size: 1.55rem; font-weight: 800; margin-top: 3px; }
+  .kpi .sub { font-size: .74rem; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .grid2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  .conf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 14px; }
+  .conf-grid label { font-size: .74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; display: block; margin-bottom: 3px; }
+  .conf-grid input, .conf-grid textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: .86rem; }
+  .conf-grid textarea { resize: vertical; }
+  .conf-full { grid-column: 1 / -1; }
+  .meta-list { list-style: none; }
+  .meta-list li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: .86rem; }
+  .meta-list li:last-child { border-bottom: none; }
+  .meta-list .k { color: var(--muted); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  th { text-align: left; background: #f1f5f9; padding: 8px 8px; border-bottom: 2px solid var(--line); font-size: .72rem; text-transform: uppercase; letter-spacing: .4px; color: #334155; white-space: nowrap; }
+  td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:hover td { background: #fafbfc; }
+  tr.sel td { background: #fff7ed; }
+  .table-wrap { overflow-x: auto; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+  .badge.ok { background: #dcfce7; color: var(--ok); }
+  .badge.warn { background: #fef3c7; color: var(--warn); }
+  .badge.bad { background: #fee2e2; color: var(--bad); }
+  .badge.info { background: #e0e7ff; color: #4f46e5; }
+  .badge.neutral { background: #f1f5f9; color: #475569; }
+  .badge.orange { background: #ffedd5; color: var(--accent-dark); }
+  .cell-bad { color: var(--bad); font-weight: 700; }
+  .cell-ok { color: var(--ok); font-weight: 700; }
+  .prog { background: #e2e8f0; border-radius: 999px; height: 8px; width: 100px; display: inline-block; vertical-align: middle; overflow: hidden; }
+  .prog > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .cellinp { border: 1px solid transparent; background: transparent; font: inherit; font-size: .84rem; width: 100%; min-width: 54px; padding: 3px 5px; border-radius: 5px; color: inherit; }
+  .cellinp:hover { border-color: var(--line); background: #fff; }
+  .cellinp:focus { border-color: var(--accent); background: #fff; outline: none; }
+  select.cellinp { cursor: pointer; }
+  .del { background: transparent; border: 1px solid var(--line); color: var(--bad); border-radius: 6px; padding: 2px 8px; cursor: pointer; font-weight: 700; font-size: .78rem; }
+  .del:hover { background: #fee2e2; }
+  .addrow { margin-top: 10px; background: #f8fafc; border: 1px dashed var(--line); color: #334155; border-radius: 8px; padding: 6px 14px; cursor: pointer; font-size: .8rem; font-weight: 600; }
+  .addrow:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .gantt { font-size: .83rem; }
+  .g-head, .g-row { display: grid; grid-template-columns: 230px 1fr; gap: 12px; align-items: center; }
+  .g-head .g-track { font-size: .7rem; color: var(--muted); display: flex; }
+  .g-head .g-track span { flex: 1; }
+  .g-track { position: relative; height: 25px; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/10 - 1px), #eef2f7 calc(100%/10 - 1px), #eef2f7 calc(100%/10)); border-radius: 4px; }
+  .g-bar { position: absolute; top: 6px; height: 13px; border-radius: 6px; min-width: 5px; }
+  .g-bar.done { background: var(--ok); }
+  .g-bar.prog { background: var(--accent); }
+  .g-bar.todo { background: #94a3b8; }
+  .g-bar.late { background: var(--bad); }
+  .g-bar.st { background: repeating-linear-gradient(45deg, #2563eb 0 6px, #93c5fd 6px 12px); }
+  .g-ms { position: absolute; top: 4px; width: 16px; height: 16px; transform: rotate(45deg); border-radius: 3px; }
+  .g-ms.done { background: var(--ok); }
+  .g-ms.todo { background: #cbd5e1; border: 1px solid #94a3b8; }
+  .g-today { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--bad); }
+  .journal { list-style: none; }
+  .journal li { position: relative; padding: 0 0 16px 26px; border-left: 2px solid var(--line); margin-left: 8px; }
+  .journal li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .journal li::before { content: ""; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--accent); }
+  .j-date { font-weight: 800; font-size: .84rem; }
+  .j-text { font-size: .9rem; color: #1e293b; white-space: pre-wrap; }
+  .j-author { font-size: .75rem; color: var(--muted); }
+  form.add-entry { display: grid; grid-template-columns: 140px 1fr 170px; gap: 10px; margin-top: 8px; }
+  form.add-entry textarea { grid-column: 1 / -1; }
+  form.add-entry input, form.add-entry textarea, form.add-entry select { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: .86rem; }
+  form.add-entry .btn-primary { grid-column: 3; justify-self: end; background: var(--accent); border-color: var(--accent-dark); color: #fff; padding: 9px 18px; }
+  .chart-note { font-size: .77rem; color: var(--muted); margin-top: 8px; }
+  .footer-note { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 28px; }
+  .chip { display: inline-block; background: #f1f5f9; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; font-size: .78rem; font-weight: 600; color: #334155; margin: 3px 4px 3px 0; }
+  .legend { display: flex; gap: 13px; flex-wrap: wrap; font-size: .77rem; color: var(--muted); margin: 4px 0 2px; }
+  .legend .sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .legend .sq { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+  .d-steps { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+  .d-step { flex: 1; min-width: 86px; text-align: center; border: 1px solid var(--line); border-radius: 10px; padding: 7px 5px; font-size: .7rem; font-weight: 700; color: var(--muted); background: #f8fafc; }
+  .d-step.done { border-color: #bbf7d0; background: #f0fdf4; color: var(--ok); }
+  .d-step.now { border-color: var(--accent); background: #fff7ed; color: var(--accent-dark); box-shadow: 0 0 0 2px rgba(249,115,22,.2); }
+  .ishikawa { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+  .ish-col { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: #f8fafc; }
+  .ish-col.root { border-color: #fecaca; background: #fef2f2; }
+  .ish-col h4 { font-size: .76rem; color: #334155; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .3px; display: flex; justify-content: space-between; align-items: center; }
+  .ish-col.root h4 { color: var(--bad); }
+  .ish-item { font-size: .78rem; padding: 3px 0; display: flex; gap: 6px; align-items: center; }
+  .ish-item .rc { color: var(--bad); font-weight: 700; }
+  textarea.prompt-box { width: 100%; min-height: 170px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-family: ui-monospace, Consolas, monospace; font-size: .76rem; background: #f8fafc; color: #1e293b; }
+  .empty { color: var(--muted); font-style: italic; font-size: .85rem; padding: 10px 0; }
+  @media print {
+    header.top { position: static; }
+    .top-actions, form.add-entry, select.cellinp, .del, .addrow, nav.subnav, .hint { display: none !important; }
+    body { background: #fff; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topbar">
+    <div class="logo"><span class="dot"></span>MeltConnect</div>
+    <div class="top-actions">
+      <select class="proj-sel" id="projSel" onchange="switchProject(this.value)"></select>
+      <button class="btn" id="btnNew" onclick="newProject()"></button>
+      <button class="btn" id="btnExport" onclick="exportProject()"></button>
+      <button class="btn" id="btnImport" onclick="document.getElementById('importFile').click()"></button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importProject(this)" />
+      <button class="btn danger" id="btnReset" onclick="resetProject()"></button>
+      <div class="lang-switch">
+        <button id="btn-fr" onclick="setLang('fr')">FR</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+        <button id="btn-de" onclick="setLang('de')">DE</button>
+      </div>
+      <button class="btn" id="btnPrint" onclick="try{window.print()}catch(e){alert(t('print_ko'))}"></button>
+    </div>
+  </div>
+  <nav class="subnav" id="subnav"></nav>
+</header>
+
+<main>
+  <div class="hint" data-i18n="hint"></div>
+
+  <!-- ======== CONFIG / SYNTHÈSE ======== -->
+  <section id="sec-summary">
+    <h2><span class="bar"></span><span data-i18n="sec_conf"></span></h2>
+    <div class="card" style="margin-bottom:14px">
+      <div class="conf-grid" id="confGrid"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <ul class="meta-list" id="metaList"></ul>
+        <div style="margin-top:12px" id="chips"></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="kpi_title" style="margin-top:0"></h3>
+        <div id="kpisMini"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== KPI ======== -->
+  <section id="sec-kpi">
+    <h2><span class="bar"></span><span data-i18n="sec_kpi"></span></h2>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <!-- ======== PLANNING ======== -->
+  <section id="sec-plan">
+    <h2><span class="bar"></span><span data-i18n="sec_plan"></span>
+      <span style="margin-left:auto;font-size:.75rem;font-weight:400;color:var(--muted)">
+        <span data-i18n="plan_total"></span> <input class="cellinp" style="width:44px" type="number" min="1" max="60" step="0.5" oninput="setNum('plan.total',this.value)" />
+        <span style="margin-left:10px" data-i18n="plan_today"></span> <input class="cellinp" style="width:44px" type="number" min="0" step="0.1" oninput="setNum('plan.today',this.value)" />
+      </span>
+    </h2>
+    <div class="card">
+      <div class="legend">
+        <span><span class="sq" style="background:var(--ok)"></span><span data-i18n="g_done"></span></span>
+        <span><span class="sq" style="background:var(--accent)"></span><span data-i18n="g_prog"></span></span>
+        <span><span class="sq" style="background:#94a3b8"></span><span data-i18n="g_todo"></span></span>
+        <span><span class="sq" style="background:linear-gradient(45deg,#2563eb 0 6px,#93c5fd 6px 12px)"></span><span data-i18n="g_sub"></span></span>
+        <span><span class="sq" style="background:#cbd5e1;transform:rotate(45deg)"></span><span data-i18n="g_milestone"></span></span>
+        <span><span style="display:inline-block;width:3px;height:14px;background:var(--bad);vertical-align:middle;margin-right:5px"></span><span data-i18n="g_today"></span></span>
+      </div>
+      <div class="gantt" id="gantt"></div>
+      <button class="addrow" onclick="addPlanOp()">+ <span data-i18n="add_op"></span></button>
+    </div>
+  </section>
+
+  <!-- ======== RÉSULTATS ======== -->
+  <section id="sec-results">
+    <h2><span class="bar"></span><span data-i18n="sec_results"></span></h2>
+    <div class="card">
+      <div class="legend">
+        <span><span class="sw" style="background:#2563eb"></span><span data-i18n="legend_rm"></span></span>
+        <span><span class="sw" style="background:#16a34a"></span><span data-i18n="legend_re"></span></span>
+        <span><span class="sw" style="background:#dc2626;opacity:.55"></span><span data-i18n="legend_target"></span></span>
+      </div>
+      <div id="chart"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 data-i18n="targets_title" style="margin-top:0"></h3>
+      <div class="conf-grid" id="targetsGrid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:12px"></div>
+      <div class="table-wrap">
+        <table>
+          <thead id="resultsHead"></thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+      <button class="addrow" onclick="addCampaign()">+ <span data-i18n="add_campaign"></span></button>
+    </div>
+  </section>
+
+  <!-- ======== SABLE ======== -->
+  <section id="sec-sand">
+    <h2><span class="bar"></span><span data-i18n="sec_sand"></span></h2>
+    <div class="card">
+      <div class="grid2">
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead id="sandHead"></thead>
+              <tbody id="sandBody"></tbody>
+            </table>
+          </div>
+          <button class="addrow" onclick="addSand()">+ <span data-i18n="add_sand"></span></button>
+        </div>
+        <div>
+          <h3 data-i18n="sand_top" style="margin-top:0"></h3>
+          <div id="sandActions"></div>
+          <button class="addrow" onclick="addSandAction()">+ <span data-i18n="add_sand_action"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== NUANCE & ANALYSE MÉTAL ======== -->
+  <section id="sec-grade">
+    <h2><span class="bar"></span><span data-i18n="sec_grade"></span></h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead id="gradeHead"></thead>
+          <tbody id="gradeBody"></tbody>
+        </table>
+      </div>
+      <button class="addrow" onclick="addGrade()">+ <span data-i18n="add_grade"></span></button>
+      <h3 data-i18n="metal_title"></h3>
+      <div id="metalChips"></div>
+      <button class="addrow" onclick="addMetalChip()">+ <span data-i18n="add_chip"></span></button>
+    </div>
+  </section>
+
+  <!-- ======== QUALITÉ ======== -->
+  <section id="sec-qual">
+    <h2><span class="bar"></span><span data-i18n="sec_qual"></span></h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead id="qualHead"></thead>
+          <tbody id="qualBody"></tbody>
+        </table>
+      </div>
+      <button class="addrow" onclick="addQual()">+ <span data-i18n="add_qual"></span></button>
+    </div>
+  </section>
+
+  <!-- ======== 8D / smartNC ======== -->
+  <section id="sec-8d">
+    <h2><span class="bar"></span><span data-i18n="sec_8d"></span>
+      <span style="margin-left:auto;font-size:.75rem;font-weight:400;color:var(--muted)">
+        <span data-i18n="d_current"></span>
+        <input class="cellinp" style="width:40px" type="number" min="0" max="8" step="1" oninput="setNum('dNow',this.value);render8d()" />
+      </span>
+    </h2>
+    <div class="card">
+      <div class="d-steps" id="dsteps"></div>
+      <h3 data-i18n="ish_title"></h3>
+      <div class="ishikawa" id="ishikawa"></div>
+      <h3 data-i18n="prompt_title"></h3>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:8px" data-i18n="prompt_note"></p>
+      <textarea class="prompt-box" id="promptBox" readonly></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" onclick="buildPrompt()" data-i18n="btn_prompt"></button>
+        <button class="btn" onclick="copyPrompt()" data-i18n="btn_copy"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== ACTIONS ======== -->
+  <section id="sec-actions">
+    <h2><span class="bar"></span><span data-i18n="sec_actions"></span></h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead id="actionsHead"></thead>
+          <tbody id="actionsBody"></tbody>
+        </table>
+      </div>
+      <button class="addrow" onclick="addAction()">+ <span data-i18n="add_action"></span></button>
+    </div>
+  </section>
+
+  <!-- ======== JOURNAL ======== -->
+  <section id="sec-journal">
+    <h2><span class="bar"></span><span data-i18n="sec_journal"></span></h2>
+    <div class="card">
+      <ul class="journal" id="journal"></ul>
+      <form class="add-entry" id="addForm" onsubmit="return addEntry(event)">
+        <input type="date" id="f_date" required />
+        <select id="f_type"></select>
+        <input type="text" id="f_author" data-i18n-placeholder="ph_author" required />
+        <textarea id="f_text" rows="2" data-i18n-placeholder="ph_text" required></textarea>
+        <button type="submit" class="btn btn-primary" data-i18n="btn_add"></button>
+      </form>
+    </div>
+  </section>
+
+  <p class="footer-note" data-i18n="footer"></p>
+</main>
+
+<script>
+/* ================= I18N (interface uniquement) ================= */
+const LANGS = ["fr", "en", "de"];
+let lang = "fr";
+try { lang = localStorage.getItem("mc_lang") || "fr"; } catch (e) {}
+
+const T = {
+  hint: { fr: "✔ Service configurable : toutes les données sont modifiables directement à l'écran (cliquez sur une valeur). Sauvegarde automatique dans ce navigateur, multi-projets via le sélecteur en haut, export/import JSON pour partager ou présenter au client.", en: "✔ Configurable service: all data can be edited directly on screen (click a value). Autosaved in this browser, multi-project via the top selector, JSON export/import to share or present to the customer.", de: "✔ Konfigurierbarer Service: alle Daten sind direkt auf dem Bildschirm editierbar (auf einen Wert klicken). Automatisch in diesem Browser gespeichert, Multi-Projekt über die Auswahl oben, JSON-Export/Import zum Teilen oder für die Kundenpräsentation." },
+  btn_new: { fr: "Nouveau projet", en: "New project", de: "Neues Projekt" },
+  btn_export: { fr: "Exporter JSON", en: "Export JSON", de: "JSON exportieren" },
+  btn_import: { fr: "Importer JSON", en: "Import JSON", de: "JSON importieren" },
+  btn_reset: { fr: "Réinitialiser", en: "Reset", de: "Zurücksetzen" },
+  btn_print: { fr: "Imprimer / PDF", en: "Print / PDF", de: "Drucken / PDF" },
+  print_ko: { fr: "Impression indisponible dans cet aperçu, utilisez le téléchargement.", en: "Printing unavailable in this preview, use the download.", de: "Drucken in dieser Vorschau nicht möglich, bitte Download nutzen." },
+  nav_conf: { fr: "Projet", en: "Project", de: "Projekt" },
+  nav_kpi: { fr: "Indicateurs", en: "Indicators", de: "Kennzahlen" },
+  nav_plan: { fr: "Planning", en: "Schedule", de: "Terminplan" },
+  nav_results: { fr: "Résultats", en: "Results", de: "Ergebnisse" },
+  nav_sand: { fr: "Sable", en: "Sand", de: "Sand" },
+  nav_grade: { fr: "Nuance & métal", en: "Grade & metal", de: "Güte & Metall" },
+  nav_qual: { fr: "Qualité", en: "Quality", de: "Qualität" },
+  nav_8d: { fr: "Analyse 8D", en: "8D analysis", de: "8D-Analyse" },
+  nav_actions: { fr: "Actions", en: "Actions", de: "Maßnahmen" },
+  nav_journal: { fr: "Journal", en: "Log", de: "Journal" },
+  sec_conf: { fr: "Configuration du projet", en: "Project configuration", de: "Projektkonfiguration" },
+  sec_kpi: { fr: "Indicateurs clés", en: "Key indicators", de: "Kennzahlen" },
+  sec_plan: { fr: "Planning du développement", en: "Development schedule", de: "Entwicklungsterminplan" },
+  sec_results: { fr: "Résultats d'essais et évolution", en: "Test results and trend", de: "Versuchsergebnisse und Verlauf" },
+  sec_sand: { fr: "Suivi du circuit sable", en: "Sand circuit monitoring", de: "Sandkreis-Überwachung" },
+  sec_grade: { fr: "Nuances & analyse métal", en: "Grades & metal analysis", de: "Güten & Metallanalyse" },
+  sec_qual: { fr: "Qualité produit & exigences client", en: "Product quality & customer requirements", de: "Produktqualität & Kundenanforderungen" },
+  sec_8d: { fr: "Analyse de la non-conformité – 8D (smartNC / gpt8d.com)", en: "Non-conformity analysis – 8D (smartNC / gpt8d.com)", de: "Nichtkonformitätsanalyse – 8D (smartNC / gpt8d.com)" },
+  sec_actions: { fr: "Plan d'actions", en: "Action plan", de: "Maßnahmenplan" },
+  sec_journal: { fr: "Journal quotidien", en: "Daily log", de: "Tagesjournal" },
+  kpi_title: { fr: "Revue du projet", en: "Project review", de: "Projektreview" },
+  conf_project: { fr: "Référence projet", en: "Project reference", de: "Projektreferenz" },
+  conf_name: { fr: "Nom du produit / de la pièce", en: "Product / part name", de: "Produkt- / Teilename" },
+  conf_customer: { fr: "Client", en: "Customer", de: "Kunde" },
+  conf_owner: { fr: "Responsable projet", en: "Project lead", de: "Projektleiter" },
+  conf_grade: { fr: "Nuance (ex : G42CrMo4)", en: "Grade (e.g. G42CrMo4)", de: "Güte (z. B. G42CrMo4)" },
+  conf_process: { fr: "Procédé de coulée", en: "Casting process", de: "Gießverfahren" },
+  conf_treatment: { fr: "Traitement thermique", en: "Heat treatment", de: "Wärmebehandlung" },
+  conf_owner2: { fr: "Auteur du suivi", en: "Tracking author", de: "Verfolgungsautor" },
+  conf_start: { fr: "Lancement", en: "Start date", de: "Projektstart" },
+  conf_review: { fr: "Revue client", en: "Customer review", de: "Kundenreview" },
+  conf_status: { fr: "Statut global", en: "Overall status", de: "Gesamtstatus" },
+  conf_risk: { fr: "Niveau de risque", en: "Risk level", de: "Risikoniveau" },
+  conf_problem: { fr: "Problème constaté", en: "Problem statement", de: "Problembeschreibung" },
+  conf_root: { fr: "Cause(s) probable(s)", en: "Likely cause(s)", de: "Wahrscheinliche Ursache(n)" },
+  conf_next: { fr: "Prochaine étape", en: "Next step", de: "Nächster Schritt" },
+  meta_phase: { fr: "Phase", en: "Phase", de: "Phase" },
+  meta_problem: { fr: "Problème", en: "Problem", de: "Problem" },
+  meta_root: { fr: "Cause", en: "Cause", de: "Ursache" },
+  meta_next: { fr: "Prochaine étape", en: "Next step", de: "Nächster Schritt" },
+  kpi_pass: { fr: "Conformité dernière campagne", en: "Conformity last campaign", de: "Konformität letzte Kampagne" },
+  kpi_open: { fr: "Actions ouvertes", en: "Open actions", de: "Offene Maßnahmen" },
+  kpi_late: { fr: "Actions en retard", en: "Overdue actions", de: "Überfällige Maßnahmen" },
+  kpi_sand: { fr: "Dérives sable", en: "Sand drifts", de: "Sandabweichungen" },
+  kpi_update: { fr: "Dernière entrée journal", en: "Last journal entry", de: "Letzter Journaleintrag" },
+  kpi_all: { fr: "sur critères mécaniques", en: "of mechanical criteria", de: "von mechanischen Kriterien" },
+  plan_total: { fr: "Semaines :", en: "Weeks:", de: "Wochen:" },
+  plan_today: { fr: "Semaine actuelle :", en: "Current week:", de: "Aktuelle Woche:" },
+  g_done: { fr: "Terminé", en: "Completed", de: "Abgeschlossen" },
+  g_prog: { fr: "En cours", en: "In progress", de: "In Arbeit" },
+  g_todo: { fr: "Planifié", en: "Planned", de: "Geplant" },
+  g_sub: { fr: "Sous-traitance", en: "Subcontracted", de: "Fremdvergeben" },
+  g_milestone: { fr: "Jalon", en: "Milestone", de: "Meilenstein" },
+  g_today: { fr: "Aujourd'hui", en: "Today", de: "Heute" },
+  add_op: { fr: "Opération / jalon", en: "Operation / milestone", de: "Vorgang / Meilenstein" },
+  th_op: { fr: "Opération", en: "Operation", de: "Vorgang" },
+  th_owner: { fr: "Pilote", en: "Owner", de: "Verantwortlich" },
+  th_start: { fr: "Début (sem.)", en: "Start (wk)", de: "Start (Wo.)" },
+  th_dur: { fr: "Durée (sem.)", en: "Duration (wk)", de: "Dauer (Wo.)" },
+  th_type: { fr: "Type", en: "Type", de: "Typ" },
+  th_astatus: { fr: "Statut", en: "Status", de: "Status" },
+  op_type_op: { fr: "Opération", en: "Operation", de: "Vorgang" },
+  op_type_ms: { fr: "Jalon", en: "Milestone", de: "Meilenstein" },
+  a_done: { fr: "Terminé", en: "Done", de: "Abgeschlossen" },
+  a_prog: { fr: "En cours", en: "In progress", de: "In Arbeit" },
+  a_late: { fr: "En retard", en: "Late", de: "Verspätet" },
+  a_todo: { fr: "À venir", en: "To do", de: "Offen" },
+  targets_title: { fr: "Objectifs client (modifiables)", en: "Customer targets (editable)", de: "Kundenziele (editierbar)" },
+  th_campaign: { fr: "Campagne", en: "Campaign", de: "Kampagne" },
+  th_date: { fr: "Date", en: "Date", de: "Datum" },
+  th_batch: { fr: "Coulée / lot", en: "Heat / batch", de: "Schmelze / Charge" },
+  th_cycle: { fr: "Cycle de traitement thermique", en: "Heat treatment cycle", de: "Wärmebehandlungszyklus" },
+  th_rm: { fr: "Rm min (MPa)", en: "UTS min (MPa)", de: "Rm min (MPa)" },
+  th_re: { fr: "Re min (MPa)", en: "YS min (MPa)", de: "Re min (MPa)" },
+  th_a: { fr: "A min (%)", en: "El min (%)", de: "A min (%)" },
+  th_kv: { fr: "KV min (J)", en: "KV min (J)", de: "KV min (J)" },
+  th_hb: { fr: "Dureté (HB)", en: "Hardness (HB)", de: "Härte (HB)" },
+  th_hbmin: { fr: "HB min", en: "HB min", de: "HB min" },
+  th_hbmax: { fr: "HB max", en: "HB max", de: "HB max" },
+  th_val_rm: { fr: "Rm (MPa)", en: "UTS (MPa)", de: "Rm (MPa)" },
+  th_val_re: { fr: "Re (MPa)", en: "YS (MPa)", de: "Re (MPa)" },
+  th_val_a: { fr: "A (%)", en: "El. (%)", de: "A (%)" },
+  th_val_kv: { fr: "KV (J)", en: "KV (J)", de: "KV (J)" },
+  th_status: { fr: "Statut", en: "Status", de: "Status" },
+  st_pass: { fr: "Conforme", en: "Pass", de: "Konform" },
+  st_partial: { fr: "Partiel", en: "Partial", de: "Teilweise" },
+  st_fail: { fr: "Non conforme", en: "Fail", de: "Nicht konform" },
+  add_campaign: { fr: "Campagne d'essais", en: "Test campaign", de: "Versuchskampagne" },
+  legend_rm: { fr: "Rm – résistance à la traction (MPa)", en: "UTS – ultimate tensile strength (MPa)", de: "Rm – Zugfestigkeit (MPa)" },
+  legend_re: { fr: "Re – limite d'élasticité (MPa)", en: "YS – yield strength (MPa)", de: "Re – Streckgrenze (MPa)" },
+  legend_target: { fr: "Objectif minimal", en: "Minimum target", de: "Mindestziel" },
+  th_sand_param: { fr: "Paramètre", en: "Parameter", de: "Parameter" },
+  th_sand_val: { fr: "Valeur", en: "Value", de: "Wert" },
+  th_sand_unit: { fr: "Unité", en: "Unit", de: "Einheit" },
+  th_sand_min: { fr: "Min", en: "Min", de: "Min" },
+  th_sand_max: { fr: "Max", en: "Max", de: "Max" },
+  sand_high: { fr: "Haut", en: "High", de: "Hoch" },
+  sand_low: { fr: "Bas", en: "Low", de: "Tief" },
+  sand_ok: { fr: "Cible", en: "Target", de: "Ziel" },
+  sand_top: { fr: "Top actions sable", en: "Top sand actions", de: "Top-Sandmaßnahmen" },
+  add_sand: { fr: "Paramètre sable", en: "Sand parameter", de: "Sandparameter" },
+  add_sand_action: { fr: "Action sable", en: "Sand action", de: "Sandmaßnahme" },
+  th_grade: { fr: "Nuance", en: "Grade", de: "Güte" },
+  th_family: { fr: "Famille", en: "Family", de: "Familie" },
+  th_rp: { fr: "Rp (MPa)", en: "YS (MPa)", de: "Rp (MPa)" },
+  th_val_rm2: { fr: "Rm (MPa)", en: "UTS (MPa)", de: "Rm (MPa)" },
+  th_cost: { fr: "Coût (€/kg)", en: "Cost (€/kg)", de: "Kosten (€/kg)" },
+  th_sel: { fr: "Retenue", en: "Selected", de: "Ausgewählt" },
+  add_grade: { fr: "Nuance", en: "Grade", de: "Güte" },
+  metal_title: { fr: "Analyse métal (OES / gaz / micrographie)", en: "Metal analysis (OES / gas / metallography)", de: "Metallanalyse (OES / Gas / Metallografie)" },
+  add_chip: { fr: "Résultat d'analyse", en: "Analysis result", de: "Analyseergebnis" },
+  th_ref: { fr: "Exigence / référentiel", en: "Requirement / referential", de: "Anforderung / Referenz" },
+  q_ok: { fr: "Conforme", en: "Conforming", de: "Konform" },
+  q_ecart: { fr: "Écart ouvert", en: "Open gap", de: "Offene Abweichung" },
+  q_plan: { fr: "À planifier", en: "To be scheduled", de: "Zu planen" },
+  q_prog: { fr: "En cours", en: "In progress", de: "In Arbeit" },
+  q_todo: { fr: "À venir", en: "Pending", de: "Offen" },
+  add_qual: { fr: "Exigence", en: "Requirement", de: "Anforderung" },
+  d1: { fr: "D1 · Équipe", en: "D1 · Team", de: "D1 · Team" },
+  d2: { fr: "D2 · Problème", en: "D2 · Problem", de: "D2 · Problem" },
+  d3: { fr: "D3 · Confinement", en: "D3 · Containment", de: "D3 · Eingrenzung" },
+  d4: { fr: "D4 · Causes", en: "D4 · Root cause", de: "D4 · Ursache" },
+  d5: { fr: "D5 · Actions", en: "D5 · Actions", de: "D5 · Maßnahmen" },
+  d6: { fr: "D6 · Validation", en: "D6 · Validation", de: "D6 · Validierung" },
+  d7: { fr: "D7 · Prévention", en: "D7 · Prevention", de: "D7 · Prävention" },
+  d8: { fr: "D8 · Clôture", en: "D8 · Closure", de: "D8 · Abschluss" },
+  d_current: { fr: "Étape 8D courante (0–8) :", en: "Current 8D step (0–8):", de: "Aktueller 8D-Schritt (0–8):" },
+  ish_title: { fr: "Ishikawa 5M – causes identifiées", en: "Ishikawa 5M – identified causes", de: "Ishikawa 5M – identifizierte Ursachen" },
+  ish_mat: { fr: "Matière", en: "Material", de: "Material" },
+  ish_mil: { fr: "Milieu", en: "Environment", de: "Umgebung" },
+  ish_met: { fr: "Méthode", en: "Method", de: "Methode" },
+  ish_mac: { fr: "Machine", en: "Machine", de: "Maschine" },
+  ish_moi: { fr: "Main-d'œuvre", en: "Manpower", de: "Mensch" },
+  ish_root: { fr: "Cause principale", en: "Root cause", de: "Hauptursache" },
+  add_ish: { fr: "Cause", en: "Cause", de: "Ursache" },
+  prompt_title: { fr: "Générateur de prompt smartNC", en: "smartNC prompt generator", de: "smartNC-Promptgenerator" },
+  prompt_note: { fr: "Prompt technique structuré construit à partir des données de ce projet, à coller dans l'assistant IA de votre choix (méthode gpt8d.com / smartNC). Généré localement.", en: "Structured technical prompt built from this project's data, to paste into the AI assistant of your choice (gpt8d.com / smartNC method). Generated locally.", de: "Strukturierter technischer Prompt aus den Projektdaten, zum Einfügen in den KI-Assistenten Ihrer Wahl (Methode gpt8d.com / smartNC). Lokal erzeugt." },
+  btn_prompt: { fr: "Générer le prompt", en: "Generate prompt", de: "Prompt erzeugen" },
+  btn_copy: { fr: "Copier le prompt", en: "Copy prompt", de: "Prompt kopieren" },
+  copied: { fr: "Prompt copié dans le presse-papiers.", en: "Prompt copied to clipboard.", de: "Prompt in die Zwischenablage kopiert." },
+  copy_ko: { fr: "Copie impossible dans cet aperçu, sélectionnez le texte manuellement.", en: "Copy unavailable in this preview, select the text manually.", de: "Kopieren in dieser Vorschau nicht möglich, Text bitte manuell markieren." },
+  th_id: { fr: "N°", en: "No.", de: "Nr." },
+  th_action: { fr: "Action", en: "Action", de: "Maßnahme" },
+  th_prio: { fr: "Prio", en: "Priority", de: "Prio" },
+  th_due: { fr: "Échéance", en: "Due date", de: "Termin" },
+  th_progress: { fr: "Avancement (%)", en: "Progress (%)", de: "Fortschritt (%)" },
+  add_action: { fr: "Action", en: "Action", de: "Maßnahme" },
+  ph_author: { fr: "Auteur…", en: "Author…", de: "Autor…" },
+  ph_text: { fr: "Note du jour : résultat, décision, point de blocage…", en: "Today's note: result, decision, blocking point…", de: "Tagesnotiz: Ergebnis, Entscheidung, Blocker…" },
+  btn_add: { fr: "Ajouter au journal", en: "Add to log", de: "Zum Journal hinzufügen" },
+  jt_test: { fr: "Essai", en: "Test", de: "Versuch" },
+  jt_decision: { fr: "Décision", en: "Decision", de: "Entscheidung" },
+  jt_info: { fr: "Information", en: "Info", de: "Information" },
+  jt_risk: { fr: "Risque / blocage", en: "Risk / blocker", de: "Risiko / Blocker" },
+  confirm_reset: { fr: "Réinitialiser ce projet avec les données de démonstration ?", en: "Reset this project with demo data?", de: "Dieses Projekt mit Demodaten zurücksetzen?" },
+  new_name: { fr: "Nom du nouveau projet :", en: "New project name:", de: "Name des neuen Projekts:" },
+  footer: { fr: "MeltConnect – service de suivi de développement pour aciers moulés en sable à vert, four à induction, normalisation / trempe eau / revenu. Données sauvegardées localement, exportables en JSON pour le client.", en: "MeltConnect – development tracking service for cast steels in green sand, induction furnace, normalizing / water quench / tempering. Data saved locally, exportable as JSON for the customer.", de: "MeltConnect – Entwicklungs-Verfolgungsservice für Stahlguss in Grünsand, Induktionsofen, Normalglühen / Wasserabschrecken / Anlassen. Daten lokal gespeichert, als JSON exportierbar." }
+};
+function t(k) { return (T[k] && T[k][lang]) || T[k].fr || k; }
+
+/* ================= MODÈLE DE DONNÉES / DÉMO ================= */
+function defaultProject() {
+  return {
+    name: "DEV-2026-07 – Bras de suspension",
+    meta: {
+      project: "DEV-2026-07",
+      product: "Bras de suspension moulé",
+      customer: "Client project (confidentiel)",
+      owner: "Nicolas M.",
+      grade: "G42CrMo4 +QT",
+      process: "Acier moulé, sable à vert, four à induction",
+      treatment: "Normalisation 880 °C / trempe eau 860 °C / revenu",
+      start: "2026-10-01",
+      review: "2026-11-20",
+      status: "En cours – criticité maîtrisée",
+      risk: "Moyen",
+      problem: "Caractéristiques mécaniques (Rm, Re, dureté) non atteintes après trempe eau et revenu sur les premières coulées.",
+      root: "Température de revenu trop élevée (chute de dureté) + hétérogénéité de refroidissement à la trempe eau.",
+      next: "Validation C6 (revenu 545 °C) sur 3 coulées + résilience KV, puis revue client."
+    },
+    targets: { rm: 950, re: 800, a: 12, kv: 27, hbMin: 300, hbMax: 330 },
+    campaigns: [
+      { id: "C1", date: "2026-10-05", batch: "LOT-2418", cycle: "Normalisation 880 °C, trempe eau 860 °C, revenu 620 °C", rm: 824, re: 641, a: 15.1, kv: 52, hb: 265 },
+      { id: "C2", date: "2026-10-12", batch: "LOT-2421", cycle: "Trempe eau 860 °C, revenu 600 °C", rm: 852, re: 673, a: 14.6, kv: 48, hb: 272 },
+      { id: "C3", date: "2026-10-19", batch: "LOT-2421", cycle: "Trempe eau 870 °C, revenu 590 °C", rm: 888, re: 712, a: 14.0, kv: 44, hb: 279 },
+      { id: "C4", date: "2026-10-26", batch: "LOT-2433", cycle: "Trempe eau 870 °C, circulation renforcée, revenu 590 °C", rm: 916, re: 761, a: 13.4, kv: 39, hb: 288 },
+      { id: "C5", date: "2026-11-02", batch: "LOT-2433", cycle: "Trempe eau 870 °C, revenu 560 °C, maintien austénitisation 40 min", rm: 938, re: 802, a: 12.8, kv: 31, hb: 297 },
+      { id: "C6", date: "2026-11-07", batch: "LOT-2440", cycle: "Normalisation 880 °C, trempe eau 860 °C, revenu 545 °C", rm: 961, re: 828, a: 12.4, kv: 28, hb: 308 }
+    ],
+    plan: { total: 10.5, today: 5.43, ops: [
+      { name: "Conception CAO & simulation coulée", type: "op", sub: false, start: 0, dur: 2, status: "done", owner: "R&D" },
+      { name: "Outillage / moules", type: "op", sub: false, start: 1.5, dur: 2.5, status: "done", owner: "Outillage" },
+      { name: "Jalon : coulée pilote (four induction)", type: "ms", sub: false, start: 4, dur: 0, status: "done", owner: "Fonderie" },
+      { name: "Analyse métal (OES + micrographie)", type: "op", sub: false, start: 4, dur: 1, status: "done", owner: "Métallurgie" },
+      { name: "Essais TT : normalisation / trempe eau / revenu (C1–C6)", type: "op", sub: false, start: 3, dur: 2.5, status: "prog", owner: "R&D" },
+      { name: "Validation 3 coulées + contrôle mécanique + KV", type: "op", sub: false, start: 5.5, dur: 1.5, status: "todo", owner: "Qualité" },
+      { name: "Usinage (sous-traitance)", type: "op", sub: true, start: 6.5, dur: 2, status: "todo", owner: "Achat / ST" },
+      { name: "Peinture (sous-traitance)", type: "op", sub: true, start: 8, dur: 1, status: "todo", owner: "Achat / ST" },
+      { name: "Contrôle final & dossier EN 10204 3.1", type: "op", sub: false, start: 8.5, dur: 1, status: "todo", owner: "Qualité" },
+      { name: "Jalon : revue client / PPAP", type: "ms", sub: false, start: 10, dur: 0, status: "todo", owner: "Qualité / R&D" }
+    ] },
+    sand: [
+      { name: "Compactabilité", unit: "%", val: 46, min: 36, max: 44 },
+      { name: "Humidité (eau)", unit: "%", val: 3.9, min: 2.8, max: 3.6 },
+      { name: "Argile active (bleu de méthylène)", unit: "%", val: 6.5, min: 7, max: 10 },
+      { name: "Argile morte / fines <20 µm", unit: "%", val: 2, min: 0, max: 4 },
+      { name: "Perméabilité", unit: "AFS", val: 78, min: 90, max: 140 },
+      { name: "Résistance compression verte", unit: "kPa", val: 185, min: 150, max: 220 },
+      { name: "Résistance cisaillement vert", unit: "kPa", val: 36, min: 28, max: 45 },
+      { name: "RHH – résistance à chaud humide", unit: "kPa", val: 2.8, min: 2, max: 3.5 },
+      { name: "LOI – perte au feu", unit: "%", val: 6.4, min: 3, max: 5.5 },
+      { name: "Indice de finesse du sable", unit: "AFS", val: 60, min: 55, max: 65 },
+      { name: "Température du sable recyclé", unit: "°C", val: 52, min: 20, max: 45 },
+      { name: "Dureté du moule", unit: "", val: 90, min: 85, max: 95 }
+    ],
+    sandActions: [
+      { prio: "P1", txt: "Eau haute + argile active basse : sable « mouillé mais non lié » → risque de croûtes et pénétration, corriger le dosage eau/bentonite." },
+      { prio: "P1", txt: "Humidité élevée (3,9 %) → gaz, piqûres, perméabilité dégradée." },
+      { prio: "P2", txt: "Sable recyclé à 52 °C : refroidir avant réemploi pour stabiliser la compactabilité." }
+    ],
+    grades: [
+      { name: "C25 (1.1160)", family: "Carbone", rp: 240, rm: 450, a: 22, kv: 27, cost: 0.166, sel: false },
+      { name: "G20Mn5 (1.6220)", family: "Carbone fin", rp: 300, rm: 520, a: 24, kv: 40, cost: 0.182, sel: false },
+      { name: "G24Mn5 (1.6229)", family: "Carbone fin", rp: 340, rm: 560, a: 22, kv: 40, cost: 0.188, sel: false },
+      { name: "G17MnV5 (1.6228)", family: "Micro-allié V", rp: 360, rm: 600, a: 20, kv: 45, cost: 0.242, sel: false },
+      { name: "G34CrMo4 (1.7231)", family: "Allié Cr-Mo", rp: 550, rm: 800, a: 15, kv: 27, cost: 0.318, sel: false },
+      { name: "G42CrMo4 (1.6531)", family: "Allié Cr-Mo", rp: 650, rm: 900, a: 12, kv: 27, cost: 0.356, sel: true }
+    ],
+    metalChips: ["C 0,42 %", "Mn 0,85 %", "Cr 1,05 %", "Mo 0,24 %", "Gaz O/N/H conformes", "Taille de grain ASTM 6", "Propreté inclusionnaire conforme"],
+    quality: [
+      { ref: "Spécification mécanique EN 10293 – G42CrMo4 +QT", status: "q_ok" },
+      { ref: "Rapport d'essais EN 10204 type 3.1", status: "q_prog" },
+      { ref: "Audit CQI-9 traitement thermique (process spécial)", status: "q_plan" },
+      { ref: "AMDEC process (PFMEA) – cause revenu intégrée", status: "q_prog" },
+      { ref: "MSA – système de mesure de dureté (R&R)", status: "q_ok" },
+      { ref: "PPAP niveau 3 – dossier de soumission client", status: "q_todo" },
+      { ref: "Écart CSR client – résilience KV non vérifiée sur C6", status: "q_ecart" },
+      { ref: "Audit sous-traitant usinage (VDA 6.3) avant série", status: "q_plan" }
+    ],
+    ishikawa: [
+      { col: "ish_mat", items: [ { txt: "Analyse OES coulée conforme", root: false }, { txt: "Trempabilité vérifiée (Jominy)", root: false } ] },
+      { col: "ish_mil", items: [ { txt: "Hétérogénéité de température du four de revenu (±14 °C)", root: false } ] },
+      { col: "ish_met", items: [ { txt: "Température de revenu trop élevée (620 °C) → chute de dureté", root: true }, { txt: "Temps de maintien au revenu non maîtrisé entre fours", root: false } ] },
+      { col: "ish_mac", items: [ { txt: "Circulation d'eau de trempe insuffisante → hétérogénéité de refroidissement", root: true }, { txt: "Thermocouples four recalibrés", root: false } ] },
+      { col: "ish_moi", items: [ { txt: "Gamme TT non figée en documentation qualité", root: false } ] }
+    ],
+    dNow: 4,
+    actions: [
+      { id: "A01", title: "Caractérisation métallographique : microstructure, décarburation, taille de grain après trempe eau.", owner: "Métallurgie", prio: "P1", due: "2026-10-24", status: "done", progress: 100 },
+      { id: "A02", title: "Essai de trempabilité Jominy sur coulée LOT-2433.", owner: "Qualité", prio: "P1", due: "2026-10-29", status: "done", progress: 100 },
+      { id: "A03", title: "Audit du four de revenu : calibration thermocouples, cartographie de température.", owner: "Production", prio: "P1", due: "2026-10-31", status: "done", progress: 100 },
+      { id: "A04", title: "Ajustement du cycle : baisse du revenu par paliers (620 → 545 °C), validée par essais labo.", owner: "R&D", prio: "P1", due: "2026-11-04", status: "done", progress: 100 },
+      { id: "A05", title: "Circuit sable : corriger dosage eau/bentonite et refroidir le sable recyclé (dérives humidité / argile active).", owner: "Fonderie / Sable", prio: "P1", due: "2026-11-12", status: "prog", progress: 55 },
+      { id: "A06", title: "Renforcer la circulation d'eau de trempe et uniformiser le transfert des pièces.", owner: "Production", prio: "P2", due: "2026-11-10", status: "prog", progress: 60 },
+      { id: "A07", title: "Campagne de validation C6 sur 3 coulées : répétabilité + résilience KV.", owner: "R&D / Qualité", prio: "P1", due: "2026-11-12", status: "prog", progress: 40 },
+      { id: "A08", title: "Figer la gamme TT (normalisation / trempe eau / revenu) en documentation qualité (CQI-9).", owner: "Métallurgie", prio: "P2", due: "2026-11-08", status: "late", progress: 30 },
+      { id: "A09", title: "Rapport client 8D final + plan de surveillance série (PPAP niveau 3).", owner: "Qualité", prio: "P2", due: "2026-11-15", status: "todo", progress: 0 }
+    ],
+    journal: [
+      { date: "2026-11-07", type: "test", author: "Labo métallurgie", text: "Campagne C6 : tous les critères atteints sur LOT-2440 (Rm 961, Re 828, KV 28 J, 308 HB). À confirmer sur coulées suivantes." },
+      { date: "2026-11-06", type: "risk", author: "Fonderie / SandLab", text: "Dérives circuit sable confirmées : humidité 3,9 %, argile active 6,5 %, sable recyclé 52 °C. Dosage eau/bentonite en correction (action A05)." },
+      { date: "2026-11-05", type: "decision", author: "R&D", text: "Validation du revenu à 545 °C. Marge sur Re (+28 MPa) jugée suffisante pour la série." },
+      { date: "2026-11-03", type: "risk", author: "Qualité", text: "Hétérogénéité résiduelle de dureté entre pièces bord / cœur du panier de trempe (±12 HB)." },
+      { date: "2026-11-02", type: "test", author: "Labo métallurgie", text: "Campagne C5 : Re conforme (802 MPa), Rm sous objectif (938 MPa). Poursuivre la baisse du revenu." },
+      { date: "2026-10-30", type: "info", author: "Production", text: "Audit four terminé : écart max 14 °C en zone basse du four de revenu, corrigé." },
+      { date: "2026-10-24", type: "decision", author: "R&D", text: "Revue technique : cause principale = revenu trop élevé ; cause secondaire = circulation d'eau insuffisante." }
+    ]
+  };
+}
+
+/* ================= STOCKAGE MULTI-PROJETS ================= */
+let P = null;
+let store = { current: null, projects: {} };
+function loadStore() {
+  try {
+    const raw = localStorage.getItem("mc_store");
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && s.projects && Object.keys(s.projects).length) {
+        store = s;
+        P = store.projects[store.current] || store.projects[Object.keys(s.projects)[0]];
+        return;
+      }
+    }
+  } catch (e) {}
+  const id = "p" + Date.now();
+  store = { current: id, projects: {} };
+  store.projects[id] = defaultProject();
+  P = store.projects[id];
+}
+function saveStore() {
+  try {
+    store.projects[store.current] = P;
+    localStorage.setItem("mc_store", JSON.stringify(store));
+  } catch (e) {}
+}
+function newProject() {
+  let name = "";
+  try { name = prompt(t("new_name"), "Nouveau projet") || ""; } catch (e) { name = "Nouveau projet"; }
+  if (name === "") return;
+  const id = "p" + Date.now();
+  const d = defaultProject();
+  d.name = name;
+  d.meta = { project: name, product: "", customer: "", owner: "", grade: "", process: "Acier moulé, sable à vert, four à induction", treatment: "Normalisation / trempe eau / revenu", start: new Date().toISOString().slice(0, 10), review: "", status: "Planifié", risk: "", problem: "", root: "", next: "" };
+  d.campaigns = []; d.actions = []; d.journal = []; d.sandActions = []; d.metalChips = []; d.grades = [];
+  d.quality = []; d.sand = []; d.plan.ops = []; d.ishikawa.forEach(c => c.items = []);
+  store.projects[id] = d;
+  store.current = id;
+  P = d;
+  saveStore();
+  renderAll();
+}
+function switchProject(id) {
+  if (!store.projects[id]) return;
+  store.current = id;
+  P = store.projects[id];
+  saveStore();
+  renderAll();
+}
+function exportProject() {
+  const data = JSON.stringify(P, null, 2);
+  try {
+    const blob = new Blob([data], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (P.meta.project || "projet").replace(/[^\w\-]+/g, "_") + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) {
+    const box = document.getElementById("promptBox");
+    box.value = data;
+    box.focus(); box.select();
+  }
+}
+function importProject(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = function () {
+    try {
+      const data = JSON.parse(r.result);
+      const id = "p" + Date.now();
+      store.projects[id] = data;
+      store.current = id;
+      P = data;
+      saveStore();
+      renderAll();
+    } catch (e) { alert("JSON invalide : " + e.message); }
+  };
+  r.readAsText(f);
+  input.value = "";
+}
+function resetProject() {
+  let ok = true;
+  try { ok = confirm(t("confirm_reset")); } catch (e) {}
+  if (!ok) return;
+  store.projects[store.current] = defaultProject();
+  P = store.projects[store.current];
+  saveStore();
+  renderAll();
+}
+
+/* ================= HELPERS ================= */
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function fmt(n, d) { if (n === "" || n === null || isNaN(n)) return ""; return d ? Number(n).toFixed(d).replace(".", ",") : String(n).replace(".", ","); }
+function parseN(v) { const x = parseFloat(String(v).replace(",", ".")); return isNaN(x) ? 0 : x; }
+const TODAY = (function () { try { return new Date().toISOString().slice(0, 10); } catch (e) { return "2026-11-08"; } })();
+
+function setTxt(path, val) { const s = path.split("."); let o = P; for (let i = 0; i < s.length - 1; i++) o = o[s[i]]; o[s[s.length - 1]] = val; saveStore(); lightRefresh(); }
+function setNum(path, val) { const s = path.split("."); let o = P; for (let i = 0; i < s.length - 1; i++) o = o[s[i]]; o[s[s.length - 1]] = parseN(val); saveStore(); lightRefresh(); }
+function setArr(arr, i, field, val) { P[arr][i][field] = val; saveStore(); lightRefresh(); }
+function setArrN(arr, i, field, val) { P[arr][i][field] = parseN(val); saveStore(); lightRefresh(); }
+function delRow(arr, i) { P[arr].splice(i, 1); saveStore(); renderAll(); }
+function rowStatus(r) {
+  const tg = P.targets;
+  const ok = r.rm >= tg.rm && r.re >= tg.re && r.a >= tg.a && (tg.kv ? r.kv >= tg.kv : true) && r.hb >= tg.hbMin && r.hb <= tg.hbMax;
+  const partial = r.rm >= tg.rm * 0.97 || r.re >= tg.re;
+  return ok ? "pass" : (partial ? "partial" : "fail");
+}
+function statusBadge(s) {
+  const map = { pass: "ok", partial: "warn", fail: "bad", done: "ok", prog: "info", late: "bad", todo: "neutral" };
+  const label = { pass: t("st_pass"), partial: t("st_partial"), fail: t("st_fail"), done: t("a_done"), prog: t("a_prog"), late: t("a_late"), todo: t("a_todo") }[s];
+  return '<span class="badge ' + (map[s] || "neutral") + '">' + esc(label) + "</span>";
+}
+function txt(path, val, cls) { return '<input class="cellinp ' + (cls || "") + '" value="' + esc(val) + '" onchange="setTxt(\'' + path + '\',this.value)" />'; }
+function num(path, val, step) { return '<input class="cellinp" type="number" step="' + (step || "any") + '" value="' + esc(val) + '" onchange="setNum(\'' + path + '\',this.value)" />'; }
+let lightTimer = null;
+function lightRefresh() {
+  clearTimeout(lightTimer);
+  lightTimer = setTimeout(function () { renderKpis(); renderChart(); renderMeta(); }, 250);
+}
+
+/* ================= RENDER ================= */
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem("mc_lang", l); } catch (e) {}
+  renderAll();
+}
+
+function renderStatic() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.getAttribute("data-i18n-placeholder")); });
+  LANGS.forEach(l => document.getElementById("btn-" + l).classList.toggle("active", l === lang));
+  const navs = [["sec-summary","nav_conf"],["sec-kpi","nav_kpi"],["sec-plan","nav_plan"],["sec-results","nav_results"],["sec-sand","nav_sand"],["sec-grade","nav_grade"],["sec-qual","nav_qual"],["sec-8d","nav_8d"],["sec-actions","nav_actions"],["sec-journal","nav_journal"]];
+  document.getElementById("subnav").innerHTML = navs.map(n => '<a href="#' + n[0] + '">' + esc(t(n[1])) + "</a>").join("");
+  document.getElementById("btnNew").textContent = t("btn_new");
+  document.getElementById("btnExport").textContent = t("btn_export");
+  document.getElementById("btnImport").textContent = t("btn_import");
+  document.getElementById("btnReset").textContent = t("btn_reset");
+  document.getElementById("btnPrint").textContent = t("btn_print");
+  document.getElementById("projSel").innerHTML = Object.keys(store.projects).map(id =>
+    '<option value="' + id + '"' + (id === store.current ? " selected" : "") + ">" + esc(store.projects[id].name || id) + "</option>").join("");
+  document.getElementById("f_type").innerHTML =
+    '<option value="test">' + esc(t("jt_test")) + "</option><option value='decision'>" + esc(t("jt_decision")) +
+    "</option><option value='info'>" + esc(t("jt_info")) + "</option><option value='risk'>" + esc(t("jt_risk")) + "</option>";
+  const dNowInputs = document.querySelectorAll("#sec-8d input[type=number]");
+  dNowInputs.forEach(i => { i.value = P.dNow; });
+  const planInputs = document.querySelectorAll("#sec-plan h2 input");
+  if (planInputs.length >= 2) { planInputs[0].value = P.plan.total; planInputs[1].value = P.plan.today; }
+}
+
+function renderConf() {
+  const m = P.meta;
+  const fields = [
+    ["conf_project", "project"], ["conf_name", "product"], ["conf_customer", "customer"], ["conf_owner", "owner"],
+    ["conf_grade", "grade"], ["conf_process", "process"], ["conf_treatment", "treatment"],
+    ["conf_start", "start", "date"], ["conf_review", "review", "date"],
+    ["conf_status", "status"], ["conf_risk", "risk"]
+  ];
+  let html = fields.map(f =>
+    '<div><label>' + esc(t(f[0])) + '</label><input class="ci" type="' + (f[2] || "text") + '" value="' + esc(m[f[1]] || "") + '" onchange="setTxt(\'meta.' + f[1] + '\',this.value)" /></div>').join("");
+  html += '<div class="conf-full"><label>' + esc(t("conf_problem")) + '</label><textarea rows="2" onchange="setTxt(\'meta.problem\',this.value)">' + esc(m.problem || "") + "</textarea></div>";
+  html += '<div class="conf-full"><label>' + esc(t("conf_root")) + '</label><textarea rows="2" onchange="setTxt(\'meta.root\',this.value)">' + esc(m.root || "") + "</textarea></div>";
+  html += '<div class="conf-full"><label>' + esc(t("conf_next")) + '</label><textarea rows="2" onchange="setTxt(\'meta.next\',this.value)">' + esc(m.next || "") + "</textarea></div>";
+  document.getElementById("confGrid").innerHTML = html;
+  document.querySelectorAll("#confGrid input.ci, #confGrid textarea").forEach(el => {
+    el.style.width = "100%"; el.style.border = "1px solid var(--line)"; el.style.borderRadius = "8px";
+    el.style.padding = "7px 10px"; el.style.fontFamily = "inherit"; el.style.fontSize = ".86rem"; el.style.background = "#fff";
+  });
+}
+
+function renderMeta() {
+  const m = P.meta;
+  const rows = [
+    [t("conf_project"), m.project], [t("conf_name"), m.product], [t("conf_customer"), m.customer],
+    [t("conf_grade"), m.grade], [t("conf_process"), m.process], [t("conf_treatment"), m.treatment],
+    [t("conf_owner"), m.owner], [t("conf_start"), m.start], [t("meta_problem"), m.problem],
+    [t("meta_root"), m.root], [t("meta_next"), m.next], [t("conf_status"), m.status], [t("conf_risk"), m.risk]
+  ];
+  document.getElementById("metaList").innerHTML = rows.filter(r => r[1]).map(r =>
+    '<li><span class="k">' + esc(r[0]) + '</span><span style="text-align:right">' + esc(r[1]) + "</span></li>").join("");
+  document.getElementById("chips").innerHTML = [m.grade, m.process, m.treatment].filter(Boolean).map(c =>
+    '<span class="chip">' + esc(c) + "</span>").join("");
+}
+
+function renderKpis() {
+  const tg = P.targets;
+  const last = P.campaigns[P.campaigns.length - 1];
+  let pass = "-", passColor = "var(--muted)";
+  if (last) {
+    const crit = [last.rm >= tg.rm, last.re >= tg.re, last.a >= tg.a, tg.kv ? last.kv >= tg.kv : true, last.hb >= tg.hbMin && last.hb <= tg.hbMax];
+    const n = crit.filter(Boolean).length;
+    pass = n + " / " + crit.length;
+    passColor = n === crit.length ? "var(--ok)" : "var(--warn)";
+  }
+  const open = P.actions.filter(a => a.status !== "done").length;
+  const late = P.actions.filter(a => a.status === "late" || (a.status !== "done" && a.due && a.due < TODAY)).length;
+  const drifts = P.sand.filter(p => p.val < p.min || p.val > p.max).length;
+  const lastJ = P.journal.length ? P.journal[0].date : "-";
+  const cards = [
+    [t("kpi_pass"), pass, t("kpi_all"), passColor],
+    [t("kpi_sand"), P.sand.length ? drifts + " / " + P.sand.length : "-", "", drifts > 0 ? "var(--warn)" : "var(--ok)"],
+    [t("kpi_open"), open, "", "var(--ink)"],
+    [t("kpi_late"), late, "", late > 0 ? "var(--bad)" : "var(--ok)"],
+    [t("kpi_update"), lastJ, "", "var(--ink)"]
+  ];
+  const html = cards.map(c =>
+    '<div class="kpi"><div class="lab">' + esc(c[0]) + '</div><div class="val" style="color:' + c[3] + '">' + esc(c[1]) + '</div><div class="sub">' + esc(c[2]) + "</div></div>").join("");
+  document.getElementById("kpis").innerHTML = html;
+  document.getElementById("kpisMini").innerHTML = html;
+}
+
+function renderPlan() {
+  const g = document.getElementById("gantt");
+  const total = P.plan.total || 10;
+  let head = '<div class="g-head"><div class="g-label">' + esc(t("th_op")) + '</div><div class="g-track">';
+  for (let w = 1; w <= Math.floor(total); w++) head += "<span>S" + w + "</span>";
+  head += "</div></div>";
+  let rows = "";
+  P.plan.ops.forEach((op, i) => {
+    const pos = Math.min(100, Math.max(0, op.start / total * 100));
+    let bar = "";
+    if (op.type === "ms") {
+      bar = '<div class="g-ms ' + op.status + '" style="left:' + pos + '%"></div>';
+    } else {
+      const w = Math.max(0.5, op.dur) / total * 100;
+      const cls = op.sub ? "g-bar st" : "g-bar " + op.status;
+      bar = '<div class="' + cls + '" style="left:' + pos + "%;width:" + w + '%"></div>';
+    }
+    const subChk = '<input type="checkbox" title="' + esc(t("g_sub")) + '"' + (op.sub ? " checked" : "") + ' onchange="setArr(\'plan.ops\',' + i + ',\'sub\',this.checked);renderPlan()" />';
+    const typeSel = '<select class="cellinp" onchange="setArr(\'plan.ops\',' + i + ',\'type\',this.value);renderPlan()">' +
+      '<option value="op"' + (op.type !== "ms" ? " selected" : "") + ">" + esc(t("op_type_op")) + "</option>" +
+      '<option value="ms"' + (op.type === "ms" ? " selected" : "") + ">" + esc(t("op_type_ms")) + "</option></select>";
+    const stSel = ["todo", "prog", "done", "late"].map(s =>
+      '<option value="' + s + '"' + (op.status === s ? " selected" : "") + ">" + esc(t({ todo: "a_todo", prog: "a_prog", done: "a_done", late: "a_late" }[s])) + "</option>").join("");
+    rows += '<div class="g-row"><div class="g-label" style="display:flex;flex-direction:column;gap:2px">' +
+      txt("plan.ops." + i + ".name", op.name) +
+      '<span style="display:flex;gap:4px;align-items:center">' + typeSel + subChk +
+      '<input class="cellinp" style="width:70px" placeholder="' + esc(t("th_owner")) + '" value="' + esc(op.owner || "") + '" onchange="setArr(\'plan.ops\',' + i + ',\'owner\',this.value)" />' +
+      '<button class="del" onclick="delRow(\'plan.ops\',' + i + ')">✕</button></span></div>' +
+      '<div class="g-track">' + bar + '<div class="g-today" style="left:' + (P.plan.today / total * 100) + '%"></div></div>' +
+      '<div style="display:none"></div></div>';
+    rows += '<div style="display:grid;grid-template-columns:230px 1fr;gap:12px"><div></div><div style="display:flex;gap:6px;padding:0 0 6px">' +
+      '<span style="font-size:.72rem;color:var(--muted)">' + esc(t("th_start")) + '</span>' +
+      '<input class="cellinp" style="width:52px" type="number" step="0.5" value="' + esc(op.start) + '" onchange="setArrN(\'plan.ops\',' + i + ',\'start\',this.value);renderPlan()" />' +
+      '<span style="font-size:.72rem;color:var(--muted)">' + esc(t("th_dur")) + '</span>' +
+      '<input class="cellinp" style="width:52px" type="number" step="0.5" value="' + esc(op.dur) + '" onchange="setArrN(\'plan.ops\',' + i + ',\'dur\',this.value);renderPlan()" />' +
+      '<select class="cellinp" onchange="setArr(\'plan.ops\',' + i + ',\'status\',this.value);renderPlan()">' + stSel + "</select></div></div>";
+  });
+  g.innerHTML = head + rows;
+}
+function addPlanOp() { P.plan.ops.push({ name: "", type: "op", sub: false, start: 0, dur: 1, status: "todo", owner: "" }); saveStore(); renderPlan(); }
+
+function renderChart() {
+  const el = document.getElementById("chart");
+  const tg = P.targets;
+  if (!P.campaigns.length) { el.innerHTML = '<p class="empty">' + esc(lang === "fr" ? "Aucune campagne d'essais. Ajoutez une campagne ci-dessous." : lang === "de" ? "Keine Versuchskampagnen. Unten eine Kampagne hinzufügen." : "No test campaigns. Add a campaign below.") + "</p>"; return; }
+  const W = 980, H = 320, padL = 60, padR = 30, padT = 24, padB = 44;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const all = P.campaigns.flatMap(r => [r.rm, r.re]).concat([tg.rm, tg.re]);
+  const minV = Math.floor(Math.min.apply(null, all) / 50) * 50;
+  const maxV = Math.ceil(Math.max.apply(null, all) / 50) * 50 + 50;
+  const n = P.campaigns.length;
+  const x = i => padL + (n === 1 ? iw / 2 : i * iw / (n - 1));
+  const y = v => padT + ih - (v - minV) / (maxV - minV) * ih;
+  let grid = "";
+  for (let v = minV; v <= maxV; v += 50) {
+    grid += '<line x1="' + padL + '" y1="' + y(v) + '" x2="' + (W - padR) + '" y2="' + y(v) + '" stroke="#e2e8f0" stroke-width="1"/>' +
+      '<text x="' + (padL - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="#64748b">' + v + "</text>";
+  }
+  let labels = "";
+  P.campaigns.forEach((r, i) => { labels += '<text x="' + x(i) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">' + esc(r.id || "") + "</text>"; });
+  const line = key => P.campaigns.map((r, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(r[key]).toFixed(1)).join(" ");
+  const dots = (key, color) => P.campaigns.map((r, i) =>
+    '<circle cx="' + x(i) + '" cy="' + y(r[key]) + '" r="4.5" fill="' + color + '"/>' +
+    '<text x="' + x(i) + '" y="' + (y(r[key]) - 10) + '" text-anchor="middle" font-size="10.5" fill="' + color + '" font-weight="700">' + r[key] + "</text>").join("");
+  el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;height:auto">' + grid +
+    '<line x1="' + padL + '" y1="' + y(tg.rm) + '" x2="' + (W - padR) + '" y2="' + y(tg.rm) + '" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,5" opacity=".55"/>' +
+    '<line x1="' + padL + '" y1="' + y(tg.re) + '" x2="' + (W - padR) + '" y2="' + y(tg.re) + '" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,5" opacity=".35"/>' +
+    (n > 1 ? '<path d="' + line("rm") + '" fill="none" stroke="#2563eb" stroke-width="2.5"/><path d="' + line("re") + '" fill="none" stroke="#16a34a" stroke-width="2.5"/>' : "") +
+    dots("rm", "#2563eb") + dots("re", "#16a34a") + labels + "</svg>";
+}
+
+function renderTargets() {
+  const tg = P.targets;
+  const f = [["rm","th_rm","1"],["re","th_re","1"],["a","th_a","0.1"],["kv","th_kv","1"],["hbMin","th_hbmin","1"],["hbMax","th_hbmax","1"]];
+  document.getElementById("targetsGrid").innerHTML = f.map(x =>
+    '<div><label>' + esc(t(x[1])) + '</label><input class="ci" type="number" step="' + x[2] + '" value="' + esc(tg[x[0]]) + '" onchange="setNum(\'targets.' + x[0] + '\',this.value);renderResults()" /></div>').join("");
+  document.querySelectorAll("#targetsGrid input.ci").forEach(el => {
+    el.style.width = "100%"; el.style.border = "1px solid var(--line)"; el.style.borderRadius = "8px";
+    el.style.padding = "6px 10px"; el.style.fontFamily = "inherit"; el.style.fontSize = ".86rem"; el.style.background = "#fff";
+  });
+}
+
+function renderResults() {
+  const tg = P.targets;
+  document.getElementById("resultsHead").innerHTML =
+    "<tr><th>" + esc(t("th_campaign")) + "</th><th>" + esc(t("th_date")) + "</th><th>" + esc(t("th_batch")) + "</th><th>" + esc(t("th_cycle")) + "</th><th>" +
+    esc(t("th_val_rm")) + "</th><th>" + esc(t("th_val_re")) + "</th><th>" + esc(t("th_val_a")) + "</th><th>" + esc(t("th_val_kv")) + "</th><th>" +
+    esc(t("th_hb")) + "</th><th>" + esc(t("th_status")) + "</th><th></th></tr>";
+  document.getElementById("resultsBody").innerHTML = P.campaigns.map((r, i) => {
+    const hbOk = r.hb >= tg.hbMin && r.hb <= tg.hbMax;
+    const p = "campaigns." + i;
+    return "<tr><td>" + txt(p + ".id", r.id) + '</td><td><input class="cellinp" type="date" value="' + esc(r.date || "") + '" onchange="setArr(\'campaigns\',' + i + ',\'date\',this.value)" /></td>' +
+      "<td>" + txt(p + ".batch", r.batch) + "</td><td>" + txt(p + ".cycle", r.cycle) + "</td>" +
+      '<td class="' + (r.rm >= tg.rm ? "cell-ok" : "cell-bad") + '">' + num(p + ".rm", r.rm, 1) + "</td>" +
+      '<td class="' + (r.re >= tg.re ? "cell-ok" : "cell-bad") + '">' + num(p + ".re", r.re, 1) + "</td>" +
+      '<td class="' + (r.a >= tg.a ? "cell-ok" : "cell-bad") + '">' + num(p + ".a", r.a, 0.1) + "</td>" +
+      '<td class="' + (tg.kv ? (r.kv >= tg.kv ? "cell-ok" : "cell-bad") : "") + '">' + num(p + ".kv", r.kv, 1) + "</td>" +
+      '<td class="' + (hbOk ? "cell-ok" : "cell-bad") + '">' + num(p + ".hb", r.hb, 1) + "</td>" +
+      "<td>" + statusBadge(rowStatus(r)) + '</td><td><button class="del" onclick="delRow(\'campaigns\',' + i + ')">✕</button></td></tr>';
+  }).join("") || '<tr><td colspan="11" class="empty">—</td></tr>';
+}
+function addCampaign() {
+  P.campaigns.push({ id: "C" + (P.campaigns.length + 1), date: TODAY, batch: "", cycle: "", rm: "", re: "", a: "", kv: "", hb: "" });
+  saveStore(); renderResults(); renderChart(); renderKpis();
+}
+
+function renderSand() {
+  document.getElementById("sandHead").innerHTML =
+    "<tr><th>" + esc(t("th_sand_param")) + "</th><th>" + esc(t("th_sand_val")) + "</th><th>" + esc(t("th_sand_unit")) + "</th><th>" +
+    esc(t("th_sand_min")) + "</th><th>" + esc(t("th_sand_max")) + "</th><th>" + esc(t("th_status")) + "</th><th></th></tr>";
+  document.getElementById("sandBody").innerHTML = P.sand.map((p, i) => {
+    const st = p.val > p.max ? "high" : (p.val < p.min ? "low" : "ok");
+    const cls = st === "ok" ? "ok" : "warn";
+    const lab = st === "high" ? t("sand_high") : st === "low" ? t("sand_low") : t("sand_ok");
+    return "<tr><td>" + txt("sand." + i + ".name", p.name) + "</td><td>" + num("sand." + i + ".val", p.val, 0.1) + "</td><td>" + txt("sand." + i + ".unit", p.unit) + "</td>" +
+      "<td>" + num("sand." + i + ".min", p.min, 0.1) + "</td><td>" + num("sand." + i + ".max", p.max, 0.1) + "</td>" +
+      '<td><span class="badge ' + cls + '">' + esc(lab) + "</span></td>" +
+      '<td><button class="del" onclick="delRow(\'sand\',' + i + ')">✕</button></td></tr>';
+  }).join("") || '<tr><td colspan="7" class="empty">—</td></tr>';
+  document.getElementById("sandActions").innerHTML = P.sandActions.map((a, i) =>
+    '<p style="font-size:.84rem;margin:6px 0;display:flex;gap:6px;align-items:flex-start">' +
+    '<select class="cellinp" style="width:56px" onchange="setArr(\'sandActions\',' + i + ',\'prio\',this.value)">' +
+    ["P1","P2","P3"].map(x => '<option' + (a.prio === x ? " selected" : "") + ">" + x + "</option>").join("") + "</select>" +
+    '<textarea rows="2" style="flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:.84rem" onchange="setArr(\'sandActions\',' + i + ',\'txt\',this.value)">' + esc(a.txt || "") + "</textarea>" +
+    '<button class="del" onclick="delRow(\'sandActions\',' + i + ')">✕</button></p>').join("");
+}
+function addSand() { P.sand.push({ name: "", unit: "", val: "", min: "", max: "" }); saveStore(); renderSand(); renderKpis(); }
+function addSandAction() { P.sandActions.push({ prio: "P2", txt: "" }); saveStore(); renderSand(); }
+
+function renderGrade() {
+  document.getElementById("gradeHead").innerHTML =
+    "<tr><th>" + esc(t("th_grade")) + "</th><th>" + esc(t("th_family")) + "</th><th>" + esc(t("th_rp")) + "</th><th>" +
+    esc(t("th_val_rm2")) + "</th><th>" + esc(t("th_val_a")) + "</th><th>" + esc(t("th_val_kv")) + "</th><th>" + esc(t("th_cost")) + "</th><th>" + esc(t("th_sel")) + "</th><th></th></tr>";
+  document.getElementById("gradeBody").innerHTML = P.grades.map((g, i) =>
+    '<tr class="' + (g.sel ? "sel" : "") + '"><td>' + txt("grades." + i + ".name", g.name) + "</td><td>" + txt("grades." + i + ".family", g.family) + "</td>" +
+    "<td>" + num("grades." + i + ".rp", g.rp, 1) + "</td><td>" + num("grades." + i + ".rm", g.rm, 1) + "</td><td>" + num("grades." + i + ".a", g.a, 1) + "</td>" +
+    "<td>" + num("grades." + i + ".kv", g.kv, 1) + "</td><td>" + num("grades." + i + ".cost", g.cost, 0.001) + "</td>" +
+    '<td><input type="radio" name="gradeSel"' + (g.sel ? " checked" : "") + ' onchange="setGrade(' + i + ')" /></td>' +
+    '<td><button class="del" onclick="delRow(\'grades\',' + i + ')">✕</button></td></tr>').join("") || '<tr><td colspan="9" class="empty">—</td></tr>';
+  document.getElementById("metalChips").innerHTML = P.metalChips.map((c, i) =>
+    '<span style="display:inline-flex;align-items:center;gap:4px;margin:3px 4px 3px 0">' +
+    '<input class="cellinp" style="width:auto" value="' + esc(c) + '" onchange="setChip(' + i + ',this.value)" />' +
+    '<button class="del" onclick="delRow(\'metalChips\',' + i + ')">✕</button></span>').join("");
+}
+function setGrade(i) { P.grades.forEach((g, j) => g.sel = j === i); saveStore(); renderGrade(); }
+function setChip(i, v) { P.metalChips[i] = v; saveStore(); }
+function addGrade() { P.grades.push({ name: "", family: "", rp: "", rm: "", a: "", kv: "", cost: "", sel: false }); saveStore(); renderGrade(); }
+function addMetalChip() { P.metalChips.push(""); saveStore(); renderGrade(); }
+
+function renderQual() {
+  document.getElementById("qualHead").innerHTML = "<tr><th>" + esc(t("th_ref")) + "</th><th>" + esc(t("th_status")) + "</th><th></th></tr>";
+  const map = { q_ok: "ok", q_ecart: "bad", q_plan: "warn", q_prog: "info", q_todo: "neutral" };
+  const opts = ["q_ok", "q_prog", "q_plan", "q_todo", "q_ecart"];
+  document.getElementById("qualBody").innerHTML = P.quality.map((r, i) => {
+    const sel = opts.map(o => '<option value="' + o + '"' + (r.status === o ? " selected" : "") + ">" + esc(t(o)) + "</option>").join("");
+    return "<tr><td>" + txt("quality." + i + ".ref", r.ref) + "</td>" +
+      '<td><select class="cellinp" onchange="setArr(\'quality\',' + i + ',\'status\',this.value)">' + sel + "</select></td>" +
+      '<td><button class="del" onclick="delRow(\'quality\',' + i + ')">✕</button></td></tr>';
+  }).join("") || '<tr><td colspan="3" class="empty">—</td></tr>';
+}
+function addQual() { P.quality.push({ ref: "", status: "q_todo" }); saveStore(); renderQual(); }
+
+function render8d() {
+  const steps = ["d1","d2","d3","d4","d5","d6","d7","d8"];
+  const dn = Math.max(0, Math.min(8, P.dNow || 0));
+  document.getElementById("dsteps").innerHTML = steps.map((s, i) => {
+    const cls = i < dn ? "done" : i === dn ? "now" : "";
+    return '<div class="d-step ' + cls + '">' + esc(t(s)) + "</div>";
+  }).join("");
+  document.getElementById("ishikawa").innerHTML = P.ishikawa.map((col, ci) => {
+    const items = col.items.map((it, ii) =>
+      '<div class="ish-item"><input type="checkbox" title="' + esc(t("ish_root")) + '"' + (it.root ? " checked" : "") + ' onchange="setIsh(' + ci + ',' + ii + ',\'root\',this.checked)" />' +
+      '<input class="cellinp" style="flex:1' + (it.root ? ';color:var(--bad);font-weight:700' : "") + '" value="' + esc(it.txt) + '" onchange="setIsh(' + ci + ',' + ii + ',\'txt\',this.value)" />' +
+      '<button class="del" onclick="delIsh(' + ci + ',' + ii + ')">✕</button></div>').join("");
+    return '<div class="ish-col' + (col.items.some(it => it.root) ? " root" : "") + '"><h4>' + esc(t(col.col)) +
+      '<button class="del" onclick="addIsh(' + ci + ')">+</button></h4>' + items + "</div>";
+  }).join("");
+}
+function setIsh(ci, ii, f, v) { P.ishikawa[ci].items[ii][f] = v; saveStore(); render8d(); }
+function addIsh(ci) { P.ishikawa[ci].items.push({ txt: "", root: false }); saveStore(); render8d(); }
+function delIsh(ci, ii) { P.ishikawa[ci].items.splice(ii, 1); saveStore(); render8d(); }
+
+function buildPrompt() {
+  const m = P.meta, tg = P.targets;
+  const last = P.campaigns[P.campaigns.length - 1];
+  const lastTxt = last ? (" [" + (last.id || "") + " " + (last.date || "") + " " + (last.batch || "") + "] : Rm " + last.rm + " / Re " + last.re + " / A " + last.a + " / KV " + last.kv + " / " + last.hb + " HB") : "—";
+  const drifts = P.sand.filter(p => p.val < p.min || p.val > p.max)
+    .map(p => p.name + " = " + p.val + " " + p.unit + " (" + t("sand_ok") + " " + p.min + "–" + p.max + ")").join("; ");
+  const ishTxt = P.ishikawa.map(c => "- " + t(c.col) + " : " + c.items.map(i => (i.root ? "★ " : "") + i.txt).join(" | ")).join("\n");
+  const actTxt = P.actions.map(a => "- [" + a.id + "/" + a.prio + "] " + a.title + " (" + t({ done: "a_done", prog: "a_prog", late: "a_late", todo: "a_todo" }[a.status]) + ", " + a.due + ")").join("\n");
+  const L = {
+    fr: 'RÔLE : expert qualité fonderie acier et traitement thermique.\n\nPROJET : ' + (m.project || "—") + ' – ' + (m.product || "—") + '\nCLIENT : ' + (m.customer || "—") + '\nMATIÈRE : ' + (m.grade || "—") + '\nPROCÉDÉ : ' + (m.process || "—") + '\nTRAITEMENT THERMIQUE : ' + (m.treatment || "—") + '\n\nNON-CONFORMITÉ : ' + (m.problem || "—") + '\nOBJECTIFS CLIENT : Rm ≥ ' + tg.rm + ' MPa ; Re ≥ ' + tg.re + ' MPa ; A ≥ ' + tg.a + ' % ; KV ≥ ' + tg.kv + ' J ; dureté ' + tg.hbMin + '–' + tg.hbMax + ' HB.\nDERNIÈRE CAMPAGNE' + lastTxt + '\n\nCAUSES PROBABLES : ' + (m.root || "—") + '\n\nANALYSE 5M / ISHIKAWA :\n' + ishTxt + '\n\nDÉRIVES CIRCUIT SABLE : ' + (drifts || "aucune") + '\n\nPLAN D\'ACTIONS EN COURS :\n' + actTxt + '\n\nÉTAT 8D : D1–D' + Math.min(8, P.dNow) + ' en cours / bouclés.\n\nDEMANDE : rédige (1) la validation technique de l\'analyse des causes, (2) le plan d\'actions correctives et préventives restant (D5–D7), (3) le plan de surveillance série pour le dossier client (PPAP / EN 10204 3.1), (4) un résumé synthétique présentable au client. Réponds en français, niveau technique ingénieur.',
+    en: 'ROLE: steel foundry and heat treatment quality expert.\n\nPROJECT: ' + (m.project || "—") + ' – ' + (m.product || "—") + '\nCUSTOMER: ' + (m.customer || "—") + '\nMATERIAL: ' + (m.grade || "—") + '\nPROCESS: ' + (m.process || "—") + '\nHEAT TREATMENT: ' + (m.treatment || "—") + '\n\nNON-CONFORMITY: ' + (m.problem || "—") + '\nCUSTOMER TARGETS: UTS ≥ ' + tg.rm + ' MPa; YS ≥ ' + tg.re + ' MPa; El ≥ ' + tg.a + ' %; KV ≥ ' + tg.kv + ' J; hardness ' + tg.hbMin + '–' + tg.hbMax + ' HB.\nLAST CAMPAIGN' + lastTxt + '\n\nLIKELY CAUSES: ' + (m.root || "—") + '\n\n5M / ISHIKAWA ANALYSIS:\n' + ishTxt + '\n\nSAND CIRCUIT DRIFTS: ' + (drifts || "none") + '\n\nCURRENT ACTION PLAN:\n' + actTxt + '\n\n8D STATUS: D1–D' + Math.min(8, P.dNow) + ' closed / in progress.\n\nREQUEST: write (1) the technical validation of the root cause analysis, (2) the remaining corrective and preventive action plan (D5–D7), (3) the series control plan for the customer file (PPAP / EN 10204 3.1), (4) a customer-ready summary. Answer in English, engineer technical level.',
+    de: 'ROLLE: Qualitätsexperte für Stahlguss und Wärmebehandlung.\n\nPROJEKT: ' + (m.project || "—") + ' – ' + (m.product || "—") + '\nKUNDE: ' + (m.customer || "—") + '\nWERKSTOFF: ' + (m.grade || "—") + '\nVERFAHREN: ' + (m.process || "—") + '\nWÄRMEBEHANDLUNG: ' + (m.treatment || "—") + '\n\nNICHTKONFORMITÄT: ' + (m.problem || "—") + '\nKUNDENZIELE: Rm ≥ ' + tg.rm + ' MPa; Re ≥ ' + tg.re + ' MPa; A ≥ ' + tg.a + ' %; KV ≥ ' + tg.kv + ' J; Härte ' + tg.hbMin + '–' + tg.hbMax + ' HB.\nLETZTE KAMPAGNE' + lastTxt + '\n\nWAHRSCHEINLICHE URSACHEN: ' + (m.root || "—") + '\n\n5M / ISHIKAWA-ANALYSE:\n' + ishTxt + '\n\nSANDKREIS-ABWEICHUNGEN: ' + (drifts || "keine") + '\n\nAKTUELLER MAßNAHMENPLAN:\n' + actTxt + '\n\n8D-STATUS: D1–D' + Math.min(8, P.dNow) + ' abgeschlossen / in Arbeit.\n\nAUFRAG: Erstellen Sie (1) die technische Validierung der Ursachenanalyse, (2) den verbleibenden Korrektur- und Vorbeugemaßnahmenplan (D5–D7), (3) den Serienprüfplan für das Kundendossier (PPAP / EN 10204 3.1), (4) eine kundenfertige Zusammenfassung. Antwort auf Deutsch, technisches Ingenieurniveau.'
+  };
+  const box = document.getElementById("promptBox");
+  if (box) box.value = L[lang] || L.fr;
+}
+function copyPrompt() {
+  const box = document.getElementById("promptBox");
+  try { box.select(); document.execCommand("copy"); if (navigator.clipboard) navigator.clipboard.writeText(box.value); alert(t("copied")); }
+  catch (e) { alert(t("copy_ko")); }
+}
+
+function renderActions() {
+  document.getElementById("actionsHead").innerHTML =
+    "<tr><th>" + esc(t("th_id")) + "</th><th>" + esc(t("th_action")) + "</th><th>" + esc(t("th_owner")) + "</th><th>" + esc(t("th_prio")) + "</th><th>" +
+    esc(t("th_due")) + "</th><th>" + esc(t("th_progress")) + "</th><th>" + esc(t("th_astatus")) + "</th><th></th></tr>";
+  const options = ["todo", "prog", "late", "done"];
+  document.getElementById("actionsBody").innerHTML = P.actions.map((a, i) => {
+    const optHtml = options.map(o => '<option value="' + o + '"' + (a.status === o ? " selected" : "") + ">" +
+      esc(t({ done: "a_done", prog: "a_prog", late: "a_late", todo: "a_todo" }[o])) + "</option>").join("");
+    const isLate = a.status === "late" || (a.status !== "done" && a.due && a.due < TODAY);
+    return "<tr><td>" + txt("actions." + i + ".id", a.id) + "</td><td>" + txt("actions." + i + ".title", a.title) + "</td>" +
+      "<td>" + txt("actions." + i + ".owner", a.owner) + "</td>" +
+      '<td><select class="cellinp" onchange="setArr(\'actions\',' + i + ',\'prio\',this.value)">' + ["P1","P2","P3"].map(x => '<option' + (a.prio === x ? " selected" : "") + ">" + x + "</option>").join("") + "</select></td>" +
+      '<td style="' + (isLate ? "color:var(--bad);font-weight:700" : "") + '"><input class="cellinp" type="date" value="' + esc(a.due || "") + '" onchange="setArr(\'actions\',' + i + ',\'due\',this.value);renderActions()" /></td>' +
+      '<td><span class="prog"><span style="width:' + (a.progress || 0) + '%"></span></span> ' +
+      '<input class="cellinp" style="width:48px" type="number" min="0" max="100" value="' + esc(a.progress) + '" onchange="setArrN(\'actions\',' + i + ',\'progress\',this.value);renderActions()" /></td>' +
+      '<td><select class="cellinp" onchange="setArr(\'actions\',' + i + ',\'status\',this.value);renderActions();renderKpis()">' + optHtml + "</select></td>" +
+      '<td><button class="del" onclick="delRow(\'actions\',' + i + ')">✕</button></td></tr>';
+  }).join("") || '<tr><td colspan="8" class="empty">—</td></tr>';
+}
+function addAction() {
+  P.actions.push({ id: "A" + (P.actions.length + 1 < 10 ? "0" + (P.actions.length + 1) : P.actions.length + 1), title: "", owner: "", prio: "P2", due: "", status: "todo", progress: 0 });
+  saveStore(); renderActions(); renderKpis();
+}
+
+function renderJournal() {
+  document.getElementById("journal").innerHTML = P.journal.map((j, i) => {
+    const typeCls = { test: "info", decision: "ok", info: "neutral", risk: "bad" }[j.type] || "neutral";
+    const typeLab = { test: t("jt_test"), decision: t("jt_decision"), info: t("jt_info"), risk: t("jt_risk") }[j.type] || j.type;
+    return '<li><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+      '<input class="cellinp j-date" style="width:130px" type="date" value="' + esc(j.date || "") + '" onchange="setArr(\'journal\',' + i + ',\'date\',this.value)" />' +
+      '<select class="cellinp" onchange="setArr(\'journal\',' + i + ',\'type\',this.value)">' +
+      ["test","decision","info","risk"].map(x => '<option value="' + x + '"' + (j.type === x ? " selected" : "") + ">" + esc(t("jt_" + x)) + "</option>").join("") + "</select>" +
+      '<input class="cellinp" style="width:140px" placeholder="' + esc(t("ph_author")) + '" value="' + esc(j.author || "") + '" onchange="setArr(\'journal\',' + i + ',\'author\',this.value)" />' +
+      '<button class="del" onclick="delRow(\'journal\',' + i + ')">✕</button></span>' +
+      '<div class="j-text"><textarea style="width:100%;border:1px solid transparent;background:transparent;font:inherit;font-size:.9rem;resize:vertical" rows="2" onchange="setArr(\'journal\',' + i + ',\'text\',this.value)">' + esc(j.text || "") + "</textarea></div></li>";
+  }).join("") || '<p class="empty">—</p>';
+}
+
+function addEntry(ev) {
+  ev.preventDefault();
+  const d = document.getElementById("f_date").value;
+  const ty = document.getElementById("f_type").value;
+  const au = document.getElementById("f_author").value;
+  const tx = document.getElementById("f_text").value;
+  if (!d || !tx) return false;
+  P.journal.unshift({ date: d, type: ty, author: au || "-", text: tx });
+  saveStore();
+  renderJournal();
+  renderKpis();
+  document.getElementById("f_text").value = "";
+  return false;
+}
+
+function renderAll() {
+  renderStatic();
+  renderConf();
+  renderMeta();
+  renderKpis();
+  renderPlan();
+  renderTargets();
+  renderChart();
+  renderResults();
+  renderSand();
+  renderGrade();
+  renderQual();
+  render8d();
+  renderActions();
+  renderJournal();
+  buildPrompt();
+}
+
+document.getElementById("addForm").addEventListener("submit", addEntry);
+loadStore();
+renderAll();
+</script>
+</body>
+</html>

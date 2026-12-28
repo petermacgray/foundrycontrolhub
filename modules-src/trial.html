@@ -1,0 +1,1649 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carnet d'essais - Aciers moulés (TTT/TRC)</title>
+<style>
+  :root { font-family: Inter, system-ui, sans-serif; color: #111827; background: #f1f5f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 21px; margin: 0 0 4px; }
+  h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748b; margin: 28px 0 10px; border-bottom: 2px solid #cbd5e1; padding-bottom: 5px; }
+  .sub { color: #475569; font-size: 13px; margin-bottom: 12px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
+  th { background: #f8fafc; font-weight: 600; }
+  input[type=text], input[type=number], input[type=date], select, textarea {
+    border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 7px; font-size: 13px; background: #fff; color: #0f172a; }
+  input:focus, select:focus { outline: none; border-color: #2563eb; }
+  .fld { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; color: #475569; }
+  .btn { border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+  .btn-primary { background: #2563eb; color: #fff; } .btn-primary:hover { background: #1d4ed8; }
+  .btn-ghost { background: #fff; border-color: #cbd5e1; color: #334155; } .btn-ghost:hover { background: #f8fafc; }
+  .btn-mini { padding: 3px 8px; font-size: 11px; border-radius: 5px; }
+  .lang-btn { padding: 4px 10px; font-size: 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600; color: #64748b; }
+  .lang-btn.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .chip { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: middle; margin-left: 6px; }
+  .dot-ctrl { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 3px; vertical-align: middle; }
+  .msg { border: 1px solid #86efac; background: #f0fdf4; color: #166534; border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 10px; }
+  .msg-warn { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
+  .note { font-size: 11px; color: #64748b; margin-top: 8px; }
+  .hint { font-size: 11px; color: #94a3b8; }
+  .att-item { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 4px 0; }
+  .att-thumb { width: 46px; height: 46px; object-fit: cover; border-radius: 6px; border: 1px solid #e2e8f0; }
+  .grade-info { border: 1px dashed #93c5fd; background: #eff6ff; border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: #1e40af; margin-top: 8px; }
+  .step-block { border: 1px solid #dbeafe; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; background: #f8fafc; }
+  .step-title { font-size: 12px; font-weight: 700; color: #1d4ed8; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .print-footer { display: none; }
+  @page { size: A4; margin: 10mm; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .no-print, .hint, .print-hide { display: none !important; }
+    .print-footer { display: block !important; text-align: center; font-size: 10px; color: #475569; margin-top: 10px; border-top: 1px solid #cbd5e1; padding-top: 6px; }
+    .print-footer a { color: #2563eb; text-decoration: none; font-weight: 700; }
+    .print-break { break-before: page; }
+    .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; padding: 8px; border-radius: 6px; }
+    .wrap { max-width: none; }
+    h1 { font-size: 15px; }
+    h2 { margin-top: 8px; margin-bottom: 4px; font-size: 10px; }
+    .sub { font-size: 9px; margin-bottom: 4px; }
+    table { font-size: 8.5px; }
+    th, td { padding: 2px 3px; }
+    .grid2 { gap: 8px; margin-top: 0 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row-actions no-print" style="justify-content:flex-end; margin-bottom:6px">
+    <button class="lang-btn" id="lang-fr" onclick="ui.set('lang','fr')">FR</button>
+    <button class="lang-btn" id="lang-en" onclick="ui.set('lang','en')">EN</button>
+    <button class="lang-btn" id="lang-de" onclick="ui.set('lang','de')">DE</button>
+  </div>
+  <h1 id="appTitle"></h1>
+  <div class="sub" id="appSub"></div>
+
+  <div class="row-actions no-print">
+    <button class="btn btn-primary" onclick="ui.addNew()" id="bNew"></button>
+    <button class="btn btn-ghost" onclick="ui.exportJSON()" id="bExp"></button>
+    <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()" id="bImp"></button>
+    <button class="btn btn-ghost" onclick="window.print()" id="bPdf"></button>
+    <input type="file" id="importFile" accept=".json,application/json" style="display:none"
+           onchange="ui.importJSON(this.files[0]); this.value=''"/>
+  </div>
+  <div id="msg"></div>
+
+  <h2 id="hTrials"></h2>
+  <div class="card"><div style="overflow-x:auto" id="tableBox"></div></div>
+
+  <div id="formBox" class="no-print"></div>
+
+  <h2 id="hCycle"></h2>
+  <div class="card">
+    <svg id="cycleSvg" width="100%" viewBox="0 0 960 330" style="height:auto"></svg>
+    <p class="hint" id="cycleHint"></p>
+  </div>
+
+  <h2 id="hMechPrint"></h2>
+  <div class="grid2">
+    <div class="card">
+      <b style="font-size:13px" id="tractionTitle"></b>
+      <svg id="tractionSvg" width="100%" viewBox="0 0 460 310" style="height:auto"></svg>
+    </div>
+    <div class="card">
+      <b style="font-size:13px" id="kvTitle"></b>
+      <svg id="kvSvg" width="100%" viewBox="0 0 460 310" style="height:auto"></svg>
+    </div>
+  </div>
+
+  <h2 id="hPlanning"></h2>
+  <div id="planBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:14px"></div>
+
+  <div class="grid2 print-hide" style="margin-top:14px">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+        <b style="font-size:13px" id="hBar"></b>
+        <select id="metricSel" class="no-print" onchange="ui.set('metric', this.value)"></select>
+      </div>
+      <svg id="barSvg" width="100%" viewBox="0 0 460 320" style="height:auto"></svg>
+    </div>
+    <div class="card">
+      <b style="font-size:13px" id="hRadar"></b>
+      <svg id="radarSvg" width="100%" viewBox="0 0 460 430" style="height:auto"></svg>
+    </div>
+  </div>
+
+  <h2 id="hTTT" class="print-hide"></h2>
+  <div class="card print-hide">
+    <svg id="tttSvg" width="100%" viewBox="0 0 960 400" style="height:auto"></svg>
+    <p class="hint" id="tttHint"></p>
+  </div>
+
+  <h2 id="hTRC" class="print-hide"></h2>
+  <div class="card print-hide">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+      <b style="font-size:13px" id="trcOf"></b>
+      <select id="activeSel" class="no-print" onchange="ui.set('active', this.value)"></select>
+    </div>
+    <svg id="trcSvg" width="100%" viewBox="0 0 960 400" style="height:auto"></svg>
+    <div id="trcTable"></div>
+    <p class="hint" id="trcHint"></p>
+  </div>
+
+  <h2 id="hFiche" class="print-break"></h2>
+  <div class="card"><div style="overflow-x:auto" id="ficheBox"></div></div>
+
+  <p class="note no-print" id="footerNote"></p>
+  <p class="print-footer"><b>MeltConnect</b> - <a href="https://meltconnect.com">meltconnect.com</a></p>
+</div>
+
+<script>
+"use strict";
+/* ---------------- I18N ---------------- */
+var I18N = {
+  fr: {
+    title: "Carnet d'essais - Aciers moulés (EN 10293 / SEW 520 / EN 10283)",
+    sub: "Dossier complet par essai : batch + réf. TT, dates du dossier, courbes TTT/TRC depuis l'analyse chimique, structure et grain, contrôles (dimensionnel, UT, MT, RX) OK / non OK, pièces jointes, export/import JSON, export PDF.",
+    newTrial: "+ Nouvel essai", exportJson: "Export JSON", importJson: "Import JSON", exportPdf: "Export PDF",
+    trialsTitle: "Essais enregistrés - cocher pour afficher les courbes",
+    th: { shown:"Affiché", essai:"N° essai", batch:"N° batch", tt:"Réf. TT", date:"Date", nuance:"Nuance", ttreat:"Traitement thermique", t27:"T27", kvm40:"KV -40 °C", ctrl:"Contrôles", actions:"Actions" },
+    modify:"Modifier", duplicate:"Dupliquer", del:"Suppr.", moveUp:"Monter", moveDown:"Descendre",
+    formNew:"Nouvel essai", formEdit:"Modifier l'essai", save:"Enregistrer l'essai", cancel:"Annuler",
+    compTitle:"Composition (% massiques)", ttTitle:"Traitement thermique (normalisation, austénitisation + trempe, revenu, revenu 2)", resTitle:"Résultats (simulateur / essais)", resTitleBar:"Résultats mécaniques - barreau séparé (simulateur / essais)", resTitlePiece:"Résultats mécaniques - sur pièce (éprouvettes prélevées sur la pièce)", pieceSuffix:" (pièce)", mechTitle:"Essais mécaniques - renseigner sur barreau séparé et/ou prélevés sur pièce", calcTitle:"Valeurs calculées, dureté et structure", srcBar:"Barreau séparé", srcPiece:"Sur pièce", mechPrintTitle:"Essais mécaniques (traction et résilience)", tractionTitle:"Traction : Rp0.2 et Rm (MPa) - barreau plein / pièce pointillé", kvTitle:"Résilience KV (J) selon la température - ligne rouge 27 J, triangle = T27", notesLabel:"Notes / observation",
+    datesTitle:"Dates du dossier",
+    dates: { lancement:"Date de lancement", coulee:"Date de coulée", parach:"Date de parachèvement", controle:"Date de contrôle", expedition:"Date d'expédition client" },
+    structTitle:"Structure obtenue",
+    typeStructure:"Type de structure (martensite revenue, bainitique, mixte...)",
+    ctrlTitle:"Contrôles, CND et examens micrographiques - statut OK / non OK",
+    ctrls: { dimensionnel:"Dimensionnel", ultrasons:"Ultrasons (UT)", magnetoscopie:"Magnétoscopie (MT)", rx:"Radiographie (RX)", micrographie:"Micrographie (rapport micrographique)" },
+    statut: { ok:"OK", nok:"Non OK", na:"N/A" },
+    obsLabel:"Observation",
+    attTitle:"Pièces jointes", attAdd:"Joindre un fichier", attDel:"Retirer",
+    attHint:"Le fichier est enregistré avec l'essai (jusqu'à ~1,5 Mo) : image, rapport de contrôle, micrographie, courbe... Au-delà, seule la référence est conservée. Les images apparaissent dans l'export PDF.",
+    msgAtt:"Fichier joint ajouté.", msgAttBig:"Fichier volumineux : référence enregistrée sans le contenu.",
+    steps: { normalisation:"Normalisation", austenisation:"Austénitisation + trempe", revenu:"Revenu", revenu2:"Revenu 2 (t° plus basse)" },
+    stepFields: { T:"T (°C)", holdH:"Palier (h)", ramp:"Montée (°C/h)", four:"Nom du four", num:"N° de traitement", pos:"Position de traitement" },
+    actif:"Effectuée", per4:"four · n° · position",
+    prefillTitle:"Pré-remplissage depuis la norme", prefillLabel:"Nuance normée", prefillNone:"— Choisir une nuance —",
+    prefillHint:"Applique la composition indicative, le traitement thermique type de la norme, calcule Ac1/Ac3/Ms/Mf/Bs et CEV, et pré-remplit les valeurs mécaniques attendues (aussi ajoutées aux notes). Vos four, n° de traitement, position et montées sont conservés. Cochez ou décochez chaque étape (normalisation, trempe, revenu, revenu 2) pour composer le cycle.",
+    prefillIndicative:"Valeurs indicatives (milieu de fourchette normée) - ajustez à votre analyse de coulée et reportez-vous à la norme pour les fourchettes exactes.",
+    expPrefix:"Attendu (norme)", msgGrade:"Nuance appliquée : ",
+    recalcBtn:"Recalculer Ac1/Ac3/Ms/Mf/Bs + CEV", msgRecalc:"Valeurs calculées mises à jour depuis la composition.",
+    t27Btn:"Estimer T27 (interpolation KV à 27 J)", msgT27Done:"T27 estimé : {v} °C (interpolation KV à 27 J, barreau).", msgT27NoData:"Impossible d'estimer T27 : renseignez des KV (barreau) à au moins deux températures différentes encadrant 27 J.",
+    msgRecalcSoft:"Valeurs calculées complétées (champs vides uniquement) : {k}.", msgRecalcKept:"Rien n'a été écrasé : toutes les valeurs calculées sont déjà renseignées. Videz un champ pour le recalculer.",
+    msgGradeSoft:"Nuance appliquée (saisies conservées, seuls les champs vides pré-remplis) : ", meanLbl:"moy.", minLbl:"min", maxLbl:"max",
+    gradeGroups:{ g10293:"EN 10293 · Aciers moulés d'usage général", g520:"SEW 520 · Acier moulé haute résistance, bonne soudabilité (30-500 mm)", g283:"EN 10283 · Aciers moulés inoxydables" },
+    f: { essai:"N° essai", batch:"N° batch", tt:"Réf. TT (n°)", nuance:"Nuance / désignation", date:"Date" },
+    tt: { medium:"Medium de trempe", cool:"Refroid. après revenu", customRate:"Vitesse trempe (°C/s, option)" },
+    comp: { C:"C (%)", Mn:"Mn (%)", Si:"Si (%)", Cr:"Cr (%)", Ni:"Ni (%)", Mo:"Mo (%)", V:"V (%)", Al:"Al (%)", S:"S (%)", P:"P (%)", Ti:"Ti (%)", Nb:"Nb (%)", La:"La (%)" },
+    res: { Ac1:"Ac1 (°C)", Ac3:"Ac3 (°C)", Ms:"Ms (°C)", Mf:"Mf (°C)", Bs:"Bs (°C)", grainASTM:"Grain ASTM", HV:"HV", HB:"HB", Rm:"Rm (MPa)", Rp:"Rp (MPa)", A:"A (%)", Z:"Z (%)", KV20:"KV +20 °C (J)", KV0:"KV 0 °C (J)", KVm20:"KV -20 °C (J)", KVm40:"KV -40 °C (J)", T27:"T27 (°C)", CEV:"CEV" },
+    medium: { eau:"Eau", eauPolymere:"Eau polymère", huile:"Huile", air:"Air / normalisation" },
+    cool: { eauRapide:"Eau rapide (recommandé)", airSouffle:"Air soufflé", four:"Four (lent - déconseillé)" },
+    structs: { martensite:"martensite", bainite:"bainite", "ferrite-perlite":"ferrite-perlite" },
+    cycleTitle:"Cycles de traitement thermique (superposition)",
+    cycleHint:"Montée calculée avec la vitesse de montée de chaque traitement. Cochez ou décochez chaque étape dans le formulaire (normalisation, trempe, revenu, revenu 2) pour composer le cycle. Refroidissement après revenu : eau rapide recommandée avec P = 0,015 % (zone 375-575 °C à traverser vite).",
+    barTitle:"Comparaison des résultats", radarTitle:"Composition (diagramme araignée, 6 essais max)",
+    tttTitle:"Diagramme TTT (isotherme) - calculé depuis l'analyse chimique",
+    tttHint:"Courbes de début de transformation ferrite-perlite et bainite, lignes Ms/Mf/Bs, domaine austénitique (Ac1-Ac3). Formules pédagogiques : Andrews (Ac1, Ac3, Ms), Steven-Haynes (Bs) ; position du nez estimée par la trempabilité (Cr, Mo, Ni, Mn, C).",
+    trcTitle:"Diagramme TRC (refroidissement continu) - essai actif", trcOf:"TRC de l'essai :",
+    trcHint:"Courbes de refroidissement à vitesse constante (repère log t). Structure finale déduite du croisement des courbes avec les domaines : martensitique (rouge), bainitique (orange), ferrite-perlite (bleu).",
+    trcTable: { rate:"Vitesse de refroidissement", struct:"Structure finale estimée", ttrans:"T de transformation atteinte" },
+    ficheTitle:"Fiche récapitulative (essais affichés)",
+    ficheRows: { calc:"Ac1/Ac3/Ms/Mf calculés (°C)", noseEst:"Nez TTT estimé (s)", typeStruct:"Type de structure", t27est:"T27 estimé (interpolation KV à 27 J)", diffRm:"Écart Rm pièce/barreau (%)", diffRp:"Écart Rp pièce/barreau (%)" },
+    plan: { title:"Planning de réalisation", hdrStep:"Étape", hdrDate:"Date", done:"Clôturé", ext:"Sous-traitance possible", who:"Sous-traitant", subStepsLbl:"Étapes concernées (éventualité)", today:"Aujourd'hui", late:"Retard", todo:"À venir", solid:"plein", light:"atténué", redEdge:"contour rouge", weekLbl:"S", noDates:"Aucune date planifiée - renseignez les dates dans le formulaire de l'essai (section Planning).",
+      steps: { dev:"0 · Développement produit (CAO / outillage)", fonderie:"1 · Fonderie (noyautage / moulage / coulée)", parach:"2 · Parachèvement (coupe / finition / usinage)", tt:"3 · Traitement thermique", cndq:"4 · CND / qualité (PPAP, CND, essais)", doc:"5 · Documentation qualité", expedition:"6 · Expédition client" } },
+    ficheCtrl:"Statut contrôles", ficheAtt:"Pièces jointes",
+    selectTrial:"Cochez au moins un essai.", noValues:"Aucune valeur saisie pour",
+    embrittleZone:"zone de fragilisation 375-575 °C : traverser vite (eau rapide)",
+    austenitization:"Austénitisation", quench:"Trempe", tempering:"Revenu", coolAfter:"Refroid.",
+    timeAxis:"temps (h)", tempAxis:"T (°C)",
+    nose:"nez", fpStart:"début F+P", bStart:"début bainite", austField:"A γ", h:"h",
+    msgSaved:"Essai enregistré.", msgDeleted:"Essai supprimé.", msgDup:"Essai dupliqué.",
+    msgExport:"Export JSON généré.", msgImportOk:"Import réussi : ", msgImportErr:"Import impossible : fichier JSON invalide.",
+    footer:"Export PDF : imprimer la page (bouton ou Ctrl+P) et choisir « Enregistrer au format PDF » - le dossier complet (dates, traitements avec four/n°/position, statuts de contrôle, pièces jointes) est inclus. Les données restent dans le navigateur entre les sessions."
+  },
+  en: {
+    title: "Trial logbook - Cast steels (EN 10293 / SEW 520 / EN 10283)",
+    sub: "Complete file per trial: batch + HT ref., case dates, TTT/CCT curves from the chemical analysis, structure and grain size, inspections (dimensional, UT, MT, RX) OK / not OK, attachments, JSON export/import, PDF export.",
+    newTrial: "+ New trial", exportJson: "Export JSON", importJson: "Import JSON", exportPdf: "Export PDF",
+    trialsTitle: "Saved trials - tick to display the curves",
+    th: { shown:"Shown", essai:"Trial no.", batch:"Batch no.", tt:"HT ref.", date:"Date", nuance:"Grade", ttreat:"Heat treatment", t27:"T27", kvm40:"KV -40 °C", ctrl:"Inspections", actions:"Actions" },
+    modify:"Edit", duplicate:"Duplicate", del:"Delete", moveUp:"Move up", moveDown:"Move down",
+    formNew:"New trial", formEdit:"Edit trial", save:"Save trial", cancel:"Cancel",
+    compTitle:"Composition (wt. %)", ttTitle:"Heat treatment (normalising, austenitising + quench, tempering, tempering 2)", resTitle:"Results (simulator / tests)", resTitleBar:"Mechanical results - separate test bar (simulator / tests)", resTitlePiece:"Mechanical results - on casting (specimens taken from the part)", pieceSuffix:" (casting)", mechTitle:"Mechanical tests - separate test bar and/or taken from the casting", calcTitle:"Computed values, hardness and structure", srcBar:"Separate bar", srcPiece:"On casting", mechPrintTitle:"Mechanical tests (tensile and impact)", tractionTitle:"Tensile: Rp0.2 and Rm (MPa) - solid bar / dashed casting", kvTitle:"Impact toughness KV (J) vs temperature - red line 27 J, triangle = T27", notesLabel:"Notes / observation",
+    datesTitle:"Case dates",
+    dates: { lancement:"Launch date", coulee:"Pouring date", parach:"Finishing date", controle:"Inspection date", expedition:"Customer shipping date" },
+    structTitle:"Structure obtained",
+    typeStructure:"Structure type (tempered martensite, bainitic, mixed...)",
+    ctrlTitle:"Inspections (NDT, dimensional) and micrographic examination - OK / not OK status",
+    ctrls: { dimensionnel:"Dimensional", ultrasons:"Ultrasonic testing (UT)", magnetoscopie:"Magnetic particle testing (MT)", rx:"Radiography (RX)", micrographie:"Micrography (micrographic report)" },
+    statut: { ok:"OK", nok:"Not OK", na:"N/A" },
+    obsLabel:"Observation",
+    attTitle:"Attachments", attAdd:"Attach a file", attDel:"Remove",
+    attHint:"The file is saved with the trial (up to ~1.5 MB): image, inspection report, micrograph, curve... Above that, only the reference is kept. Images appear in the PDF export.",
+    msgAtt:"Attachment added.", msgAttBig:"Large file: reference saved without content.",
+    steps: { normalisation:"Normalising", austenisation:"Austenitising + quench", revenu:"Tempering", revenu2:"Tempering 2 (lower T)" },
+    stepFields: { T:"T (°C)", holdH:"Holding (h)", ramp:"Ramp rate (°C/h)", four:"Furnace name", num:"Treatment no.", pos:"Treatment position" },
+    actif:"Performed", per4:"furnace · no. · position",
+    prefillTitle:"Pre-fill from standard", prefillLabel:"Standard grade", prefillNone:"— Choose a grade —",
+    prefillHint:"Applies the indicative composition, the typical heat treatment from the standard, computes Ac1/Ac3/Ms/Mf/Bs and CEV, and pre-fills the expected mechanical values (also added to the notes). Your furnace, treatment no., position and ramp rates are kept. Tick or untick each step (normalising, quench, temper, temper 2) to build the cycle.",
+    prefillIndicative:"Indicative values (mid of the standard range) - adjust to your cast analysis and refer to the standard for exact ranges.",
+    expPrefix:"Expected (standard)", msgGrade:"Grade applied: ",
+    recalcBtn:"Recompute Ac1/Ac3/Ms/Mf/Bs + CEV", msgRecalc:"Computed values updated from the composition.",
+    t27Btn:"Estimate T27 (KV interpolated at 27 J)", msgT27Done:"Estimated T27: {v} °C (KV interpolated at 27 J, test bar).", msgT27NoData:"Cannot estimate T27: enter KV values (test bar) at at least two different temperatures bracketing 27 J.",
+    msgRecalcSoft:"Computed values filled in (empty fields only): {k}.", msgRecalcKept:"Nothing overwritten: all computed values are already filled in. Clear a field to recompute it.",
+    msgGradeSoft:"Grade applied (your entries kept, only empty fields pre-filled): ", meanLbl:"mean", minLbl:"min", maxLbl:"max",
+    gradeGroups:{ g10293:"EN 10293 · General engineering cast steels", g520:"SEW 520 · High-strength weldable cast steel (30-500 mm)", g283:"EN 10283 · Stainless cast steels" },
+    f: { essai:"Trial no.", batch:"Batch no.", tt:"HT ref. (no.)", nuance:"Grade / designation", date:"Date" },
+    tt: { medium:"Quenching medium", cool:"Cooling after tempering", customRate:"Quench rate (°C/s, optional)" },
+    comp: { C:"C (%)", Mn:"Mn (%)", Si:"Si (%)", Cr:"Cr (%)", Ni:"Ni (%)", Mo:"Mo (%)", V:"V (%)", Al:"Al (%)", S:"S (%)", P:"P (%)", Ti:"Ti (%)", Nb:"Nb (%)", La:"La (%)" },
+    res: { Ac1:"Ac1 (°C)", Ac3:"Ac3 (°C)", Ms:"Ms (°C)", Mf:"Mf (°C)", Bs:"Bs (°C)", grainASTM:"Grain ASTM", HV:"HV", HB:"HB", Rm:"Rm (MPa)", Rp:"Rp (MPa)", A:"A (%)", Z:"Z (%)", KV20:"KV +20 °C (J)", KV0:"KV 0 °C (J)", KVm20:"KV -20 °C (J)", KVm40:"KV -40 °C (J)", T27:"T27 (°C)", CEV:"CEV" },
+    medium: { eau:"Water", eauPolymere:"Polymer", huile:"Oil", air:"Air / normalising" },
+    cool: { eauRapide:"Rapid water (recommended)", airSouffle:"Forced air", four:"Furnace (slow - not recommended)" },
+    structs: { martensite:"martensite", bainite:"bainite", "ferrite-perlite":"ferrite-pearlite" },
+    cycleTitle:"Heat treatment cycles (overlay)",
+    cycleHint:"Ramps computed from each treatment's ramp rate. Tick or untick each step in the form (normalising, quench, temper, temper 2) to build the cycle. Cooling after tempering: rapid water recommended with P = 0.015% (the 375-575 °C embrittlement range must be crossed quickly).",
+    barTitle:"Result comparison", radarTitle:"Composition (spider chart, 6 trials max)",
+    tttTitle:"TTT diagram (isothermal) - computed from the chemical analysis",
+    tttHint:"Ferrite-pearlite and bainite start curves, Ms/Mf/Bs lines, austenite field (Ac1-Ac3). Teaching formulas: Andrews (Ac1, Ac3, Ms), Steven-Haynes (Bs); nose position estimated from hardenability (Cr, Mo, Ni, Mn, C).",
+    trcTitle:"CCT diagram (continuous cooling) - active trial", trcOf:"CCT of trial:",
+    trcHint:"Constant-rate cooling curves (log t plot). The final structure is inferred from the domain crossing: martensitic (red), bainitic (orange), ferrite-pearlite (blue).",
+    trcTable: { rate:"Cooling rate", struct:"Estimated final structure", ttrans:"Transformation T reached" },
+    ficheTitle:"Summary sheet (displayed trials)",
+    ficheRows: { calc:"Ac1/Ac3/Ms/Mf computed (°C)", noseEst:"Estimated TTT nose (s)", typeStruct:"Structure type", t27est:"Estimated T27 (KV interpolated at 27 J)", diffRm:"Rm deviation casting/bar (%)", diffRp:"Rp deviation casting/bar (%)" },
+    plan: { title:"Production schedule", hdrStep:"Step", hdrDate:"Date", done:"Closed", ext:"Possible outsourcing", who:"Subcontractor", subStepsLbl:"Steps concerned (option)", today:"Today", late:"Late", todo:"Upcoming", solid:"solid", light:"faded", redEdge:"red outline", weekLbl:"W", noDates:"No dates planned - fill the dates in the trial form (Schedule section).",
+      steps: { dev:"0 · Product development (CAD / tooling)", fonderie:"1 · Foundry (core shop / moulding / pouring)", parach:"2 · Finishing (cut-off / fettling / machining)", tt:"3 · Heat treatment", cndq:"4 · NDT / quality (PPAP, NDT, testing)", doc:"5 · Quality documentation", expedition:"6 · Shipping to customer" } },
+    ficheCtrl:"Inspection status", ficheAtt:"Attachments",
+    selectTrial:"Tick at least one trial.", noValues:"No value entered for",
+    embrittleZone:"375-575 °C embrittlement zone: cross quickly (rapid water)",
+    austenitization:"Austenitising", quench:"Quench", tempering:"Tempering", coolAfter:"Cooling",
+    timeAxis:"time (h)", tempAxis:"T (°C)",
+    nose:"nose", fpStart:"F+P start", bStart:"bainite start", austField:"Austenite field", h:"h",
+    msgSaved:"Trial saved.", msgDeleted:"Trial deleted.", msgDup:"Trial duplicated.",
+    msgExport:"JSON export generated.", msgImportOk:"Import successful: ", msgImportErr:"Could not import: invalid JSON file.",
+    footer:"PDF export: print the page (button or Ctrl+P) and choose 'Save as PDF' - the complete file (dates, treatments with furnace/no./position, inspection statuses, attachments) is included. Data stays in the browser between sessions."
+  },
+  de: {
+    title: "Versuchsheft - Gussstähle (EN 10293 / SEW 520 / EN 10283)",
+    sub: "Vollständiges Dossier pro Versuch: Charge + WKB-Nr., Termine, TTT/ZSK-Diagramme aus der chemischen Analyse, Gefüge und Korngröße, Prüfungen (maßhaltig, UT, MT, RX) OK / nicht-OK, Anhänge, JSON-Export/Import, PDF-Export.",
+    newTrial: "+ Neuer Versuch", exportJson: "JSON-Export", importJson: "JSON-Import", exportPdf: "PDF-Export",
+    trialsTitle: "Gespeicherte Versuche - zum Anzeigen der Kurven markieren",
+    th: { shown:"Anzeige", essai:"Versuchsnr.", batch:"Chargennr.", tt:"WKB-Nr.", date:"Datum", nuance:"Güte", ttreat:"Wärmebehandlung", t27:"T27", kvm40:"KV -40 °C", ctrl:"Prüfungen", actions:"Aktionen" },
+    modify:"Bearbeiten", duplicate:"Duplizieren", del:"Löschen", moveUp:"Nach oben", moveDown:"Nach unten",
+    formNew:"Neuer Versuch", formEdit:"Versuch bearbeiten", save:"Versuch speichern", cancel:"Abbrechen",
+    compTitle:"Zusammensetzung (Masse-%)", ttTitle:"Wärmebehandlung (Normalisieren, Austenitisieren + Abschrecken, Anlassen, Anlassen 2)", resTitle:"Ergebnisse (Simulator / Versuche)", resTitleBar:"Mechanische Ergebnisse - getrennter Probestab (Simulator / Versuche)", resTitlePiece:"Mechanische Ergebnisse - am Gussstück (entnommene Proben)", pieceSuffix:" (am Stück)", mechTitle:"Mechanische Prüfungen - getrennter Probestab und/oder dem Gussstück entnommen", calcTitle:"Berechnete Werte, Härte und Gefüge", srcBar:"Probestab", srcPiece:"Am Gussstück", mechPrintTitle:"Mechanische Prüfungen (Zug und Kerbschlag)", tractionTitle:"Zugversuch: Rp0.2 und Rm (MPa) - Stab voll / Stück gestrichelt", kvTitle:"Kerbschlagarbeit KV (J) vs. Temperatur - rote Linie 27 J, Dreieck = T27", notesLabel:"Notizen / Beobachtung",
+    datesTitle:"Termine des Dossiers",
+    dates: { lancement:"Starttermin", coulee:"Gießtermin", parach:"Fertigstellungstermin", controle:"Prüftermin", expedition:"Versandtermin an Kunden" },
+    structTitle:"Erhaltenes Gefüge",
+    typeStructure:"Gefügetyp (angelassener Martensit, bainitisch, gemischt...)",
+    ctrlTitle:"Prüfungen (ZfP, Maßhaltigkeit) und metallografische Untersuchung - Status OK / nicht OK",
+    ctrls: { dimensionnel:"Maßhaltigkeit", ultrasons:"Ultraschallprüfung (UT)", magnetoscopie:"Magnetpulverprüfung (MT)", rx:"Durchstrahlungsprüfung (RX)", micrographie:"Mikrographie (Gefügebericht)" },
+    statut: { ok:"OK", nok:"Nicht OK", na:"N/A" },
+    obsLabel:"Bemerkung",
+    attTitle:"Anhänge", attAdd:"Datei anhängen", attDel:"Entfernen",
+    attHint:"Die Datei wird mit dem Versuch gespeichert (bis ~1,5 MB): Bild, Prüfbericht, Mikroaufnahme, Kurve... Darüber hinaus wird nur die Referenz gespeichert. Bilder erscheinen im PDF-Export.",
+    msgAtt:"Anhang hinzugefügt.", msgAttBig:"Große Datei: Referenz ohne Inhalt gespeichert.",
+    steps: { normalisation:"Normalisieren", austenisation:"Austenitisieren + Abschrecken", revenu:"Anlassen", revenu2:"Anlassen 2 (niedrigere T)" },
+    stepFields: { T:"T (°C)", holdH:"Haltedauer (h)", ramp:"Aufheizgeschw. (°C/h)", four:"Ofenname", num:"Behandlungsnr.", pos:"Behandlungsposition" },
+    actif:"Durchgeführt", per4:"Ofen · Nr. · Position",
+    prefillTitle:"Vorbefüllung nach Norm", prefillLabel:"Normgüte", prefillNone:"— Güte wählen —",
+    prefillHint:"Übernimmt die ungefähre Zusammensetzung und die typische Wärmebehandlung der Norm, berechnet Ac1/Ac3/Ms/Mf/Bs und CEV und füllt die erwarteten mechanischen Werte vor (auch in den Notizen). Ofen, Behandlungsnr., Position und Aufheizgeschwindigkeit bleiben erhalten. Jede Stufe (Normalisieren, Abschrecken, Anlassen, Anlassen 2) an- oder abwählen, um den Zyklus aufzubauen.",
+    prefillIndicative:"Richtwerte (Mitte des Normbereichs) - an Ihre Gussanalyse anpassen; genaue Bereiche siehe Norm.",
+    expPrefix:"Erwartet (Norm)", msgGrade:"Güte angewendet: ",
+    recalcBtn:"Ac1/Ac3/Ms/Mf/Bs + CEV neu berechnen", msgRecalc:"Berechnete Werte aus der Analyse aktualisiert.",
+    t27Btn:"T27 schätzen (KV bei 27 J interpoliert)", msgT27Done:"Geschätztes T27: {v} °C (KV bei 27 J interpoliert, Probestab).", msgT27NoData:"T27 nicht schätzbar: KV-Werte (Probestab) bei mindestens zwei verschiedenen Temperaturen eingeben, die 27 J einschließen.",
+    msgRecalcSoft:"Berechnete Werte ergänzt (nur leere Felder): {k}.", msgRecalcKept:"Nichts überschrieben: alle berechneten Werte sind bereits ausgefüllt. Feld löschen, um es neu zu berechnen.",
+    msgGradeSoft:"Sorte angewendet (Eingaben bleiben erhalten, nur leere Felder vorbelegt): ", meanLbl:"Mw.", minLbl:"min", maxLbl:"max",
+    gradeGroups:{ g10293:"EN 10293 · Stahlguss für den allgemeinen Maschinenbau", g520:"SEW 520 · Hochfester Stahlguss mit guter Schweißeignung (30-500 mm)", g283:"EN 10283 · Nichtrostender Stahlguss" },
+    f: { essai:"Versuchsnr.", batch:"Chargennr.", tt:"WKB-Nr.", nuance:"Güte / Bezeichnung", date:"Datum" },
+    tt: { medium:"Abschreckmedium", cool:"Abkühlung nach dem Anlassen", customRate:"Abkühlgeschw. (°C/s, optional)" },
+    comp: { C:"C (%)", Mn:"Mn (%)", Si:"Si (%)", Cr:"Cr (%)", Ni:"Ni (%)", Mo:"Mo (%)", V:"V (%)", Al:"Al (%)", S:"S (%)", P:"P (%)", Ti:"Ti (%)", Nb:"Nb (%)", La:"La (%)" },
+    res: { Ac1:"Ac1 (°C)", Ac3:"Ac3 (°C)", Ms:"Ms (°C)", Mf:"Mf (°C)", Bs:"Bs (°C)", grainASTM:"Korngröße ASTM", HV:"HV", HB:"HB", Rm:"Rm (MPa)", Rp:"Rp (MPa)", A:"A (%)", Z:"Z (%)", KV20:"KV +20 °C (J)", KV0:"KV 0 °C (J)", KVm20:"KV -20 °C (J)", KVm40:"KV -40 °C (J)", T27:"T27 (°C)", CEV:"CEV" },
+    medium: { eau:"Wasser", eauPolymere:"Wasser-Polymer", huile:"Öl", air:"Luft / Normalisieren" },
+    cool: { eauRapide:"Schnelles Wasser (empfohlen)", airSouffle:"Gebläseluft", four:"Ofen (langsam - nicht empfohlen)" },
+    structs: { martensite:"Martensit", bainite:"Bainit", "ferrite-perlite":"Ferrit-Perlit" },
+    cycleTitle:"Wärmebehandlungszyklen (Überlagerung)",
+    cycleHint:"Aufheizen berechnet aus der Aufheizgeschwindigkeit jeder Behandlung. Jede Stufe im Formular an- oder abwählen (Normalisieren, Abschrecken, Anlassen, Anlassen 2), um den Zyklus aufzubauen. Abkühlung nach dem Anlassen: schnelles Wasser empfohlen bei P = 0,015 % (Versprödungsbereich 375-575 °C schnell durchfahren).",
+    barTitle:"Ergebnisvergleich", radarTitle:"Zusammensetzung (Netzdiagramm, max. 6 Versuche)",
+    tttTitle:"TTT-Diagramm (isotherm) - aus der chemischen Analyse berechnet",
+    tttHint:"Beginn der Ferrit-Perlit- und Bainitumwandlung, Ms/Mf/Bs-Linien, Austenitgebiet (Ac1-Ac3). Didaktische Formeln: Andrews (Ac1, Ac3, Ms), Steven-Haynes (Bs); Nasenposition abgeschätzt aus der Härtbarkeit (Cr, Mo, Ni, Mn, C).",
+    trcTitle:"ZSK-Diagramm (kontinuierliche Abkühlung) - aktiver Versuch", trcOf:"ZSK des Versuchs:",
+    trcHint:"Abkühlkurven mit konstanter Geschwindigkeit (log t-Darstellung). Endgefüge aus dem Kurvenverlauf abgeleitet: martensitisch (rot), bainitisch (orange), Ferrit-Perlit (blau).",
+    trcTable: { rate:"Abkühlgeschwindigkeit", struct:"Geschätztes Endgefüge", ttrans:"Erreichte Umwandlungstemp." },
+    ficheTitle:"Zusammenfassendes Datenblatt (angezeigte Versuche)",
+    ficheRows: { calc:"Ac1/Ac3/Ms/Mf berechnet (°C)", noseEst:"Geschätzte TTT-Nase (s)", typeStruct:"Gefügetyp", t27est:"Geschätztes T27 (KV bei 27 J interpoliert)", diffRm:"Rm-Abweichung Stück/Stab (%)", diffRp:"Rp-Abweichung Stück/Stab (%)" },
+    plan: { title:"Realisierungsplanung", hdrStep:"Schritt", hdrDate:"Datum", done:"Abgeschlossen", ext:"Mögliche Vergabe", who:"Subunternehmer", subStepsLbl:"Betroffene Schritte (Option)", today:"Heute", late:"Verspätung", todo:"Bevorstehend", solid:"voll", light:"blass", redEdge:"roter Rand", weekLbl:"KW", noDates:"Keine Termine geplant - Daten im Versuchsformular eintragen (Abschnitt Planung).",
+      steps: { dev:"0 · Produktentwicklung (CAD / Werkzeug)", fonderie:"1 · Gießerei (Kern / Formen / Abguss)", parach:"2 · Nacharbeiten (Trennen / Putzen / Bearbeiten)", tt:"3 · Wärmebehandlung", cndq:"4 · ZFP / Qualität (PPAP, ZFP, Prüfung)", doc:"5 · Qualitätsdokumentation", expedition:"6 · Versand an Kunden" } },
+    ficheCtrl:"Prüfstatus", ficheAtt:"Anhänge",
+    selectTrial:"Mindestens einen Versuch markieren.", noValues:"Keine Werte eingegeben für",
+    embrittleZone:"Versprödungsbereich 375-575 °C: schnell durchfahren (schnelles Wasser)",
+    austenitization:"Austenitisierung", quench:"Abschrecken", tempering:"Anlassen", coolAfter:"Abkühlung",
+    timeAxis:"Zeit (h)", tempAxis:"T (°C)",
+    nose:"Nase", fpStart:"F+P-Beginn", bStart:"Bainit-Beginn", austField:"Austenitgebiet", h:"h",
+    msgSaved:"Versuch gespeichert.", msgDeleted:"Versuch gelöscht.", msgDup:"Versuch dupliziert.",
+    msgExport:"JSON-Export erstellt.", msgImportOk:"Import erfolgreich: ", msgImportErr:"Import nicht möglich: ungültige JSON-Datei.",
+    footer:"PDF-Export: Seite drucken (Schaltfläche oder Strg+P) und 'Als PDF speichern' wählen - das vollständige Dossier (Termine, Behandlungen mit Ofen/Nr./Position, Prüfstatus, Anhänge) ist enthalten. Daten bleiben zwischen Sitzungen im Browser (localStorage)."
+  }
+};
+function T(key){ var d = I18N[state.lang] || I18N.fr; return d[key] !== undefined ? d[key] : I18N.fr[key]; }
+
+/* ---------------- Modèle & constantes ---------------- */
+var PALETTE = ["#ef4444","#16a34a","#2563eb","#f59e0b","#8b5cf6","#0ea5e9","#ec4899","#65a30d"];
+var COMP_KEYS = ["C","Mn","Si","Cr","Ni","Mo","V","Al","S","P","Ti","Nb","La"];
+var RES_KEYS = ["Ac1","Ac3","Ms","Mf","Bs","grainASTM","HV","HB","Rm","Rp","A","Z","KV20","KV0","KVm20","KVm40","T27","CEV"];
+var RES_PIECE_KEYS = ["Rm","Rp","A","Z","KV20","KV0","KVm20","KVm40"];
+var METRICS = ["T27","KV20","KV0","KVm20","KVm40","Rm","Rp","A","Z","HV","CEV","grainASTM"];
+var MEDIUM_KEYS = ["eau","eauPolymere","huile","air"];
+var COOL_KEYS = ["eauRapide","airSouffle","four"];
+var DATE_KEYS = ["lancement","coulee","parach","controle","expedition"];
+var CTRL_KEYS = ["dimensionnel","ultrasons","magnetoscopie","rx","micrographie"];
+var STATUT_KEYS = ["na","ok","nok"];
+var STATUT_COLORS = { ok:"#16a34a", nok:"#dc2626", na:"#cbd5e1" };
+var STEP_KEYS = ["normalisation","austenisation","revenu","revenu2"];
+var STEP_FIELD_KEYS = ["T","holdH","ramp","four","num","pos"];
+var ATT_MAX = 1.5 * 1024 * 1024;
+var PLAN_KEYS = ["dev","fonderie","parach","tt","cndq","doc","expedition"];
+function planLabel(k){ return (T("plan").steps || {})[k] || k; }
+function emptyPlan(){ var o = {}; PLAN_KEYS.forEach(function(k){ o[k] = { date:"", done:false }; }); o.subPossible = false; o.subWho = ""; o.subSteps = ""; return o; }
+function todayISO(){ return new Date().toISOString().slice(0, 10); }
+function isoWeek(ts){
+  var DAY = 864e5, d = new Date(ts);
+  d.setUTCHours(0,0,0,0);
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  var y0 = Date.UTC(d.getUTCFullYear(), 0, 1);
+  return Math.ceil(((d.getTime() - y0) / DAY + 1) / 7);
+}
+
+/* ---------------- Nuances normées (pré-remplissage indicatif) ----------------
+   comp : valeurs visées indicatives (milieu de fourchette normée).
+   tt : traitement thermique type de la norme (EN 10293 suffixes +N/+NT/+QT,
+        SEW 520 Tafel 5 austénitisation/vingt, EN 10283 mise en solution).
+   exp : propriétés attendues (Re/Rm/A/KV) selon la norme ou des fonderies de référence. */
+var GRADES = [
+  /* EN 10293 - aciers moulés d'usage général */
+  { key:"GE200", std:"en10293", stds:"EN 10293", num:"1.0420",
+    comp:{C:0.13,Mn:0.55,Si:0.40,S:0.012,P:0.025},
+    tt:{aust:{T:"910",holdH:"2"},rev:{T:"",holdH:""},medium:"air",cool:"airSouffle"},
+    exp:{re:"≥ 200",rm:"380-530",a:"≥ 25",kv:"≥ 27 J (+20 °C)"} },
+  { key:"GE240", std:"en10293", stds:"EN 10293", num:"1.0446",
+    comp:{C:0.17,Mn:0.70,Si:0.40,S:0.012,P:0.025},
+    tt:{aust:{T:"900",holdH:"2"},rev:{T:"",holdH:""},medium:"air",cool:"airSouffle"},
+    exp:{re:"≥ 240",rm:"450-600",a:"≥ 22",kv:"≥ 27 J (+20 °C)"} },
+  { key:"G17Mn5", std:"en10293", stds:"EN 10293", num:"1.1131",
+    comp:{C:0.18,Mn:1.20,Si:0.40,S:0.015,P:0.018},
+    tt:{aust:{T:"900",holdH:"2"},rev:{T:"",holdH:""},medium:"air",cool:"airSouffle"},
+    exp:{re:"≥ 240",rm:"420-540",a:"≥ 24",kv:"≥ 45 J (+20 °C)"} },
+  { key:"G20Mn5", std:"en10293", stds:"EN 10293", num:"1.6220",
+    comp:{C:0.20,Mn:1.20,Si:0.40,Ni:0.15,S:0.015,P:0.018},
+    tt:{aust:{T:"900",holdH:"2"},rev:{T:"620",holdH:"2"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 360",rm:"500-650",a:"≥ 22",kv:"≥ 50 J (+20 °C)"} },
+  { key:"G24Mn6", std:"en10293", stds:"EN 10293 / SEW 520", num:"1.1118",
+    comp:{C:0.23,Mn:1.65,Si:0.45,S:0.012,P:0.015},
+    tt:{aust:{T:"910",holdH:"3"},rev:{T:"660",holdH:"3"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 550",rm:"700-800",a:"≥ 12",kv:"≥ 27 J (-20 °C)"} },
+  { key:"G28Mn6", std:"en10293", stds:"EN 10293", num:"1.1165",
+    comp:{C:0.28,Mn:1.50,Si:0.45,S:0.015,P:0.020},
+    tt:{aust:{T:"870",holdH:"2"},rev:{T:"620",holdH:"2"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 550",rm:"700-850",a:"≥ 10",kv:"≥ 31 J (+20 °C)"} },
+  { key:"G20Mo5", std:"en10293", stds:"EN 10293 / EN 10213", num:"1.5419",
+    comp:{C:0.19,Mn:0.70,Si:0.40,Mo:0.50,S:0.015,P:0.018},
+    tt:{aust:{T:"920",holdH:"2"},rev:{T:"660",holdH:"3"},medium:"eauPolymere",cool:"eauRapide"},
+    exp:{re:"≥ 245",rm:"440-590",a:"≥ 22",kv:"≥ 27 J (+20 °C)"} },
+  { key:"G17CrMo5-5", std:"en10293", stds:"EN 10293 / EN 10213", num:"1.7357",
+    comp:{C:0.17,Mn:0.70,Si:0.40,Cr:1.20,Mo:0.55,S:0.015,P:0.020},
+    tt:{norm:{actif:true,T:"940",holdH:"2"},aust:{T:"930",holdH:"2"},rev:{T:"690",holdH:"3"},medium:"eauPolymere",cool:"eauRapide"},
+    exp:{re:"≥ 315",rm:"490-690",a:"≥ 20",kv:"≥ 27 J (+20 °C)"} },
+  { key:"G26CrMo4", std:"en10293", stds:"EN 10293", num:"1.7221",
+    comp:{C:0.25,Mn:0.65,Si:0.40,Cr:1.00,Mo:0.22,S:0.015,P:0.020},
+    tt:{aust:{T:"880",holdH:"2"},rev:{T:"620",holdH:"3"},medium:"huile",cool:"eauRapide"},
+    exp:{re:"≥ 550",rm:"700-850",a:"≥ 10",kv:"≥ 18 J (+20 °C)"} },
+  { key:"G34CrMo4", std:"en10293", stds:"EN 10293", num:"1.7230",
+    comp:{C:0.34,Mn:0.65,Si:0.40,Cr:1.00,Mo:0.22,S:0.015,P:0.020},
+    tt:{aust:{T:"860",holdH:"2"},rev:{T:"620",holdH:"3"},medium:"huile",cool:"eauRapide"},
+    exp:{re:"≥ 540",rm:"700-850",a:"≥ 12",kv:"≥ 35 J (+20 °C)"} },
+  { key:"G42CrMo4", std:"en10293", stds:"EN 10293", num:"1.7231",
+    comp:{C:0.42,Mn:0.80,Si:0.40,Cr:1.00,Mo:0.22,S:0.015,P:0.020},
+    tt:{aust:{T:"850",holdH:"2"},rev:{T:"600",holdH:"3"},medium:"huile",cool:"eauRapide"},
+    exp:{re:"≥ 600",rm:"800-950",a:"≥ 12",kv:"≥ 31 J (+20 °C)"} },
+  { key:"G30CrMoV6-4", std:"en10293", stds:"EN 10293", num:"1.7725",
+    comp:{C:0.30,Mn:0.80,Si:0.40,Cr:1.50,Mo:0.40,V:0.10,S:0.015,P:0.020},
+    tt:{aust:{T:"920",holdH:"3"},rev:{T:"640",holdH:"3"},medium:"huile",cool:"eauRapide"},
+    exp:{re:"≥ 750",rm:"900-1100",a:"≥ 12",kv:"≥ 31 J (+20 °C)"} },
+  { key:"G35CrNiMo6-6", std:"en10293", stds:"EN 10293", num:"1.6579",
+    comp:{C:0.35,Mn:0.80,Si:0.40,Cr:1.55,Ni:1.55,Mo:0.25,S:0.015,P:0.020},
+    tt:{aust:{T:"860",holdH:"3"},rev:{T:"620",holdH:"3"},medium:"huile",cool:"eauRapide"},
+    exp:{re:"≥ 550",rm:"800-950",a:"≥ 12",kv:"≥ 31 J (+20 °C)"} },
+  { key:"G20NiMoCr4", std:"en10293", stds:"EN 10293", num:"1.6750",
+    comp:{C:0.20,Mn:1.00,Si:0.40,Cr:0.40,Ni:1.00,Mo:0.60,S:0.012,P:0.015},
+    tt:{aust:{T:"900",holdH:"2"},rev:{T:"620",holdH:"3"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 450",rm:"620-770",a:"≥ 16",kv:"≥ 40 J (+20 °C)"} },
+  { key:"G32NiCrMo8-5-4", std:"en10293", stds:"EN 10293", num:"1.6570",
+    comp:{C:0.31,Mn:0.80,Si:0.40,Cr:1.20,Ni:1.85,Mo:0.40,S:0.012,P:0.015},
+    tt:{aust:{T:"870",holdH:"2"},rev:{T:"600",holdH:"3"},medium:"huile",cool:"eauRapide"},
+    exp:{re:"≥ 700",rm:"850-1000",a:"≥ 16",kv:"≥ 50 J (+20 °C)"} },
+  { key:"G17NiCrMo13-6", std:"en10293", stds:"EN 10293 / SEW 520", num:"1.6781",
+    comp:{C:0.17,Mn:0.70,Si:0.35,Cr:1.55,Ni:3.25,Mo:0.52,S:0.012,P:0.012},
+    tt:{aust:{T:"860",holdH:"2"},rev:{T:"600",holdH:"3"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 650",rm:"800-950",a:"≥ 15",kv:"≥ 60 J (-80 °C)"} },
+  { key:"G30NiCrMo14", std:"en10293", stds:"EN 10293", num:"1.6771",
+    comp:{C:0.30,Mn:0.80,Si:0.40,Cr:1.00,Ni:3.50,Mo:0.45,S:0.015,P:0.020},
+    tt:{aust:{T:"850",holdH:"2"},rev:{T:"540",holdH:"3"},medium:"huile",cool:"eauRapide"},
+    exp:{re:"≥ 800",rm:"950-1100",a:"≥ 10",kv:"≥ 30 J (+20 °C)"} },
+  { key:"G9Ni14", std:"en10293", stds:"EN 10293", num:"1.5638",
+    comp:{C:0.09,Mn:0.65,Si:0.35,Ni:3.50,S:0.012,P:0.012},
+    tt:{aust:{T:"850",holdH:"2"},rev:{T:"620",holdH:"2"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 350",rm:"450-600",a:"≥ 20",kv:"≥ 60 J (-60 °C)"} },
+  { key:"GX9Ni5", std:"en10293", stds:"EN 10293", num:"1.5681",
+    comp:{C:0.09,Mn:0.65,Si:0.35,Ni:5.00,S:0.012,P:0.012},
+    tt:{aust:{T:"850",holdH:"2"},rev:{T:"600",holdH:"2"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 400",rm:"500-650",a:"≥ 20",kv:"≥ 60 J (-100 °C)"} },
+  /* SEW 520 - acier moulé haute résistance avec bonne soudabilité (30-500 mm) */
+  { key:"G18CrMnMo5-5", std:"sew520", stds:"SEW 520", num:"1.7352",
+    comp:{C:0.18,Mn:1.00,Si:0.45,Cr:1.20,Mo:0.55,S:0.012,P:0.018},
+    tt:{aust:{T:"930",holdH:"3"},rev:{T:"630",holdH:"3"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 600 (palier I)",rm:"750-900",a:"≥ 12",kv:"≥ 30 J (+20 °C)"} },
+  { key:"G12MnMo7-4", std:"sew520", stds:"SEW 520", num:"1.5431",
+    comp:{C:0.12,Mn:1.40,Si:0.40,Mo:0.40,S:0.012,P:0.018},
+    tt:{norm:{actif:true,T:"900",holdH:"2"},aust:{T:"920",holdH:"2"},rev:{T:"610",holdH:"2"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 450",rm:"620-770",a:"≥ 16",kv:"≥ 40 J (+20 °C)"} },
+  { key:"G20MnMoNi5-5", std:"sew520", stds:"SEW 520", num:"1.6309",
+    comp:{C:0.20,Mn:1.15,Si:0.40,Ni:1.15,Mo:0.30,S:0.012,P:0.018},
+    tt:{aust:{T:"900",holdH:"2"},rev:{T:"620",holdH:"3"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 500",rm:"650-800",a:"≥ 14",kv:"≥ 45 J (-40 °C)"} },
+  { key:"G18NiMoCr3-6", std:"sew520", stds:"SEW 520 / EN 10340", num:"1.6759",
+    comp:{C:0.18,Mn:1.00,Si:0.50,Cr:0.70,Ni:0.90,Mo:0.80,S:0.012,P:0.018},
+    tt:{aust:{T:"930",holdH:"2"},rev:{T:"610",holdH:"3"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 700",rm:"830-980",a:"≥ 12",kv:"≥ 40 J (+20 °C)"} },
+  { key:"G22NiMoCr5-6", std:"sew520", stds:"SEW 520", num:"1.6760",
+    comp:{C:0.21,Mn:0.90,Si:0.40,Cr:0.70,Ni:1.45,Mo:0.55,S:0.012,P:0.012},
+    tt:{aust:{T:"930",holdH:"2"},rev:{T:"585",holdH:"3"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 950",rm:"1050-1200",a:"≥ 10",kv:"≥ 40 J (-40 °C)"} },
+  { key:"G14NiCrMo10-6", std:"sew520", stds:"SEW 520 / SEW 685", num:"1.6779",
+    comp:{C:0.15,Mn:0.90,Si:0.35,Cr:1.35,Ni:2.95,Mo:0.60,S:0.012,P:0.015},
+    tt:{aust:{T:"900",holdH:"2"},rev:{T:"650",holdH:"3"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 550",rm:"650-800",a:"≥ 16",kv:"≥ 90 J (+20 °C)"} },
+  { key:"G17CrMo9-10", std:"sew520", stds:"EN 10293 / SEW 520 / EN 10213", num:"1.7379",
+    comp:{C:0.17,Mn:0.70,Si:0.45,Cr:2.25,Mo:1.05,S:0.012,P:0.018},
+    tt:{aust:{T:"950",holdH:"3"},rev:{T:"650",holdH:"4"},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 500",rm:"650-800",a:"≥ 18",kv:"≥ 40 J (+20 °C)"} },
+  /* EN 10283 - aciers moulés inoxydables */
+  { key:"GX4CrNi13-4", std:"en10283", stds:"EN 10283 / EN 10293 / SEW 520", num:"1.4317",
+    comp:{C:0.04,Mn:0.70,Si:0.40,Cr:12.80,Ni:4.20,Mo:0.35,S:0.010,P:0.025},
+    tt:{aust:{T:"1000",holdH:"2"},rev:{T:"620",holdH:"3"},rev2:{T:"600",holdH:"3"},medium:"air",cool:"airSouffle"},
+    exp:{re:"≥ 550",rm:"760-960",a:"≥ 15",kv:"≥ 50 J (+20 °C)"},
+    note:"Martensitique 13-4 : double revenu usuel (620 puis 600 °C)." },
+  { key:"GX4CrNiMo16-5-1", std:"en10283", stds:"EN 10283", num:"1.4405",
+    comp:{C:0.04,Mn:0.70,Si:0.40,Cr:16.00,Ni:5.00,Mo:1.10,S:0.010,P:0.030},
+    tt:{aust:{T:"1030",holdH:"2"},rev:{T:"580",holdH:"3"},medium:"huile",cool:"airSouffle"},
+    exp:{re:"≥ 540",rm:"760-960",a:"≥ 15",kv:"≥ 50 J (+20 °C)"} },
+  { key:"GX2CrNiMoN22-5-3", std:"en10283", stds:"EN 10283 / EN 10213", num:"1.4470",
+    comp:{C:0.025,Mn:1.00,Si:0.80,Cr:22.00,Ni:5.50,Mo:3.00,S:0.010,P:0.030},
+    tt:{aust:{T:"1080",holdH:"2"},rev:{T:"",holdH:""},medium:"eau",cool:"eauRapide"},
+    exp:{re:"≥ 420",rm:"600-800",a:"≥ 20",kv:"≥ 30 J (+20 °C)"},
+    struct:"Austéno-ferritique duplex (visé)",
+    note:"Duplex : mise en solution 1050-1100 °C + trempe eau, pas de revenu. Diagrammes TTT/TRC non applicables (formules bas alliés)." }
+];
+var EXP_PREFIXES = ["Attendu (norme)","Expected (standard)","Erwartet (Norm)"];
+function gradeByKey(k){ var r = null; GRADES.forEach(function(g){ if (g.key === k) r = g; }); return r; }
+
+function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7).toUpperCase(); }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\"/g,"&quot;").replace(/'/g,"&#39;"); }
+function n(v){ if (v === null || v === undefined || v === "") return null; var x = parseFloat(String(v).replace(",", ".")); return isNaN(x) ? null : x; }
+function emptyComp(){ var o={}; COMP_KEYS.forEach(function(k){o[k]="";}); return o; }
+function emptyRes(){ var o={}; RES_KEYS.forEach(function(k){o[k]="";}); return o; }
+function emptyResP(){ var o={}; RES_PIECE_KEYS.forEach(function(k){o[k]="";}); return o; }
+function emptyDates(){ var o={}; DATE_KEYS.forEach(function(k){o[k]="";}); return o; }
+function emptyCtrl(){ var o={}; CTRL_KEYS.forEach(function(k){o[k]={statut:"na",obs:""};}); return o; }
+function emptyStep(def){ var o={ actif: !!def }; STEP_FIELD_KEYS.forEach(function(k){o[k]="";}); return o; }
+function emptySteps(){ return { normalisation: emptyStep(false), austenisation: emptyStep(true), revenu: emptyStep(true), revenu2: emptyStep(false) }; }
+function compLabel(k){ return T("comp")[k] || k; }
+function resLabel(k){ return T("res")[k] || k; }
+function mediumLabel(m){ return (T("medium")[m]) || m; }
+function coolLabel(c){ return (T("cool")[c]) || c; }
+function structLabel(s){ return (T("structs")[s]) || s; }
+function ctrlLabel(k){ return (T("ctrls")[k]) || k; }
+function statutLabel(s){ return (T("statut")[s]) || s; }
+function dateLabel(k){ return (T("dates")[k]) || k; }
+function stepLabel(k){ return (T("steps")[k]) || k; }
+function stepFieldLabel(f){ return (T("stepFields")[f]) || f; }
+
+function seedTrial(o){
+  o = o || {};
+  var ctrl = emptyCtrl();
+  if (o.ctrl) CTRL_KEYS.forEach(function(k){ if (o.ctrl[k]) ctrl[k] = Object.assign({statut:"na",obs:""}, o.ctrl[k]); });
+  var steps = emptySteps();
+  if (o.tt && o.tt.steps) {
+    STEP_KEYS.forEach(function(k){
+      if (o.tt.steps[k]) steps[k] = Object.assign(emptyStep(k !== "normalisation" && k !== "revenu2"), o.tt.steps[k]);
+    });
+  } else if (o.tt) {
+    /* compat anciennes données plates */
+    steps.austenisation = Object.assign(emptyStep(true), { T:o.tt.austT||"940", holdH:o.tt.holdH||"4" });
+    steps.revenu = Object.assign(emptyStep(true), { T:o.tt.temperT||"590", holdH:o.tt.temperH||"4" });
+  }
+  return { id: o.id || newId(), essai:o.essai||"", batch:o.batch||"", ttRef:o.ttRef||"", date:o.date||"",
+    nuance:o.nuance||"", notes:o.notes||"", typeStructure:o.typeStructure||"", gradeRef:o.gradeRef||"",
+    dates: Object.assign(emptyDates(), o.dates||{}),
+    ctrl: ctrl,
+    attachments: Array.isArray(o.attachments) ? o.attachments : [],
+    comp: Object.assign(emptyComp(), o.comp||{}),
+    tt: { steps: steps,
+          medium: (o.tt && o.tt.medium) || "eau",
+          coolAfterTemper: (o.tt && o.tt.coolAfterTemper) || "eauRapide",
+          customRate: (o.tt && o.tt.customRate) || "" },
+    res: Object.assign(emptyRes(), o.res||{}),
+    resP: Object.assign(emptyResP(), o.resP||{}),
+    plan: (function(){
+      var p = emptyPlan();
+      if (o.plan) {
+        PLAN_KEYS.forEach(function(k){ if (o.plan[k]) p[k] = Object.assign({date:"",done:false}, o.plan[k]); });
+        /* migration : anciennes etapes fines -> etapes macro */
+        var legacy = { dev:["cao","outillage"], fonderie:["noyautage","moulage","coulee"], parach:["coupe"], cndq:["ppap","pipap","cnd","soudure","cndEssai"] };
+        Object.keys(legacy).forEach(function(nk){
+          if (p[nk] && p[nk].date) return;
+          var ds = legacy[nk].map(function(ok){ return o.plan[ok]; }).filter(function(q){ return q && q.date; });
+          if (!ds.length) return;
+          p[nk].date = ds.map(function(q){ return q.date; }).sort()[0];
+          p[nk].done = ds.every(function(q){ return q.done; });
+        });
+        ["subPossible","subWho","subSteps"].forEach(function(s){ if (o.plan[s] !== undefined) p[s] = o.plan[s]; });
+      }
+      return p;
+    })() };
+}
+
+var SEED = [
+  seedTrial({ essai:"E-001", batch:"B-2026-041", ttRef:"TT-01", date:"2026-11-02", nuance:"Nuance initiale (Ni 1,05)",
+    notes:"Trempe eau, revenu 580 °C/6 h. T27 limite.",
+    typeStructure:"Martensite revenue, grain ASTM 7,3",
+    dates:{ lancement:"2026-10-20", coulee:"2026-10-29", parach:"2026-11-10", controle:"2026-11-12", expedition:"" },
+    ctrl:{ dimensionnel:{statut:"ok",obs:""}, ultrasons:{statut:"nok",obs:"Indication à mi-épaisseur"}, magnetoscopie:{statut:"ok",obs:""}, rx:{statut:"na",obs:""}, micrographie:{statut:"ok",obs:"Martensite revenue, grain ASTM 7,3 - rapport joint"} },
+    comp:{C:0.21,Mn:1.00,Si:0.40,Cr:0.75,Ni:1.05,Mo:0.60,V:0,Al:0.04,S:0.015,P:0.010},
+    tt:{ steps:{ normalisation:{actif:false}, austenisation:{T:"940",holdH:"6",ramp:"200",four:"Four pit 1",num:"TT-01-A",pos:"Z2"}, revenu:{T:"580",holdH:"6",ramp:"180",four:"Four revenu 2",num:"TT-01-R",pos:"Z5"} },
+         medium:"eau", coolAfterTemper:"four" },
+    res:{Ac1:718.9,Ac3:851.9,Ms:384.8,Mf:169.8,grainASTM:7.3,HV:229,HB:229,Rm:710,Rp:420,A:19.6,Z:36,KV20:56,KV0:50,KVm20:46,KVm40:20,T27:-32,CEV:0.717} }),
+  seedTrial({ essai:"E-002", batch:"B-2026-041", ttRef:"TT-02", date:"2026-11-05", nuance:"Nuance microalliée (V/Ti/Nb/La)",
+    notes:"Grain fin obtenu mais P remonté à 0,015 %.",
+    typeStructure:"Martensite revenue, grain ASTM 10,9",
+    dates:{ lancement:"2026-10-20", coulee:"2026-10-29", parach:"2026-11-10", controle:"2026-11-12", expedition:"" },
+    ctrl:{ dimensionnel:{statut:"ok",obs:""}, ultrasons:{statut:"ok",obs:""}, magnetoscopie:{statut:"ok",obs:""}, rx:{statut:"ok",obs:""}, micrographie:{statut:"ok",obs:"Grain fin ASTM 10,9 confirmé au cœur 50 mm"} },
+    comp:{C:0.21,Mn:1.00,Si:0.40,Cr:0.75,Ni:1.29,Mo:0.60,V:0.20,Al:0.05,S:0.015,P:0.015,Ti:0.03,Nb:0.03,La:0.02},
+    tt:{ steps:{ normalisation:{actif:false}, austenisation:{T:"940",holdH:"6",ramp:"200",four:"Four pit 1",num:"TT-02-A",pos:"Z1"}, revenu:{T:"580",holdH:"6",ramp:"180",four:"Four revenu 2",num:"TT-02-R",pos:"Z4"} },
+         medium:"eau", coolAfterTemper:"four" },
+    res:{Ac1:714.8,Ac3:875.8,Ms:380.0,Mf:165.0,grainASTM:10.9,HV:236,HB:236,Rm:732,Rp:499,A:18.7,Z:35,KV20:68,KV0:67,KVm20:65,KVm40:40,T27:-54,CEV:0.773} }),
+  seedTrial({ essai:"E-003", batch:"B-2026-055", ttRef:"TT-03", date:"2026-11-09", nuance:"Composition cible 50 mm",
+    notes:"S/P imposés. Normalisation 920, trempe eau, revenu 590, refroidissement eau rapide après revenu (proposition).",
+    typeStructure:"Martensite revenue, grain ASTM ≥ 10 (visé)",
+    dates:{ lancement:"2026-11-03", coulee:"", parach:"", controle:"", expedition:"" },
+    ctrl:{ dimensionnel:{statut:"na",obs:""}, ultrasons:{statut:"na",obs:""}, magnetoscopie:{statut:"na",obs:""}, rx:{statut:"na",obs:""} },
+    comp:{C:0.16,Mn:0.90,Si:0.25,Cr:0.70,Ni:1.40,Mo:0.50,V:0.10,Al:0.04,S:0.015,P:0.015,Ti:0.02,Nb:0.025,La:0.02},
+    tt:{ steps:{ normalisation:{actif:true,T:"920",holdH:"3",ramp:"220",four:"Four pit 1",num:"TT-03-N",pos:"Z1"}, austenisation:{T:"920",holdH:"4",ramp:"220",four:"Four pit 1",num:"TT-03-A",pos:"Z1"}, revenu:{T:"590",holdH:"4",ramp:"200",four:"Four revenu 2",num:"TT-03-R",pos:"Z3"} },
+         medium:"eau", coolAfterTemper:"eauRapide" },
+    res:{Ms:388,Mf:173,grainASTM:10,HV:230,Rm:680,Rp:520,A:19,Z:38,KV20:75,KV0:73,KVm20:60,KVm40:48,T27:-60,CEV:0.68} })
+];
+
+/* ---------------- Métallurgie (formules pédagogiques) ---------------- */
+function critTemps(c){
+  var C=n(c.C)||0, Mn=n(c.Mn)||0, Si=n(c.Si)||0, Cr=n(c.Cr)||0, Ni=n(c.Ni)||0, Mo=n(c.Mo)||0, V=n(c.V)||0;
+  var Ac1 = 723 - 10.7*Mn + 29.1*Si - 16.9*Ni + 16.9*Cr;
+  var Ac3 = 912 - 203*Math.sqrt(C) + 44.7*Si - 15.2*Ni + 31.5*Mo + 104*V;
+  var Ms  = 539 - 423*C - 30.4*Mn - 17.7*Ni - 12.1*Cr - 7.5*Mo;
+  var Bs  = 830 - 270*C - 90*Mn - 37*Ni - 70*Cr - 83*Mo;
+  return { Ac1:Ac1, Ac3:Ac3, Ms:Ms, Mf:Ms-215, Bs:Bs };
+}
+function noseParams(c){
+  var C=n(c.C)||0, Mn=n(c.Mn)||0, Cr=n(c.Cr)||0, Ni=n(c.Ni)||0, Mo=n(c.Mo)||0;
+  var logTn = 0.35 + 1.2*C + 0.45*Mn + 1.15*Cr + 0.30*Ni + 1.55*Mo;
+  return { Tnose: 600, logTn: Math.min(Math.max(logTn, 0.2), 4.5) };
+}
+function tStartFP(T, ct, np){
+  var Ta = ct.Ac1, Tn = np.Tnose;
+  if (T >= Ta || T < Tn) return Infinity;
+  var x = (Ta - T) / (Ta - Tn);
+  return Math.pow(10, np.logTn + 2.2 * Math.pow(1 - x, 2));
+}
+function tStartB(T, ct, np){
+  var Tn = np.Tnose, Tm = ct.Ms;
+  if (T <= Tn && T > Tm) {
+    var x = (Tn - T) / (Tn - Tm);
+    return Math.pow(10, np.logTn + 0.7 + 1.4 * Math.pow(x, 2));
+  }
+  return Infinity;
+}
+function classifyTRC(rate, ct, np){
+  var T0 = Math.min(920, ct.Ac3 + 80);
+  var result = { struct:"martensite", Ttrans:null };
+  for (var T = ct.Ac1; T > ct.Ms; T -= 2) {
+    var tCool = (T0 - T) / rate;
+    var tS = (T >= np.Tnose) ? tStartFP(T, ct, np) : tStartB(T, ct, np);
+    if (tCool >= tS && tS !== Infinity) {
+      result = { struct: (T >= np.Tnose ? "ferrite-perlite" : "bainite"), Ttrans: T };
+      break;
+    }
+  }
+  return result;
+}
+
+/* ---------------- État & persistance ---------------- */
+var LS_KEY = "carnet-essais-acier-html";
+var LS_LANG = "carnet-essais-acier-lang";
+var state = { trials: SEED.slice(), selected: SEED.slice(0,2).map(function(t){return t.id;}),
+              editing: null, metric: "T27", active: SEED[0].id, lang: "fr" };
+
+function load(){
+  try {
+    var lang = localStorage.getItem(LS_LANG);
+    if (lang && I18N[lang]) state.lang = lang;
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      var data = JSON.parse(raw);
+      if (Array.isArray(data) && data.length) {
+        state.trials = data.map(function(t){ return seedTrial(t); });
+        state.selected = state.trials.slice(0,2).map(function(t){return t.id;});
+        state.active = state.trials[0].id;
+      }
+    }
+  } catch(e){}
+}
+function persist(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state.trials)); }
+  catch(e){ ui.msg(T("msgAttBig")); }
+  try { localStorage.setItem(LS_LANG, state.lang); } catch(e){}
+}
+
+/* ---------------- UI ---------------- */
+var ui = {};
+var msgTimer = null;
+ui.msg = function(txt, warn){
+  var box = document.getElementById("msg");
+  box.innerHTML = txt ? '<div class="msg'+(warn?" msg-warn":"")+'">'+esc(txt)+'</div>' : "";
+  clearTimeout(msgTimer); msgTimer = setTimeout(function(){ box.innerHTML=""; }, 4000);
+};
+ui.set = function(k, v){ state[k] = v; persist(); render(); };
+ui.toggle = function(id){
+  state.selected = state.selected.indexOf(id) >= 0
+    ? state.selected.filter(function(x){ return x !== id; })
+    : state.selected.concat([id]);
+  render();
+};
+ui.addNew = function(){
+  var i = state.trials.length + 1;
+  state.editing = seedTrial({ essai: "E-"+("00"+i).slice(-3), date: new Date().toISOString().slice(0,10) });
+  render(); window.scrollTo(0, document.getElementById("formBox").offsetTop - 80);
+};
+ui.edit = function(id){
+  state.editing = JSON.parse(JSON.stringify(state.trials.find(function(t){ return t.id === id; })));
+  render(); window.scrollTo(0, document.getElementById("formBox").offsetTop - 80);
+};
+ui.duplicate = function(id){
+  var t = state.trials.find(function(x){ return x.id === id; });
+  var copy = JSON.parse(JSON.stringify(t)); copy.id = newId(); copy.essai = (t.essai||"essai") + "-copie";
+  state.trials = state.trials.concat([copy]); persist(); ui.edit(copy.id); ui.msg(T("msgDup"));
+};
+ui.move = function(id, dir){
+  var i = state.trials.findIndex(function(x){ return x.id === id; });
+  var j = i + dir;
+  if (i < 0 || j < 0 || j >= state.trials.length) return;
+  var tmp = state.trials[i];
+  state.trials[i] = state.trials[j];
+  state.trials[j] = tmp;
+  persist(); render();
+};
+ui.remove = function(id){
+  state.trials = state.trials.filter(function(t){ return t.id !== id; });
+  state.selected = state.selected.filter(function(x){ return x !== id; });
+  if (state.active === id && state.trials[0]) state.active = state.trials[0].id;
+  if (state.editing && state.editing.id === id) state.editing = null;
+  persist(); render(); ui.msg(T("msgDeleted"));
+};
+ui.cancel = function(){ state.editing = null; render(); };
+function harvestForm(){
+  var t = state.editing; if (!t) return;
+  COMP_KEYS.forEach(function(k){ t.comp[k] = document.getElementById("f-comp-"+k).value; });
+  RES_KEYS.forEach(function(k){ t.res[k] = document.getElementById("f-res-"+k).value; });
+  if (!t.resP) t.resP = emptyResP();
+  RES_PIECE_KEYS.forEach(function(k){ t.resP[k] = document.getElementById("f-resP-"+k).value; });
+  ["essai","batch","ttRef","date","nuance","notes","typeStructure"].forEach(function(k){
+    t[k] = document.getElementById("f-"+k).value;
+  });
+  STEP_KEYS.forEach(function(k){
+    STEP_FIELD_KEYS.forEach(function(f){ t.tt.steps[k][f] = document.getElementById("f-st-"+k+"-"+f).value; });
+    t.tt.steps[k].actif = document.getElementById("f-st-"+k+"-actif").checked;
+  });
+  t.tt.medium = document.getElementById("f-tt-medium").value;
+  t.tt.coolAfterTemper = document.getElementById("f-tt-cool").value;
+  t.tt.customRate = document.getElementById("f-tt-customRate").value;
+  DATE_KEYS.forEach(function(k){ t.dates[k] = document.getElementById("f-date-"+k).value; });
+  CTRL_KEYS.forEach(function(k){
+    t.ctrl[k] = { statut: document.getElementById("f-ctrl-"+k).value,
+                  obs: document.getElementById("f-obs-"+k).value };
+  });
+  if (t.plan) {
+    PLAN_KEYS.forEach(function(k){
+      var pd = document.getElementById("f-pl-"+k+"-date");
+      var pdone = document.getElementById("f-pl-"+k+"-done");
+      if (pd) t.plan[k] = { date: pd.value, done: !!(pdone && pdone.checked) };
+    });
+    var sp = document.getElementById("f-pl-sub-possible");
+    t.plan.subPossible = !!(sp && sp.checked);
+    t.plan.subWho = ((document.getElementById("f-pl-sub-who") || {value:""}).value) || "";
+    t.plan.subSteps = ((document.getElementById("f-pl-sub-steps") || {value:""}).value) || "";
+    PLAN_KEYS.forEach(function(k){
+      var p = t.plan[k];
+      if (p.done && !p.date) p.date = todayISO();
+    });
+  }
+}
+function computeCalcRes(t, onlyEmpty){
+  var ct = critTemps(t.comp);
+  var f1 = function(v){ return Math.round(v*10)/10; };
+  var vals = { Ac1: f1(ct.Ac1), Ac3: f1(ct.Ac3), Ms: f1(ct.Ms), Mf: f1(ct.Mf), Bs: f1(ct.Bs) };
+  var C = n(t.comp.C)||0, Mn = n(t.comp.Mn)||0, Cr = n(t.comp.Cr)||0, Mo = n(t.comp.Mo)||0, V = n(t.comp.V)||0, Ni = n(t.comp.Ni)||0;
+  vals.CEV = Math.round((C + Mn/6 + (Cr+Mo+V)/5 + Ni/15)*1000)/1000;
+  var changed = [];
+  ["Ac1","Ac3","Ms","Mf","Bs","CEV"].forEach(function(k){
+    var empty = t.res[k] === "" || t.res[k] === null || t.res[k] === undefined;
+    if (onlyEmpty && !empty) return;
+    t.res[k] = String(vals[k]); changed.push(k);
+  });
+  return changed;
+}
+/* ----- T27 estime par interpolation des KV a 27 J ----- */
+function t27FromKV(pts){
+  pts = (pts || []).filter(function(p){ return p !== null; }).map(function(p){ return [n(p[0]), n(p[1])]; })
+    .filter(function(p){ return p[0] !== null && p[1] !== null; }).sort(function(a,b){ return a[0]-b[0]; });
+  if (!pts.length) return null;
+  if (pts.every(function(p){ return p[1] >= 27; })) return "< " + pts[0][0];
+  if (pts.every(function(p){ return p[1] < 27; })) return "> " + pts[pts.length-1][0];
+  for (var i = 0; i < pts.length-1; i++){
+    var a = pts[i], b = pts[i+1];
+    if ((a[1]-27)*(b[1]-27) <= 0){
+      if (b[1] === a[1]) return Math.round(a[0]);
+      return Math.round((a[0] + (27-a[1])*(b[0]-a[0])/(b[1]-a[1]))*10)/10;
+    }
+  }
+  return null;
+}
+function estimateT27(t){
+  var Tmap = [["KV20",20],["KV0",0],["KVm20",-20],["KVm40",-40]];
+  function collect(src){ return Tmap.map(function(p){ var v = n((src || {})[p[0]]); return v === null ? null : [p[1], v]; }); }
+  return { bar: t27FromKV(collect(t.res)), piece: t27FromKV(collect(t.resP)) };
+}
+function t27Text(v){ return v === null ? "-" : v; }
+ui.recalc = function(){
+  if (!state.editing) return;
+  harvestForm();
+  var changed = computeCalcRes(state.editing, true);
+  renderForm();
+  ui.msg(changed.length ? T("msgRecalcSoft").replace("{k}", changed.join(", ")) : T("msgRecalcKept"));
+};
+ui.calcT27 = function(){
+  if (!state.editing) return;
+  harvestForm();
+  var est = estimateT27(state.editing);
+  if (typeof est.bar !== "number") { ui.msg(T("msgT27NoData")); return; }
+  state.editing.res.T27 = String(Math.round(est.bar));
+  renderForm();
+  ui.msg(T("msgT27Done").replace("{v}", String(Math.round(est.bar))));
+};
+ui.plDone = function(k){
+  if (!state.editing) return;
+  harvestForm();
+  renderForm();
+};
+ui.applyGrade = function(key){
+  if (!state.editing || !key) return;
+  var g = gradeByKey(key); if (!g) return;
+  harvestForm();
+  var t = state.editing;
+  t.gradeRef = g.key;
+  t.nuance = g.key + (g.num ? " (" + g.num + ")" : "") + " · " + g.stds;
+  var isEmpty = function(v){ return v === "" || v === null || v === undefined; };
+  var fresh = COMP_KEYS.every(function(k){ return isEmpty(t.comp[k]); }) && isEmpty(t.nuance);
+  COMP_KEYS.forEach(function(k){
+    if (!fresh && !isEmpty(t.comp[k])) return;
+    t.comp[k] = (g.comp[k] !== undefined) ? String(g.comp[k]) : "";
+  });
+  ["normalisation","austenisation","revenu","revenu2"].forEach(function(sk){
+    var map = { normalisation:"norm", austenisation:"aust", revenu:"rev", revenu2:"rev2" };
+    var gs = g.tt[map[sk]] || {};
+    if (gs.T !== undefined && (fresh || isEmpty(t.tt.steps[sk].T))) t.tt.steps[sk].T = String(gs.T);
+    if (gs.holdH !== undefined && (fresh || isEmpty(t.tt.steps[sk].holdH))) t.tt.steps[sk].holdH = String(gs.holdH);
+  });
+  if (fresh) {
+    t.tt.steps.normalisation.actif = !!(g.tt.norm && g.tt.norm.actif);
+    t.tt.steps.austenisation.actif = !!g.tt.aust;
+    t.tt.steps.revenu.actif = !!(g.tt.rev && g.tt.rev.T !== "");
+    t.tt.steps.revenu2.actif = !!(g.tt.rev2 && g.tt.rev2.T !== "");
+  }
+  if (g.tt.medium && (fresh || isEmpty(t.tt.medium))) t.tt.medium = g.tt.medium;
+  if (g.tt.cool && (fresh || isEmpty(t.tt.coolAfterTemper))) t.tt.coolAfterTemper = g.tt.cool;
+  /* valeurs calculées depuis la composition (champs vides uniquement) */
+  computeCalcRes(t, true);
+  /* valeurs mécaniques attendues (pré-remplissage modifiable) */
+  var num = function(s){ var m = String(s).match(/-?\d+(?:[.,]\d+)?/); return m ? m[0].replace(",", ".") : null; };
+  var re = num(g.exp.re); if (re !== null && (fresh || isEmpty(t.res.Rp))) t.res.Rp = re;
+  var rmR = String(g.exp.rm).match(/(\d+)[^\d]+(\d+)/);
+  if (fresh || isEmpty(t.res.Rm)) {
+    if (rmR) t.res.Rm = String(Math.round((Number(rmR[1]) + Number(rmR[2])) / 2));
+    else { var rm = num(g.exp.rm); if (rm !== null) t.res.Rm = rm; }
+  }
+  var aV = num(g.exp.a); if (aV !== null && (fresh || isEmpty(t.res.A))) t.res.A = aV;
+  var kvM = String(g.exp.kv).match(/(-?\d+)\s*J\s*\(([+-]?\d+)\s*°/);
+  if (kvM) {
+    var temp = parseInt(kvM[2], 10);
+    var resKey = temp >= 20 ? "KV20" : temp >= 0 ? "KV0" : temp >= -20 ? "KVm20" : "KVm40";
+    if (fresh || isEmpty(t.res[resKey])) t.res[resKey] = kvM[1];
+  }
+  if (!t.typeStructure) {
+    t.typeStructure = g.struct || (t.tt.steps.revenu.actif ? "Martensite revenue (visé)"
+      : (t.tt.medium === "air" ? "Ferrite-perlite (visé)" : "Bainitique / mixte (visé)"));
+  }
+  var lines = String(t.notes || "").split("\n").filter(function(l){
+    return !EXP_PREFIXES.some(function(p){ return l.trim().indexOf(p) === 0; });
+  });
+  var expLine = T("expPrefix") + " " + g.stds + " : Re " + g.exp.re + " MPa · Rm " + g.exp.rm + " MPa · A " + g.exp.a + " % · KV " + g.exp.kv;
+  if (g.note) expLine += "\n" + g.note;
+  lines.push(expLine);
+  t.notes = lines.join("\n").trim();
+  renderForm();
+  ui.msg((fresh ? T("msgGrade") : T("msgGradeSoft")) + g.key);
+};
+ui.save = function(){
+  harvestForm();
+  var t = state.editing;
+  var idx = state.trials.findIndex(function(x){ return x.id === t.id; });
+  if (idx >= 0) state.trials[idx] = t; else { state.trials.push(t); state.selected.push(t.id); state.active = t.id; }
+  state.editing = null; persist(); render();
+  ui.msg(T("msgSaved"));
+};
+ui.addAttachment = function(file){
+  if (!file || !state.editing) return;
+  harvestForm(); /* conserve les saisies en cours avant le re-rendu du formulaire */
+  var finish = function(data){
+    var big = file.size > ATT_MAX;
+    state.editing.attachments.push({
+      name: file.name, type: file.type || "", size: file.size,
+      data: big ? null : (data || null)
+    });
+    renderForm();
+    ui.msg(big ? T("msgAttBig") : T("msgAtt"), big);
+  };
+  if (file.size > ATT_MAX) { finish(null); return; }
+  var reader = new FileReader();
+  reader.onload = function(){ finish(String(reader.result)); };
+  reader.readAsDataURL(file);
+};
+ui.removeAttachment = function(i){
+  if (!state.editing || !state.editing.attachments[i]) return;
+  harvestForm(); /* conserve les saisies en cours avant le re-rendu du formulaire */
+  state.editing.attachments.splice(i, 1);
+  renderForm();
+};
+ui.exportJSON = function(){
+  var payload = { schema: "carnet-essais-acier/1", exportedAt: new Date().toISOString(), trials: state.trials };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a"); a.href = url; a.download = "carnet-essais-acier.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  ui.msg(T("msgExport"));
+};
+ui.importJSON = function(file){
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var data = JSON.parse(String(reader.result));
+      var list = Array.isArray(data) ? data : data.trials;
+      if (!Array.isArray(list) || !list.length) throw new Error("format");
+      state.trials = list.map(function(t){ return seedTrial(t); });
+      state.selected = state.trials.slice(0,2).map(function(t){ return t.id; });
+      state.active = state.trials[0].id; state.editing = null;
+      persist(); render(); ui.msg(T("msgImportOk") + list.length);
+    } catch(e){ ui.msg(T("msgImportErr")); }
+  };
+  reader.readAsText(file);
+};
+
+/* ---------------- Rendu ---------------- */
+function colorOf(id){
+  var i = state.trials.findIndex(function(t){ return t.id === id; });
+  return PALETTE[(i < 0 ? 0 : i) % PALETTE.length];
+}
+function sel(){ return state.trials.filter(function(t){ return state.selected.indexOf(t.id) >= 0; }); }
+function ctrlDots(t){
+  return CTRL_KEYS.map(function(k){
+    var s = (t.ctrl && t.ctrl[k]) ? t.ctrl[k].statut : "na";
+    var c = STATUT_COLORS[s] || STATUT_COLORS.na;
+    return "<span class='dot-ctrl' style='background:"+c+"' title='"+ctrlLabel(k)+" : "+statutLabel(s)+"'></span>";
+  }).join("");
+}
+function stepSummary(t){
+  var parts = [];
+  var st = t.tt.steps;
+  if (st.normalisation.actif && st.normalisation.T) parts.push("Norm "+st.normalisation.T+" °C/"+st.normalisation.holdH+" h");
+  if (st.austenisation.actif && st.austenisation.T) parts.push(esc(T("austenitization"))+" "+st.austenisation.T+" °C/"+st.austenisation.holdH+" "+T("h")+" · "+mediumLabel(t.tt.medium));
+  if (st.revenu.actif && st.revenu.T) parts.push(esc(T("tempering"))+" "+st.revenu.T+" °C/"+st.revenu.holdH+" "+T("h")+" · "+coolLabel(t.tt.coolAfterTemper));
+  if (st.revenu2.actif && st.revenu2.T) parts.push(esc(T("steps").revenu2)+" "+st.revenu2.T+" °C/"+st.revenu2.holdH+" "+T("h"));
+  return parts.join(" · ");
+}
+
+function renderChrome(){
+  document.documentElement.lang = state.lang;
+  document.getElementById("appTitle").textContent = T("title");
+  document.getElementById("appSub").textContent = T("sub");
+  document.getElementById("bNew").textContent = T("newTrial");
+  document.getElementById("bExp").textContent = T("exportJson");
+  document.getElementById("bImp").textContent = T("importJson");
+  document.getElementById("bPdf").textContent = T("exportPdf");
+  document.getElementById("hTrials").textContent = T("trialsTitle");
+  document.getElementById("hCycle").textContent = T("cycleTitle");
+  document.getElementById("hMechPrint").textContent = T("mechPrintTitle");
+  document.getElementById("tractionTitle").textContent = T("tractionTitle");
+  document.getElementById("kvTitle").textContent = T("kvTitle");
+  document.getElementById("hPlanning").textContent = T("plan").title;
+  document.getElementById("cycleHint").textContent = T("cycleHint");
+  document.getElementById("hBar").textContent = T("barTitle");
+  document.getElementById("hRadar").textContent = T("radarTitle");
+  document.getElementById("hTTT").textContent = T("tttTitle");
+  document.getElementById("tttHint").textContent = T("tttHint");
+  document.getElementById("hTRC").textContent = T("trcTitle");
+  document.getElementById("trcOf").textContent = T("trcOf");
+  document.getElementById("trcHint").textContent = T("trcHint");
+  document.getElementById("hFiche").textContent = T("ficheTitle");
+  document.getElementById("footerNote").textContent = T("footer");
+  ["fr","en","de"].forEach(function(l){
+    var b = document.getElementById("lang-"+l);
+    if (b) b.className = "lang-btn" + (state.lang === l ? " on" : "");
+  });
+}
+
+function renderTable(){
+  var rows = state.trials.map(function(t){
+    var checked = state.selected.indexOf(t.id) >= 0 ? "checked" : "";
+    return "<tr><td><input type='checkbox' "+checked+" onchange='ui.toggle(\""+t.id+"\")' class='no-print'/><span class='chip' style='background:"+colorOf(t.id)+"'></span></td>"
+      + "<td><b>"+esc(t.essai)+"</b></td><td>"+esc(t.batch||"-")+"</td><td>"+esc(t.ttRef||"-")+"</td><td>"+esc(t.date||"-")+"</td>"
+      + "<td>"+esc(t.nuance||"-")+"</td>"
+      + "<td style='font-size:11px;color:#475569'>"+stepSummary(t)+"</td>"
+      + "<td>"+(t.res.T27 !== "" && t.res.T27 != null ? esc(t.res.T27)+" °C" : "-")+"</td>"
+      + "<td>"+(t.res.KVm40 !== "" && t.res.KVm40 != null ? esc(t.res.KVm40)+" J" : "-")+"</td>"
+      + "<td>"+ctrlDots(t)+"</td>"
+      + "<td class='no-print'><button class='btn btn-ghost btn-mini' title='"+esc(T("moveUp"))+"' onclick='ui.move(\""+t.id+"\",-1)'>↑</button> "
+      + "<button class='btn btn-ghost btn-mini' title='"+esc(T("moveDown"))+"' onclick='ui.move(\""+t.id+"\",1)'>↓</button> "
+      + "<button class='btn btn-ghost btn-mini' onclick='ui.edit(\""+t.id+"\")'>"+esc(T("modify"))+"</button> "
+      + "<button class='btn btn-ghost btn-mini' onclick='ui.duplicate(\""+t.id+"\")'>"+esc(T("duplicate"))+"</button> "
+      + "<button class='btn btn-ghost btn-mini' style='color:#dc2626;border-color:#fca5a5' onclick='ui.remove(\""+t.id+"\")'>"+esc(T("del"))+"</button></td></tr>";
+  }).join("");
+  var th = T("th");
+  document.getElementById("tableBox").innerHTML =
+    "<table><thead><tr><th>"+esc(th.shown)+"</th><th>"+esc(th.essai)+"</th><th>"+esc(th.batch)+"</th><th>"+esc(th.tt)+"</th><th>"+esc(th.date)+"</th><th>"+esc(th.nuance)+"</th><th>"+esc(th.ttreat)+"</th><th>"+esc(th.t27)+"</th><th>"+esc(th.kvm40)+"</th><th>"+esc(th.ctrl)+"</th><th class='no-print'>"+esc(th.actions)+"</th></tr></thead><tbody>"+rows+"</tbody></table>";
+}
+
+function fld(id, label, val, type, step){
+  return "<label class='fld'>"+label+"<input id='"+id+"' type='"+(type||"text")+"' "+(step?"step='"+step+"' ":"")+"value='"+esc(val)+"'/></label>";
+}
+function renderForm(){
+  var box = document.getElementById("formBox");
+  if (!state.editing) { box.innerHTML = ""; return; }
+  var t = state.editing;
+  var f = T("f"), ttL = T("tt"), dL = T("dates"), cL = T("ctrls"), sL = T("statut"), sf = T("stepFields");
+  var meta = "<div style='display:grid;grid-template-columns:repeat(6,1fr);gap:8px'>"
+    + fld("f-essai", f.essai, t.essai) + fld("f-batch", f.batch, t.batch) + fld("f-ttRef", f.tt, t.ttRef)
+    + fld("f-date", f.date, t.date, "date") + "<div style='grid-column:span 2'>"+fld("f-nuance", f.nuance, t.nuance)+"</div></div>";
+
+  var gg = T("gradeGroups");
+  var gradeOpts = [["en10293", gg.g10293], ["sew520", gg.g520], ["en10283", gg.g283]].map(function(pair){
+    var opts = GRADES.filter(function(g){ return g.std === pair[0]; }).map(function(g){
+      return "<option value='" + esc(g.key) + "'>" + esc(g.key + (g.num ? " (" + g.num + ")" : "")) + "</option>";
+    }).join("");
+    return "<optgroup label='" + esc(pair[1]) + "'>" + opts + "</optgroup>";
+  }).join("");
+  var gRef = gradeByKey(t.gradeRef);
+  var gradeInfo = gRef ? "<div class='grade-info'><b>" + esc(gRef.key) + "</b> · " + esc(gRef.stds) + (gRef.num ? " · " + esc(gRef.num) : "")
+      + "<br/>" + esc(T("expPrefix")) + " : Re " + esc(gRef.exp.re) + " MPa · Rm " + esc(gRef.exp.rm) + " MPa · A " + esc(gRef.exp.a) + " % · KV " + esc(gRef.exp.kv)
+      + (gRef.note ? "<br/>" + esc(gRef.note) : "")
+      + "<br/>" + esc(T("prefillIndicative")) + "</div>" : "";
+
+  var dates = "<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px'>"
+    + DATE_KEYS.map(function(k){ return fld("f-date-"+k, dL[k], t.dates[k], "date"); }).join("") + "</div>";
+
+  var comp = "<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:8px'>"
+    + COMP_KEYS.map(function(k){ return fld("f-comp-"+k, compLabel(k), t.comp[k], "number", "0.001"); }).join("") + "</div>";
+
+  function stepBlock(k, extra){
+    var s = t.tt.steps[k];
+    var actifBox = "<label style='display:flex;align-items:center;gap:6px;font-weight:600;font-size:11px;color:#475569'><input type='checkbox' id='f-st-"+k+"-actif' "+(s.actif?"checked":"")+" onchange='this.checked=this.checked'/> "+esc(T("actif"))+"</label>";
+    var grid = "<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px'>"
+      + STEP_FIELD_KEYS.map(function(fl){
+          return fld("f-st-"+k+"-"+fl, sf[fl], s[fl], (fl==="T"||fl==="holdH"||fl==="ramp") ? "number" : "text", "0.1");
+        }).join("")
+      + "</div>";
+    return "<div class='step-block'><div class='step-title'>"+esc(stepLabel(k))+actifBox+"</div>"+grid+(extra||"")+"</div>";
+  }
+  var austExtra = "<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px'>"
+    + "<label class='fld'>"+ttL.medium+"<select id='f-tt-medium'>"+MEDIUM_KEYS.map(function(m){return "<option value='"+m+"'"+(t.tt.medium===m?" selected":"")+">"+mediumLabel(m)+"</option>";}).join("")+"</select></label>"
+    + fld("f-tt-customRate", ttL.customRate, t.tt.customRate, "number", "1") + "</div>";
+  var revExtra = "<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px'>"
+    + "<label class='fld'>"+ttL.cool+"<select id='f-tt-cool'>"+COOL_KEYS.map(function(m){return "<option value='"+m+"'"+(t.tt.coolAfterTemper===m?" selected":"")+">"+coolLabel(m)+"</option>";}).join("")+"</select></label></div>";
+
+  if (!t.resP) t.resP = emptyResP();
+  var pairHead = "<div style='display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin:0 0 4px'>"
+    + "<span></span>"
+    + "<span style='font-size:10px;font-weight:700;color:#2563eb;text-align:center'>"+esc(T("srcBar"))+"</span>"
+    + "<span style='font-size:10px;font-weight:700;color:#0f766e;text-align:center'>"+esc(T("srcPiece"))+"</span></div>";
+  var mech = pairHead + RES_PIECE_KEYS.map(function(k){
+    return "<div style='display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;align-items:center'>"
+      + "<span style='font-size:11px;font-weight:600;color:#475569'>"+esc(resLabel(k))+"</span>"
+      + "<input id='f-res-"+k+"' type='number' step='0.1' value='"+esc(t.res[k])+"' style='width:100%'/>"
+      + "<input id='f-resP-"+k+"' type='number' step='0.1' value='"+esc(t.resP[k]||"")+"' style='width:100%'/></div>";
+  }).join("");
+  var calcKeys = ["Ac1","Ac3","Ms","Mf","Bs","T27","CEV","HV","HB","grainASTM"];
+  var res = "<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px'>"
+    + calcKeys.map(function(k){ return fld("f-res-"+k, resLabel(k), t.res[k], "number", "0.1"); }).join("") + "</div>";
+
+  var struct = "<div style='display:grid;grid-template-columns:1fr;gap:8px'>"
+    + fld("f-typeStructure", T("typeStructure"), t.typeStructure) + "</div>";
+
+  var ctrlRows = CTRL_KEYS.map(function(k){
+    var c = t.ctrl[k] || {statut:"na",obs:""};
+    return "<tr><td style='font-weight:600;color:#475569'>"+ctrlLabel(k)+"</td>"
+      + "<td><select id='f-ctrl-"+k+"'>"+STATUT_KEYS.map(function(s){return "<option value='"+s+"'"+(c.statut===s?" selected":"")+">"+sL[s]+"</option>";}).join("")+"</select></td>"
+      + "<td><input type='text' id='f-obs-"+k+"' style='width:100%' value='"+esc(c.obs||"")+"' placeholder='"+esc(T("obsLabel"))+"'/></td></tr>";
+  }).join("");
+  var ctrl = "<table><thead><tr><th style='width:180px'></th><th style='width:120px'>OK / NOK</th><th>"+esc(T("obsLabel"))+"</th></tr></thead><tbody>"+ctrlRows+"</tbody></table>";
+
+  var planP = T("plan");
+  if (!t.plan) t.plan = emptyPlan();
+  var planBlock = "<table><thead><tr><th style='width:250px'>"+esc(planP.hdrStep)+"</th><th style='width:125px'>"+esc(planP.hdrDate)+"</th><th style='width:90px'>"+esc(planP.done)+"</th></tr></thead><tbody>"
+    + PLAN_KEYS.map(function(k){
+        var p = t.plan[k];
+        return "<tr><td style='font-size:11px;font-weight:600;color:#475569'>"+esc(planLabel(k))+"</td>"
+          + "<td><input type='date' id='f-pl-"+k+"-date' style='width:100%' value='"+esc(p.date)+"'/></td>"
+          + "<td><input type='checkbox' id='f-pl-"+k+"-done'"+(p.done?" checked":"")+" onchange='ui.plDone(\""+k+"\")'/></td></tr>";
+      }).join("") + "</tbody></table>"
+    + "<div style='display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap'>"
+    + "<label style='display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#0f766e'><input type='checkbox' id='f-pl-sub-possible'"+(t.plan.subPossible?" checked":"")+"/> ⇄ "+esc(planP.ext)+"</label>"
+    + "<input type='text' id='f-pl-sub-who' placeholder='"+esc(planP.who)+"' value='"+esc(t.plan.subWho||"")+"' style='flex:1;min-width:120px'/>"
+    + "<input type='text' id='f-pl-sub-steps' placeholder='"+esc(planP.subStepsLbl)+"' value='"+esc(t.plan.subSteps||"")+"' style='flex:2;min-width:160px'/></div>";
+
+  var attList = (t.attachments || []).map(function(a, i){
+    var img = (a.data && String(a.type).indexOf("image/") === 0)
+      ? "<img class='att-thumb' src='"+a.data+"' alt='"+esc(a.name)+"'/>" : "";
+    return "<div class='att-item'>"+img+"<span>"+esc(a.name)+" <span style='color:#94a3b8'>("+(a.data ? Math.round(a.size/1024)+" Ko" : "ref.")+")</span></span>"
+      + "<button class='btn btn-ghost btn-mini no-print' onclick='ui.removeAttachment("+i+")'>"+esc(T("attDel"))+"</button></div>";
+  }).join("");
+  var att = "<input type='file' onchange='ui.addAttachment(this.files[0]); this.value=\"\"'/>"
+    + "<p class='hint'>"+esc(T("attHint"))+"</p>"
+    + (attList || "");
+
+  box.innerHTML = "<h2>"+(state.trials.some(function(x){return x.id===t.id;}) ? esc(T("formEdit")) : esc(T("formNew")))+"</h2>"
+    + "<div class='card' style='border-color:#bfdbfe;background:#eff6ff'>"
+    + meta
+    + "<p style='margin:12px 0 6px;font-weight:700;font-size:12px'>"+esc(T("datesTitle"))+"</p>" + dates
+    + "<p style='margin:12px 0 6px;font-weight:700;font-size:12px'>" + esc(T("prefillTitle")) + "</p>"
+    + "<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,2fr));gap:8px'>"
+    + "<label class='fld'>" + esc(T("prefillLabel")) + "<select id='f-grade' onchange='ui.applyGrade(this.value); this.selectedIndex=0;'><option value=''>" + esc(T("prefillNone")) + "</option>" + gradeOpts + "</select></label>"
+    + "<p class='hint' style='margin:0;align-self:end'>" + esc(T("prefillHint")) + "</p></div>"
+    + gradeInfo
+    + "<p style='margin:12px 0 6px;font-weight:700;font-size:12px'>"+esc(T("compTitle"))+"</p>" + comp
+    + "<p style='margin:12px 0 6px;font-weight:700;font-size:12px'>"+esc(T("ttTitle"))+"</p>"
+    + stepBlock("normalisation") + stepBlock("austenisation", austExtra) + stepBlock("revenu", revExtra) + stepBlock("revenu2")
+    + "<p style='margin:12px 0 6px;font-weight:700;font-size:12px'>"+esc(T("mechTitle"))+"</p>" + mech
+    + "<p style='margin:12px 0 6px;font-weight:700;font-size:12px'>"+esc(T("calcTitle"))+" <button class='btn btn-ghost btn-mini no-print' onclick='ui.recalc()'>"+esc(T("recalcBtn"))+"</button> <button class='btn btn-ghost btn-mini no-print' onclick='ui.calcT27()'>"+esc(T("t27Btn"))+"</button></p>" + res
+    + "<p style='margin:12px 0 6px;font-weight:700;font-size:12px'>"+esc(T("structTitle"))+"</p>" + struct
+    + "<p style='margin:12px 0 6px;font-weight:700;font-size:12px'>"+esc(T("ctrlTitle"))+"</p>" + ctrl
+    + "<p style='margin:12px 0 6px;font-weight:700;font-size:12px'>"+esc(T("plan").title)+"</p>" + planBlock
+    + "<p style='margin:12px 0 6px;font-weight:700;font-size:12px'>"+esc(T("attTitle"))+"</p>" + att
+    + "<label class='fld' style='margin-top:10px'>"+esc(T("notesLabel"))+"<textarea id='f-notes' rows='2'>"+esc(t.notes)+"</textarea></label>"
+    + "<div style='margin-top:12px;display:flex;gap:8px'><button class='btn btn-primary' onclick='ui.save()'>"+esc(T("save"))+"</button>"
+    + "<button class='btn btn-ghost' onclick='ui.cancel()'>"+esc(T("cancel"))+"</button></div></div>";
+}
+
+/* ----- Cycle TTH ----- */
+function cyclePoints(t){
+  var pts = [[0, 20]], tc = 0;
+  var st = t.tt.steps;
+  function rampTo(T, ramp){
+    var cur = pts[pts.length-1][1];
+    var target = n(T); if (target === null) return;
+    var r = n(ramp) || 250;
+    tc += Math.max((target - cur) / Math.max(r, 20), 0.1);
+    pts.push([tc, target]);
+  }
+  function hold(h, label){
+    var hh = n(h); if (hh === null) return null;
+    var cur = pts[pts.length-1][1];
+    tc += hh; pts.push([tc, cur]);
+    return { t0: tc - hh, t1: tc, T: cur };
+  }
+  function dropTo(T, dur){ tc += dur; pts.push([tc, T]); }
+  var zones = {};
+  if (st.normalisation.actif && st.normalisation.T) {
+    rampTo(st.normalisation.T, st.normalisation.ramp);
+    zones.norm = hold(st.normalisation.holdH);
+    dropTo(450, 1.2);
+  }
+  if (st.austenisation.actif && st.austenisation.T) {
+    rampTo(st.austenisation.T, st.austenisation.ramp);
+    zones.aust = hold(st.austenisation.holdH);
+    dropTo(100, 0.25); dropTo(60, 0.4);
+  }
+  if (st.revenu.actif && st.revenu.T) {
+    rampTo(st.revenu.T, st.revenu.ramp);
+    zones.rev = hold(st.revenu.holdH);
+  }
+  if (st.revenu2.actif && st.revenu2.T) {
+    rampTo(st.revenu2.T, st.revenu2.ramp);
+    zones.rev2 = hold(st.revenu2.holdH);
+  }
+  var cd = t.tt.coolAfterTemper === "eauRapide" ? 0.15 : (t.tt.coolAfterTemper === "airSouffle" ? 1.2 : 3.5);
+  dropTo(20, cd);
+  pts.push([tc, 20]); pts.push(["__zones", zones]);
+  return pts;
+}
+function cycleCurve(t){ return cyclePoints(t).filter(function(p){ return p[0] !== "__zones"; }); }
+function renderCycle(){
+  var svg = document.getElementById("cycleSvg");
+  var S = sel();
+  if (!S.length) { svg.innerHTML = "<text x='20' y='40' fill='#94a3b8' font-size='13'>"+esc(T("selectTrial"))+"</text>"; return; }
+  var W = 960, H = 330, mx = 70, mt = 15, ph = H - mt - 55, pw = W - mx - 25;
+  var tmax = Math.max.apply(null, S.map(function(t){ return cycleCurve(t)[cycleCurve(t).length-1][0]; }));
+  var X = function(t){ return mx + (t / (tmax*1.03)) * pw; };
+  var Y = function(T){ return mt + ph - (T / 1050) * ph; };
+  var g = [];
+  [0,200,400,600,800,1000].forEach(function(T){
+    g.push("<line x1='"+mx+"' y1='"+Y(T)+"' x2='"+(W-25)+"' y2='"+Y(T)+"' stroke='#eef2f7'/>");
+    g.push("<text x='"+(mx-8)+"' y='"+(Y(T)+4)+"' text-anchor='end' font-size='10' fill='#64748b'>"+T+"</text>");
+  });
+  var stepT = Math.max(2, Math.round(tmax / 12));
+  for (var tt2 = 0; tt2 <= tmax; tt2 += stepT) {
+    g.push("<text x='"+X(tt2)+"' y='"+(mt+ph+18)+"' text-anchor='middle' font-size='10' fill='#64748b'>"+tt2+" "+T("h")+"</text>");
+  }
+  g.push("<line x1='"+mx+"' y1='"+Y(575)+"' x2='"+(W-25)+"' y2='"+Y(575)+"' stroke='#fb7185' stroke-dasharray='4 4' stroke-width='1'/>");
+  g.push("<line x1='"+mx+"' y1='"+Y(375)+"' x2='"+(W-25)+"' y2='"+Y(375)+"' stroke='#fb7185' stroke-dasharray='4 4' stroke-width='1'/>");
+  g.push("<text x='"+(mx+8)+"' y='"+Y(475)+"' font-size='10' fill='#e11d48'>"+esc(T("embrittleZone"))+"</text>");
+  S.forEach(function(t){
+    var pts = cycleCurve(t).map(function(p){ return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1); }).join(" L");
+    g.push("<path d='M"+pts+"' fill='none' stroke='"+colorOf(t.id)+"' stroke-width='2.5' stroke-linejoin='round'/>");
+  });
+  var first = S[0];
+  var zones = cyclePoints(first).filter(function(p){ return p[0] === "__zones"; })[0][1] || {};
+  var st = first.tt.steps;
+  if (zones.norm) g.push("<text x='"+X((zones.norm.t0+zones.norm.t1)/2)+"' y='"+(Y(zones.norm.T)-10)+"' text-anchor='middle' font-size='11' font-weight='700' fill='#0f172a'>"+esc(T("steps").normalisation)+" "+esc(st.normalisation.T)+" °C / "+esc(st.normalisation.holdH)+" "+T("h")+"</text>");
+  if (zones.aust) g.push("<text x='"+X((zones.aust.t0+zones.aust.t1)/2)+"' y='"+(Y(zones.aust.T)-10)+"' text-anchor='middle' font-size='11' font-weight='700' fill='#0f172a'>"+esc(T("austenitization"))+" "+esc(st.austenisation.T)+" °C / "+esc(st.austenisation.holdH)+" "+T("h")+"</text>");
+  if (zones.aust) g.push("<text x='"+(X(zones.aust.t1)+6)+"' y='"+Y(500)+"' font-size='10' font-weight='700' fill='#0369a1'>"+esc(T("quench"))+" ("+esc(mediumLabel(first.tt.medium))+")</text>");
+  if (zones.rev) g.push("<text x='"+X((zones.rev.t0+zones.rev.t1)/2)+"' y='"+(Y(zones.rev.T)-10)+"' text-anchor='middle' font-size='11' font-weight='700' fill='#0f172a'>"+esc(T("tempering"))+" "+esc(st.revenu.T)+" °C / "+esc(st.revenu.holdH)+" "+T("h")+"</text>");
+  if (zones.rev2) g.push("<text x='"+X((zones.rev2.t0+zones.rev2.t1)/2)+"' y='"+(Y(zones.rev2.T)-10)+"' text-anchor='middle' font-size='11' font-weight='700' fill='#0f172a'>"+esc(T("steps").revenu2)+" "+esc(st.revenu2.T)+" °C / "+esc(st.revenu2.holdH)+" "+T("h")+"</text>");
+  g.push("<text x='"+(X(cycleCurve(first)[cycleCurve(first).length-1][0])+6)+"' y='"+Y(320)+"' font-size='10' font-weight='700' fill='#16a34a'>"+esc(T("coolAfter"))+" "+coolLabel(first.tt.coolAfterTemper).toLowerCase()+"</text>");
+  var legend = S.map(function(t){ return "<span style='margin-right:14px;font-size:11px'><span class='chip' style='background:"+colorOf(t.id)+"'></span> "+esc(t.essai)+" (B:"+esc(t.batch||"?")+" / TT:"+esc(t.ttRef||"?")+")</span>"; }).join("");
+  g.push("<text x='"+mx+"' y='"+(H-8)+"' font-size='11' fill='#47556b'>"+legend+"</text>");
+  svg.innerHTML = g.join("");
+}
+
+/* ----- Bar chart ----- */
+function renderBar(){
+  var svg = document.getElementById("barSvg");
+  var metricSel = document.getElementById("metricSel");
+  metricSel.innerHTML = METRICS.map(function(m){ return "<option value='"+m+"'"+(state.metric===m?" selected":"")+">"+resLabel(m)+"</option>"; }).join("");
+  var S = sel();
+  if (!S.length) { svg.innerHTML = "<text x='20' y='40' fill='#94a3b8' font-size='13'>"+esc(T("selectTrial"))+"</text>"; return; }
+  var m = state.metric;
+  var isPair = RES_PIECE_KEYS.indexOf(m) >= 0;
+  var vals = S.map(function(t){ return n(t.res[m]); });
+  var valsP = isPair ? S.map(function(t){ return n((t.resP || {})[m]); }) : S.map(function(){ return null; });
+  var nums = vals.filter(function(v){ return v !== null; });
+  var numsP = valsP.filter(function(v){ return v !== null; });
+  if (!nums.length && !numsP.length) { svg.innerHTML = "<text x='20' y='40' fill='#94a3b8' font-size='13'>"+esc(T("noValues"))+" "+resLabel(m)+".</text>"; return; }
+  var all = nums.concat(numsP);
+  var min = Math.min(0, Math.min.apply(null, all)), max = Math.max(1, Math.max.apply(null, all));
+  var W = 560, H = 330, mt = 26, mb = 70, pw = W - 100, ph = H - mt - mb;
+  var y = function(v){ return mt + ph - ((v - min) / (max - min)) * ph; };
+  var g = ["<line x1='60' y1='"+y(min)+"' x2='"+(W-10)+"' y2='"+y(min)+"' stroke='#94a3b8'/>"];
+  var ticks = 4;
+  for (var i = 0; i <= ticks; i++) {
+    var v = min + (max - min) * i / ticks;
+    g.push("<line x1='60' y1='"+y(v)+"' x2='"+(W-10)+"' y2='"+y(v)+"' stroke='#eef2f7'/>");
+    g.push("<text x='52' y='"+(y(v)+4)+"' text-anchor='end' font-size='10' fill='#64748b'>"+Math.round(v*10)/10+"</text>");
+  }
+  function stats(arr){
+    if (!arr.length) return "-";
+    var mean = arr.reduce(function(a,b){ return a+b; }, 0) / arr.length;
+    return "n="+arr.length+" · "+T("meanLbl")+" "+Math.round(mean*10)/10+" · "+T("minLbl")+" "+Math.round(Math.min.apply(null,arr)*10)/10+" · "+T("maxLbl")+" "+Math.round(Math.max.apply(null,arr)*10)/10;
+  }
+  var slot = pw / S.length;
+  S.forEach(function(t, i){
+    var x0 = 60 + 20 + i * slot;
+    var bw2 = isPair ? Math.min(34, (slot-18)/2) : Math.min(64, slot - 12);
+    var xs = isPair ? x0 + Math.max(0, (slot - (bw2*2+5))/2) : x0 + (slot - bw2)/2;
+    function bar(x, v, col){
+      var y0 = Math.min(y(v), y(0)), h = Math.abs(y(v) - y(0));
+      g.push("<rect x='"+x+"' y='"+y0+"' width='"+bw2+"' height='"+Math.max(h,1)+"' rx='3' fill='"+col+"'/>");
+      g.push("<text x='"+(x+bw2/2)+"' y='"+(y(v)-6)+"' text-anchor='middle' font-size='10' font-weight='700' fill='#0f172a'>"+Math.round(v*10)/10+"</text>");
+    }
+    if (vals[i] !== null) bar(xs, vals[i], isPair ? "#2563eb" : colorOf(t.id));
+    if (valsP[i] !== null) bar(xs + (vals[i] !== null ? bw2+5 : 0), valsP[i], "#0f766e");
+    g.push("<text x='"+(x0+slot/2)+"' y='"+(H-mb+16)+"' text-anchor='middle' font-size='10' font-weight='600' fill='#0f172a'>"+esc(t.essai)+"</text>");
+    g.push("<text x='"+(x0+slot/2)+"' y='"+(H-mb+30)+"' text-anchor='middle' font-size='9' fill='#64748b'>B:"+esc(t.batch||"?")+"</text>");
+    g.push("<text x='"+(x0+slot/2)+"' y='"+(H-mb+42)+"' text-anchor='middle' font-size='9' fill='#64748b'>TT:"+esc(t.ttRef||"?")+"</text>");
+  });
+  g.push("<text x='20' y='14' font-size='12' font-weight='700' fill='#334155'>"+esc(resLabel(m))+"</text>");
+  g.push("<text x='200' y='14' font-size='9' fill='#64748b'>"+esc(stats(nums))+(isPair && numsP.length ? " | "+esc(stats(numsP)) : "")+"</text>");
+  if (isPair) {
+    g.push("<rect x='"+(W-170)+"' y='5' width='10' height='10' rx='2' fill='#2563eb'/>");
+    g.push("<text x='"+(W-155)+"' y='14' font-size='10' fill='#334155'>"+esc(T("srcBar"))+"</text>");
+    g.push("<rect x='"+(W-90)+"' y='5' width='10' height='10' rx='2' fill='#0f766e'/>");
+    g.push("<text x='"+(W-75)+"' y='14' font-size='10' fill='#334155'>"+esc(T("srcPiece"))+"</text>");
+  }
+  svg.innerHTML = g.join("");
+}
+
+/* ----- Traction (Rm / Rp) ----- */
+function renderTraction(){
+  var svg = document.getElementById("tractionSvg");
+  var S = sel();
+  if (!S.length) { svg.innerHTML = "<text x='20' y='40' fill='#94a3b8' font-size='13'>"+esc(T("selectTrial"))+"</text>"; return; }
+  var all = [];
+  S.forEach(function(t){ ["Rp","Rm"].forEach(function(k){ var a = n(t.res[k]), b = n((t.resP||{})[k]); if (a !== null) all.push(a); if (b !== null) all.push(b); }); });
+  if (!all.length) { svg.innerHTML = "<text x='20' y='40' fill='#94a3b8' font-size='13'>"+esc(T("noValues"))+"</text>"; return; }
+  var min = Math.min(0, Math.min.apply(null, all)), max = Math.max(1, Math.max.apply(null, all));
+  var W = 460, H = 310, mt = 34, mb = 44, mx = 46, pw = W - mx - 12, ph = H - mt - mb;
+  var y = function(v){ return mt + ph - ((v - min) / (max - min)) * ph; };
+  var g = ["<line x1='"+mx+"' y1='"+y(min)+"' x2='"+(W-12)+"' y2='"+y(min)+"' stroke='#94a3b8'/>"];
+  for (var i = 0; i <= 4; i++) {
+    var v = min + (max - min) * i / 4;
+    g.push("<line x1='"+mx+"' y1='"+y(v)+"' x2='"+(W-12)+"' y2='"+y(v)+"' stroke='#eef2f7'/>");
+    g.push("<text x='"+(mx-6)+"' y='"+(y(v)+3)+"' text-anchor='end' font-size='9' fill='#64748b'>"+Math.round(v)+"</text>");
+  }
+  var slot = pw / S.length;
+  S.forEach(function(t, i){
+    var x0 = mx + 6 + i * slot;
+    var bw = Math.min(18, (slot - 22) / 4);
+    var xs = x0 + Math.max(0, (slot - (bw*4+9))/2);
+    function bar(x, v, col, dashed){
+      if (v === null) return;
+      var y0 = Math.min(y(v), y(0)), h = Math.abs(y(v) - y(0));
+      if (dashed) g.push("<rect x='"+x+"' y='"+y0+"' width='"+bw+"' height='"+Math.max(h,1)+"' fill='none' stroke='"+col+"' stroke-width='1.2' stroke-dasharray='3,2'/>");
+      else g.push("<rect x='"+x+"' y='"+y0+"' width='"+bw+"' height='"+Math.max(h,1)+"' rx='2' fill='"+col+"'/>");
+      g.push("<text x='"+(x+bw/2)+"' y='"+(y0-4)+"' text-anchor='middle' font-size='8' font-weight='700' fill='#334155'>"+Math.round(v)+"</text>");
+    }
+    bar(xs, n(t.res.Rp), "#2563eb", false);
+    bar(xs+bw+3, n(t.res.Rm), "#0f766e", false);
+    bar(xs+(bw+3)*2, n((t.resP||{}).Rp), "#2563eb", true);
+    bar(xs+(bw+3)*3, n((t.resP||{}).Rm), "#0f766e", true);
+    g.push("<text x='"+(x0+slot/2)+"' y='"+(H-mb+14)+"' text-anchor='middle' font-size='9' font-weight='600' fill='#0f172a'>"+esc(t.essai)+"</text>");
+    g.push("<text x='"+(x0+slot/2)+"' y='"+(H-mb+27)+"' text-anchor='middle' font-size='8' fill='#64748b'>"+esc(t.batch||"?")+"</text>");
+  });
+  var lx = mx;
+  [["Rp","#2563eb",false],["Rm","#0f766e",false]].forEach(function(p){
+    g.push("<rect x='"+lx+"' y='"+(mt-22)+"' width='8' height='8' rx='1.5' fill='"+p[1]+"'/><text x='"+(lx+11)+"' y='"+(mt-14)+"' font-size='9' fill='#334155'>"+esc(resLabel(p[0]))+" "+esc(T("srcBar"))+"</text>");
+    lx += 108;
+  });
+  [["Rp","#2563eb",true],["Rm","#0f766e",true]].forEach(function(p){
+    g.push("<rect x='"+lx+"' y='"+(mt-22)+"' width='8' height='8' fill='none' stroke='"+p[1]+"' stroke-dasharray='3,2'/><text x='"+(lx+11)+"' y='"+(mt-14)+"' font-size='9' fill='#334155'>"+esc(resLabel(p[0]))+" "+esc(T("srcPiece"))+"</text>");
+    lx += 108;
+  });
+  g.push("<text x='"+(W-12)+"' y='"+(mt-14)+"' text-anchor='end' font-size='9' fill='#64748b'>MPa</text>");
+  svg.innerHTML = g.join("");
+}
+
+/* ----- KV vs temperature ----- */
+function renderKV(){
+  var svg = document.getElementById("kvSvg");
+  var S = sel();
+  if (!S.length) { svg.innerHTML = "<text x='20' y='40' fill='#94a3b8' font-size='13'>"+esc(T("selectTrial"))+"</text>"; return; }
+  var temps = [20, 0, -20, -40];
+  var K = ["KV20","KV0","KVm20","KVm40"];
+  var all = [];
+  S.forEach(function(t){ K.forEach(function(k, j){ var a = n(t.res[k]), b = n((t.resP||{})[k]); if (a !== null) all.push(a); if (b !== null) all.push(b); }); });
+  if (!all.length) { svg.innerHTML = "<text x='20' y='40' fill='#94a3b8' font-size='13'>"+esc(T("noValues"))+"</text>"; return; }
+  var max = Math.max(27, Math.max.apply(null, all)) * 1.08;
+  var W = 460, H = 310, mt = 34, mb = 46, mx = 44, pw = W - mx - 16, ph = H - mt - mb;
+  var x = function(T){ return mx + ((20 - T) / 60) * pw; };
+  var y = function(v){ return mt + ph - (v / max) * ph; };
+  var g = ["<line x1='"+mx+"' y1='"+y(0)+"' x2='"+(W-16)+"' y2='"+y(0)+"' stroke='#94a3b8'/>"];
+  for (var i = 0; i <= 4; i++) {
+    var v = max * i / 4;
+    g.push("<line x1='"+mx+"' y1='"+y(v)+"' x2='"+(W-16)+"' y2='"+y(v)+"' stroke='#eef2f7'/>");
+    g.push("<text x='"+(mx-6)+"' y='"+(y(v)+3)+"' text-anchor='end' font-size='9' fill='#64748b'>"+Math.round(v)+" J</text>");
+  }
+  temps.forEach(function(T){ g.push("<text x='"+x(T)+"' y='"+(H-mb+14)+"' text-anchor='middle' font-size='9' fill='#334155'>"+T+" °C</text>"); });
+  g.push("<line x1='"+mx+"' y1='"+y(27)+"' x2='"+(W-16)+"' y2='"+y(27)+"' stroke='#dc2626' stroke-dasharray='5,3' stroke-width='1.2'/>");
+  g.push("<text x='"+(W-16)+"' y='"+(y(27)-5)+"' text-anchor='end' font-size='9' font-weight='700' fill='#dc2626'>27 J</text>");
+  S.forEach(function(t, ti){
+    var col = colorOf(t.id);
+    var pts = [], ptsP = [];
+    K.forEach(function(k, j){
+      var a = n(t.res[k]); if (a !== null) pts.push([x(temps[j]), y(a)]);
+      var b = n((t.resP||{})[k]); if (b !== null) ptsP.push([x(temps[j]), y(b)]);
+    });
+    function curve(p, dashed){
+      if (!p.length) return;
+      if (p.length > 1) g.push("<polyline points='"+p.map(function(q){ return q[0].toFixed(1)+","+q[1].toFixed(1); }).join(" ")+"' fill='none' stroke='"+col+"' stroke-width='1.8'"+(dashed ? " stroke-dasharray='5,3'" : "")+"'/>");
+      p.forEach(function(q){
+        g.push(dashed ? "<circle cx='"+q[0].toFixed(1)+"' cy='"+q[1].toFixed(1)+"' r='2.8' fill='#fff' stroke='"+col+"' stroke-width='1.5'/>"
+                      : "<rect x='"+(q[0]-2.6)+"' y='"+(q[1]-2.6)+"' width='5.2' height='5.2' fill='"+col+"'/>");
+      });
+    }
+    curve(pts, false);
+    curve(ptsP, true);
+    var t27 = n(t.res.T27);
+    if (t27 !== null && t27 >= -60 && t27 <= 60) g.push("<path d='M "+x(t27).toFixed(1)+" "+(y(27)-4).toFixed(1)+" l 4 6 l -8 0 z' fill='#dc2626'/>");
+    g.push("<rect x='"+(mx+2)+"' y='"+(mt+ti*13)+"' width='9' height='3' fill='"+col+"'/>");
+    g.push("<text x='"+(mx+15)+"' y='"+(mt+3+ti*13)+"' font-size='9' fill='#334155'>"+esc(t.essai)+"</text>");
+  });
+  g.push("<text x='"+(W-16)+"' y='"+(H-mb+28)+"' text-anchor='end' font-size='9' fill='#64748b'>"+esc(T("srcBar"))+" ■ · "+esc(T("srcPiece"))+" ●</text>");
+  svg.innerHTML = g.join("");
+}
+
+/* ----- Radar ----- */
+function renderRadar(){
+  var svg = document.getElementById("radarSvg");
+  var S = sel().slice(0, 6);
+  if (!S.length) { svg.innerHTML = "<text x='20' y='40' fill='#94a3b8' font-size='13'>"+esc(T("selectTrial"))+"</text>"; return; }
+  var N = COMP_KEYS.length, cx = 230, cy = 205, R = 145;
+  var maxV = COMP_KEYS.map(function(k){
+    return Math.max.apply(null, S.map(function(t){ return n(t.comp[k]) || 0; })) * 1.15 || 1;
+  });
+  function pt(i, s){ var a = -Math.PI/2 + 2*Math.PI*i/N; return [cx + R*s*Math.cos(a), cy + R*s*Math.sin(a)]; }
+  var g = [];
+  [0.25,0.5,0.75,1].forEach(function(s){
+    var p = []; for (var i=0;i<N;i++){ var q=pt(i,s); p.push(q[0].toFixed(1)+","+q[1].toFixed(1)); }
+    g.push("<polygon points='"+p.join(" ")+"' fill='none' stroke='#e2e8f0'/>");
+  });
+  COMP_KEYS.forEach(function(k, i){
+    var p = pt(i, 1), lp = pt(i, 1.15);
+    g.push("<line x1='"+cx+"' y1='"+cy+"' x2='"+p[0]+"' y2='"+p[1]+"' stroke='#cbd5e1'/>");
+    g.push("<text x='"+lp[0]+"' y='"+(lp[1]+4)+"' text-anchor='middle' font-size='11' font-weight='600' fill='#334155'>"+k+"</text>");
+    S.forEach(function(t){
+      var v = (n(t.comp[k]) || 0) / maxV[i];
+      var q = pt(i, v);
+      g.push("<circle cx='"+q[0]+"' cy='"+q[1]+"' r='2.4' fill='"+colorOf(t.id)+"'/>");
+    });
+  });
+  S.forEach(function(t){
+    var p = COMP_KEYS.map(function(k, i){ var q = pt(i, (n(t.comp[k])||0)/maxV[i]); return q[0].toFixed(1)+","+q[1].toFixed(1); });
+    g.push("<polygon points='"+p.join(" ")+"' fill='"+colorOf(t.id)+"' fill-opacity='0.10' stroke='"+colorOf(t.id)+"' stroke-width='2'/>");
+  });
+  var legend = S.map(function(t){ return "<span style='margin-right:12px;font-size:11px'><span class='chip' style='background:"+colorOf(t.id)+"'></span>"+esc(t.essai)+"</span>"; }).join("");
+  g.push("<text x='"+cx+"' y='415' text-anchor='middle' font-size='11' fill='#47556b'>"+legend+"</text>");
+  svg.innerHTML = g.join("");
+}
+
+/* ----- TTT ----- */
+function renderTTT(){
+  var svg = document.getElementById("tttSvg");
+  var S = sel().slice(0, 4);
+  if (!S.length) { svg.innerHTML = "<text x='20' y='40' fill='#94a3b8' font-size='13'>"+esc(T("selectTrial"))+"</text>"; return; }
+  var W = 960, H = 400, mx = 70, mt = 15, mb = 70, pw = W - mx - 30, ph = H - mt - mb;
+  var Tmin = 50, TmaxD = 950;
+  var logMin = -1, logMax = 5;
+  var X = function(t){ return mx + ((Math.log10(Math.max(t, 1e-6)) - logMin) / (logMax - logMin)) * pw; };
+  var Y = function(T){ return mt + ph - ((T - Tmin) / (TmaxD - Tmin)) * ph; };
+  var g = [];
+  [-1,0,1,2,3,4,5].forEach(function(lg){
+    var v = Math.pow(10, lg);
+    g.push("<line x1='"+X(v)+"' y1='"+mt+"' x2='"+X(v)+"' y2='"+(mt+ph)+"' stroke='#eef2f7'/>");
+    g.push("<text x='"+X(v)+"' y='"+(mt+ph+16)+"' text-anchor='middle' font-size='10' fill='#64748b'>"+(lg<0?("10^"+lg):(v<1000?v+" s":v/1000+" ks"))+"</text>");
+  });
+  [200,400,600,800].forEach(function(T){
+    g.push("<line x1='"+mx+"' y1='"+Y(T)+"' x2='"+(W-30)+"' y2='"+Y(T)+"' stroke='#eef2f7'/>");
+    g.push("<text x='"+(mx-8)+"' y='"+(Y(T)+4)+"' text-anchor='end' font-size='10' fill='#64748b'>"+T+"</text>");
+  });
+  g.push("<text x='20' y='"+(mt+ph/2)+"' font-size='11' fill='#64748b' transform='rotate(-90 20 "+(mt+ph/2)+")'>"+esc(T("tempAxis"))+"</text>");
+  g.push("<text x='"+(mx+pw/2)+"' y='"+(H-8)+"' text-anchor='middle' font-size='11' fill='#64748b'>"+esc(T("timeAxis"))+"</text>");
+  S.forEach(function(t){
+    var ct = critTemps(t.comp), np = noseParams(t.comp), col = colorOf(t.id);
+    /* garde pour nuances fortement alliées : clamp du domaine austénitique affiché */
+    var ac1 = Math.min(ct.Ac1, 930), ac3 = Math.min(ct.Ac3, 920);
+    g.push("<rect x='"+mx+"' y='"+Y(ac3)+"' width='"+(pw)+"' height='"+Math.max(Y(ac1)-Y(ac3),0)+"' fill='"+col+"' fill-opacity='0.05' stroke='"+col+"' stroke-width='0.5' stroke-dasharray='2 3'/>");
+    g.push("<text x='"+(mx+pw-8)+"' y='"+Y(ac1)+"' font-size='9' fill='"+col+"' text-anchor='end'>"+esc(T("austField"))+" (Ac1 "+Math.round(ct.Ac1)+" / Ac3 "+Math.round(ct.Ac3)+")</text>");
+    [ [ct.Ms,"Ms "+Math.round(ct.Ms)], [ct.Mf,"Mf "+Math.round(ct.Mf)], [ct.Bs,"Bs "+Math.round(ct.Bs)] ].forEach(function(pair){
+      g.push("<line x1='"+mx+"' y1='"+Y(pair[0])+"' x2='"+(W-30)+"' y2='"+Y(pair[0])+"' stroke='"+col+"' stroke-width='1' stroke-dasharray='6 4'/>");
+      g.push("<text x='"+(mx+6)+"' y='"+(Y(pair[0])-4)+"' font-size='10' font-weight='600' fill='"+col+"'>"+pair[1]+"</text>");
+    });
+    ["FP","B"].forEach(function(kind){
+      var pts = [];
+      for (var T = kind === "FP" ? ac1 - 5 : np.Tnose - 2; T >= (kind === "FP" ? np.Tnose : ct.Ms + 5); T -= 4) {
+        var tS = kind === "FP" ? tStartFP(T, ct, np) : tStartB(T, ct, np);
+        if (!isFinite(tS)) continue;
+        pts.push(X(tS).toFixed(1) + "," + Y(T).toFixed(1));
+      }
+      if (pts.length) g.push("<polyline points='"+pts.join(" ")+"' fill='none' stroke='"+col+"' stroke-width='2'/>");
+    });
+    g.push("<circle cx='"+X(Math.pow(10,np.logTn))+"' cy='"+Y(np.Tnose)+"' r='4' fill='"+col+"'/>");
+    g.push("<text x='"+(X(Math.pow(10,np.logTn))+8)+"' y='"+(Y(np.Tnose)+14)+"' font-size='9' fill='"+col+"'>"+esc(T("nose"))+" "+esc(t.essai)+" ≈ "+Math.pow(10,np.logTn).toFixed(1)+" s</text>");
+  });
+  var legend = S.map(function(t){ return "<span style='margin-right:14px;font-size:11px'><span class='chip' style='background:"+colorOf(t.id)+"'></span>"+esc(t.essai)+"</span>"; }).join("");
+  g.push("<text x='"+mx+"' y='"+(mt+ph+34)+"' font-size='11' fill='#47556b'>"+legend+"</text>");
+  g.push("<text x='"+mx+"' y='"+(mt+ph+50)+"' font-size='10' fill='#94a3b8'>"+esc(T("fpStart"))+" · "+esc(T("bStart"))+"</text>");
+  svg.innerHTML = g.join("");
+}
+
+/* ----- TRC ----- */
+var TRC_RATES = [0.3, 1, 3, 10, 30, 100];
+var STRUCT_COLORS = { martensite:"#dc2626", bainite:"#ea580c", "ferrite-perlite":"#2563eb" };
+function renderTRC(){
+  var svg = document.getElementById("trcSvg");
+  var tbox = document.getElementById("trcTable");
+  var selEl = document.getElementById("activeSel");
+  var S = sel();
+  var list = S.length ? S : state.trials;
+  selEl.innerHTML = list.map(function(t){ return "<option value='"+t.id+"'"+(state.active===t.id?" selected":"")+">"+esc(t.essai+" (B:"+(t.batch||"?")+" / TT:"+(t.ttRef||"?")+")")+"</option>"; }).join("");
+  var t = state.trials.find(function(x){ return x.id === state.active; }) || state.trials[0];
+  if (!t) { svg.innerHTML = ""; tbox.innerHTML = ""; return; }
+  var ct = critTemps(t.comp), np = noseParams(t.comp), col = colorOf(t.id);
+  var W = 960, H = 400, mx = 70, mt = 15, mb = 70, pw = W - mx - 30, ph = H - mt - mb;
+  var logMin = -1, logMax = 5, Tmin = 20, TmaxD = Math.max(ct.Ac3 + 80, 900);
+  var X = function(s){ return mx + ((Math.log10(Math.max(s,1e-6)) - logMin)/(logMax-logMin))*pw; };
+  var Y = function(T){ return mt + ph - ((T - Tmin)/(TmaxD - Tmin))*ph; };
+  var g = [];
+  [-1,0,1,2,3,4,5].forEach(function(lg){
+    var v = Math.pow(10,lg);
+    g.push("<line x1='"+X(v)+"' y1='"+mt+"' x2='"+X(v)+"' y2='"+(mt+ph)+"' stroke='#eef2f7'/>");
+    g.push("<text x='"+X(v)+"' y='"+(mt+ph+16)+"' text-anchor='middle' font-size='10' fill='#64748b'>"+(lg<0?("10^"+lg):(v<1000?v+" s":v/1000+" ks"))+"</text>");
+  });
+  [200,400,600,800].forEach(function(T){
+    g.push("<line x1='"+mx+"' y1='"+Y(T)+"' x2='"+(W-30)+"' y2='"+Y(T)+"' stroke='#eef2f7'/>");
+    g.push("<text x='"+(mx-8)+"' y='"+(Y(T)+4)+"' text-anchor='end' font-size='10' fill='#64748b'>"+T+"</text>");
+  });
+  g.push("<rect x='"+mx+"' y='"+Y(ct.Ac3)+"' width='"+pw+"' height='"+(Y(ct.Ac1)-Y(ct.Ac3))+"' fill='"+col+"' fill-opacity='0.05' stroke='"+col+"' stroke-dasharray='2 3'/>");
+  g.push("<text x='"+(mx+pw-8)+"' y='"+Y(ct.Ac1)+"' font-size='9' fill='"+col+"' text-anchor='end'>Ac1 "+Math.round(ct.Ac1)+" / Ac3 "+Math.round(ct.Ac3)+"</text>");
+  [["FP"],["B"]].forEach(function(pair){
+    var kind = pair[0], pts = [];
+    for (var T = kind === "FP" ? ct.Ac1 - 5 : np.Tnose - 2; T >= (kind === "FP" ? np.Tnose : ct.Ms + 5); T -= 4) {
+      var tS = kind === "FP" ? tStartFP(T, ct, np) : tStartB(T, ct, np);
+      if (!isFinite(tS)) continue;
+      pts.push(X(tS).toFixed(1) + "," + Y(T).toFixed(1));
+    }
+    if (pts.length) g.push("<polyline points='"+pts.join(" ")+"' fill='none' stroke='"+(kind==="FP"?"#0891b2":"#d97706")+"' stroke-width='2'/>");
+  });
+  [ [ct.Ms,"Ms "+Math.round(ct.Ms)], [ct.Mf,"Mf "+Math.round(ct.Mf)], [ct.Bs,"Bs "+Math.round(ct.Bs)] ].forEach(function(pair){
+    g.push("<line x1='"+mx+"' y1='"+Y(pair[0])+"' x2='"+(W-30)+"' y2='"+Y(pair[0])+"' stroke='"+col+"' stroke-width='1' stroke-dasharray='6 4'/>");
+    g.push("<text x='"+(mx+6)+"' y='"+(Y(pair[0])-4)+"' font-size='10' font-weight='600' fill='"+col+"'>"+pair[1]+"</text>");
+  });
+  var rows = [];
+  TRC_RATES.forEach(function(r){
+    var res = classifyTRC(r, ct, np);
+    var sc = STRUCT_COLORS[res.struct];
+    var T0 = Math.min(920, ct.Ac3 + 80);
+    var pts = [];
+    for (var s = 0.1; s <= (T0 - Tmin)/r && Math.log10(s) <= logMax; s *= 1.15) {
+      var T = Math.max(T0 - r*s, 20);
+      pts.push(X(s).toFixed(1) + "," + Y(T).toFixed(1));
+      if (T <= 20) break;
+    }
+    g.push("<polyline points='"+pts.join(" ")+"' fill='none' stroke='"+sc+"' stroke-width='2' opacity='0.85'/>");
+    rows.push("<tr><td>"+r+" °C/s</td><td style='color:"+sc+";font-weight:600'>"+structLabel(res.struct)+"</td><td>"+(res.Ttrans !== null ? Math.round(res.Ttrans)+" °C" : "-")+"</td></tr>");
+  });
+  g.push("<text x='"+mx+"' y='"+(mt+ph+34)+"' font-size='11' fill='#47556b'>"+esc(t.essai)+"</text>");
+  svg.innerHTML = g.join("");
+  var trcT = T("trcTable");
+  tbox.innerHTML = "<table style='margin-top:10px'><thead><tr><th>"+esc(trcT.rate)+"</th><th>"+esc(trcT.struct)+"</th><th>"+esc(trcT.ttrans)+"</th></tr></thead><tbody>"+rows.join("")+"</tbody></table>";
+}
+
+/* ----- Fiche récapitulative ----- */
+/* ----- Planning (Gantt unifie, essais selectionnes) ----- */
+function renderPlanning(){
+  var box = document.getElementById("planBox");
+  var S = sel();
+  var PL = T("plan");
+  if (!S.length) { box.innerHTML = "<p class='hint'>"+esc(T("selectTrial"))+"</p>"; return; }
+  S.forEach(function(t){ if (!t.plan) t.plan = emptyPlan(); });
+  var today = todayISO(), tToday = Date.parse(today);
+  var any = S.some(function(t){ return PLAN_KEYS.some(function(k){ return t.plan[k] && t.plan[k].date; }); });
+  if (!any) { box.innerHTML = "<div class='card'><p class='hint' style='margin:0'>"+esc(PL.noDates)+"</p></div>"; return; }
+  var dts = [tToday];
+  S.forEach(function(t){ PLAN_KEYS.forEach(function(k){ var p = t.plan[k]; if (p && p.date) dts.push(Date.parse(p.date)); }); });
+  var dmin = Math.min.apply(null, dts) - 15*864e5, dmax = Math.max.apply(null, dts) + 15*864e5;
+  var W = 920, mr = 14, mt = 32;
+  var rh = Math.min(44, Math.max(26, 12 + 9*S.length));
+  var mx = 176, pw = W - mx - mr;
+  var H = mt + PLAN_KEYS.length * rh + 26;
+  var x = function(d){ return mx + (d - dmin) / (dmax - dmin) * pw; };
+  var g = [];
+  /* grille hebdomadaire : lignes verticales + semaine / date */
+  var DAY = 864e5;
+  var firstMon = new Date(Math.ceil(dmin / DAY) * DAY);
+  while ((firstMon.getUTCDay() + 6) % 7 !== 0) firstMon = new Date(firstMon.getTime() + DAY);
+  var nWeeks = Math.ceil((dmax - firstMon.getTime()) / (7*DAY));
+  var every = nWeeks > 16 ? 2 : 1;
+  for (var wi = 0; wi <= nWeeks; wi++) {
+    var wd = firstMon.getTime() + wi*7*DAY;
+    if (wd < dmin || wd > dmax) continue;
+    var wx = x(wd);
+    g.push("<line x1='"+wx.toFixed(1)+"' y1='"+mt+"' x2='"+wx.toFixed(1)+"' y2='"+(H-20)+"' stroke='#eef2f7' stroke-width='1'/>");
+    if (wi % every === 0) {
+      var iso = new Date(wd);
+      var dd = String(iso.getUTCDate()).padStart ? String(iso.getUTCDate()).padStart(2,"0") : String(iso.getUTCDate());
+      var mm = String(iso.getUTCMonth()+1).padStart ? String(iso.getUTCMonth()+1).padStart(2,"0") : String(iso.getUTCMonth()+1);
+      g.push("<text x='"+wx.toFixed(1)+"' y='"+(H-17)+"' text-anchor='middle' font-size='8' font-weight='700' fill='#94a3b8'>"+esc(PL.weekLbl)+isoWeek(wd)+"</text>");
+      g.push("<text x='"+wx.toFixed(1)+"' y='"+(H-5)+"' text-anchor='middle' font-size='8' fill='#64748b'>"+dd+"/"+mm+"</text>");
+    }
+  }
+  PLAN_KEYS.forEach(function(k, i){
+    var yy = mt + i * rh;
+    var lb = planLabel(k); if (lb.length > 34) lb = lb.slice(0, 33) + "\u2026";
+    g.push("<text x='4' y='"+(yy+13)+"' font-size='9.5' font-weight='600' fill='#475569'>"+esc(lb)+"</text>");
+    g.push("<line x1='"+mx+"' y1='"+(yy+rh-2)+"' x2='"+(W-mr)+"' y2='"+(yy+rh-2)+"' stroke='#f1f5f9'/>");
+    S.forEach(function(t, ti){
+      var p = t.plan[k] || {};
+      if (!p.date) return;
+      var d0 = Date.parse(p.date), next = null;
+      for (var j = i + 1; j < PLAN_KEYS.length; j++) { var q = t.plan[PLAN_KEYS[j]]; if (q && q.date) { next = Date.parse(q.date); break; } }
+      var d1 = next !== null ? next : Math.min(d0 + 7*864e5, dmax);
+      var col = colorOf(t.id);
+      var late = !p.done && d0 < tToday;
+      var subH = (rh - 9) / S.length;
+      var by = yy + 4 + ti * subH, bh = Math.max(2.5, subH - 1.5);
+      var x0 = x(d0), x1 = Math.max(x0 + 3, x(d1));
+      g.push("<rect x='"+x0.toFixed(1)+"' y='"+by.toFixed(1)+"' width='"+(x1-x0).toFixed(1)+"' height='"+bh.toFixed(1)+"' rx='2' fill='"+col+"' opacity='"+(p.done ? "0.95" : "0.5")+"'/>");
+      if (late) g.push("<rect x='"+(x0-1.2).toFixed(1)+"' y='"+(by-1.2).toFixed(1)+"' width='"+(x1-x0+2.4).toFixed(1)+"' height='"+(bh+2.4).toFixed(1)+"' rx='2.5' fill='none' stroke='#dc2626' stroke-width='1.6'/>");
+      if (x1 - x0 > 34 && bh >= 8) g.push("<text x='"+((x0+x1)/2).toFixed(1)+"' y='"+(by+bh/2+3).toFixed(1)+"' text-anchor='middle' font-size='7.5' font-weight='700' fill='#ffffff'>"+esc(t.essai)+"</text>");
+    });
+  });
+  var tx = x(tToday);
+  g.push("<line x1='"+tx.toFixed(1)+"' y1='"+mt+"' x2='"+tx.toFixed(1)+"' y2='"+(H-20)+"' stroke='#2563eb' stroke-width='1.5' stroke-dasharray='5,3'/>");
+  g.push("<text x='"+tx.toFixed(1)+"' y='"+(mt-9)+"' text-anchor='middle' font-size='9' font-weight='700' fill='#2563eb'>"+esc(PL.today)+"</text>");
+  var chips = S.map(function(t){
+    return "<span style='display:inline-flex;align-items:center;gap:4px;margin-right:14px'><span style='width:10px;height:10px;background:"+colorOf(t.id)+";border-radius:3px;display:inline-block'></span><b style='font-size:10px'>"+esc(t.essai+" - "+(t.batch||"?"))+"</b>"+(t.plan.subPossible ? " <span style='color:#0f766e;font-weight:600'>⇄ "+esc(t.plan.subWho||PL.ext)+"</span>" : "")+"</span>";
+  }).join("");
+  var legend = "<div style='display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px'>"
+    + "<div>"+chips+"</div>"
+    + "<div style='font-size:9px;color:#64748b'><span style='color:#334155'>■</span> "+esc(PL.solid)+" = "+esc(PL.done)
+    + " · <span style='opacity:.5'>■</span> "+esc(PL.light)+" = "+esc(PL.todo)
+    + " · <span style='color:#dc2626'>□ "+esc(PL.redEdge)+"</span> = "+esc(PL.late)+"</div></div>";
+  box.innerHTML = "<div class='card'>"+legend+"<svg viewBox='0 0 "+W+" "+H+"' width='100%' style='height:auto'>"+g.join("")+"</svg></div>";
+}
+function renderFiche(){
+  var S = sel();
+  var box = document.getElementById("ficheBox");
+  if (!S.length) { box.innerHTML = "<p class='hint'>"+esc(T("selectTrial"))+"</p>"; return; }
+  var head = "<tr><th> </th>"+S.map(function(t){
+    return "<th>"+esc(t.essai)+"<span style='display:block;font-weight:400;color:#94a3b8'>B:"+esc(t.batch||"?")+" · TT:"+esc(t.ttRef||"?")+"</span></th>";
+  }).join("")+"</tr>";
+  function rowHtml(label, getter, bg){
+    return "<tr"+(bg?" style='background:#f8fafc'":"")+"><td style='font-weight:600;color:#475569'>"+label+"</td>"+S.map(getter).join("")+"</tr>";
+  }
+  function row(label, getter, bg){
+    return rowHtml(label, function(t){ return "<td>"+esc(getter(t))+"</td>"; }, bg);
+  }
+  function statutCell(t, k){
+    var c = (t.ctrl && t.ctrl[k]) ? t.ctrl[k] : {statut:"na",obs:""};
+    var col = STATUT_COLORS[c.statut] || STATUT_COLORS.na;
+    var txt = "<b style='color:"+col+"'>"+statutLabel(c.statut)+"</b>";
+    if (c.obs) txt += "<span style='display:block;font-size:10px;color:#64748b'>"+esc(c.obs)+"</span>";
+    return "<td>"+txt+"</td>";
+  }
+  function attCell(t){
+    var list = (t.attachments || []);
+    if (!list.length) return "<td>-</td>";
+    return "<td>"+list.map(function(a){
+      var img = (a.data && String(a.type).indexOf("image/") === 0)
+        ? "<img style='max-width:110px;max-height:80px;object-fit:cover;border-radius:4px;border:1px solid #e2e8f0;display:block;margin-bottom:2px' src='"+a.data+"' alt='"+esc(a.name)+"'/>" : "";
+      return "<div style='margin:2px 0'>"+img+"<span style='font-size:10px;color:#475569'>"+esc(a.name)+"</span></div>";
+    }).join("")+"</td>";
+  }
+  var fr = T("ficheRows");
+  var rows = "";
+  DATE_KEYS.forEach(function(k){ rows += rowHtml(dateLabel(k), function(t){ return "<td>"+esc(t.dates[k]||"-")+"</td>"; }, true); });
+  COMP_KEYS.forEach(function(k){ rows += row(compLabel(k), function(t){ return t.comp[k]; }); });
+  STEP_KEYS.forEach(function(k){
+    rows += rowHtml(stepLabel(k)+" (T / "+T("stepFields").holdH+" / "+T("stepFields").ramp+")", function(t){
+      var s = t.tt.steps[k];
+      if (!s.actif) return "<td>-</td>";
+      var txt = esc(s.T||"-")+" °C / "+esc(s.holdH||"-")+" "+T("h")+" / "+esc(s.ramp||"-")+" °C/h";
+      return "<td>"+txt+"</td>";
+    }, true);
+    rows += rowHtml(stepLabel(k)+" ("+T("per4")+")", function(t){
+      var s = t.tt.steps[k];
+      if (!s.actif) return "<td>-</td>";
+      return "<td>"+esc(s.four||"-")+" · "+esc(s.num||"-")+" · "+esc(s.pos||"-")+"</td>";
+    }, true);
+  });
+  rows += rowHtml(T("tt").medium, function(t){ return "<td>"+esc(mediumLabel(t.tt.medium))+"</td>"; }, true);
+  rows += rowHtml(T("tt").cool, function(t){ return "<td>"+esc(coolLabel(t.tt.coolAfterTemper))+"</td>"; }, true);
+  rows += row(fr.typeStruct, function(t){ return t.typeStructure; });
+  RES_KEYS.forEach(function(k){ rows += row(resLabel(k), function(t){ return t.res[k]; }); });
+  RES_PIECE_KEYS.forEach(function(k){ rows += row(resLabel(k)+T("pieceSuffix"), function(t){ return (t.resP||{})[k] || ""; }); });
+  rows += rowHtml(fr.t27est, function(t){
+    var e = estimateT27(t);
+    var txt = "<span style='color:#2563eb;font-weight:600'>"+esc(t27Text(e.bar))+"</span>";
+    if (String(t27Text(e.piece)) !== "-") txt += " <span style='color:#0f766e;font-weight:600'>/ "+esc(t27Text(e.piece))+"</span>";
+    return "<td>"+txt+"</td>";
+  }, true);
+  [["Rm", fr.diffRm], ["Rp", fr.diffRp]].forEach(function(p){
+    rows += rowHtml(p[1], function(t){
+      var a = n(t.res[p[0]]), b = n((t.resP || {})[p[0]]);
+      if (a === null || b === null) return "<td>-</td>";
+      var d = (b - a) / a * 100;
+      var col = (d < -5 || d > 5) ? "#b45309" : "#16a34a";
+      return "<td style='color:"+col+";font-weight:600'>"+(Math.round(d*10)/10)+" %</td>";
+    }, true);
+  });
+  rows += rowHtml(fr.calc, function(t){
+    var c = critTemps(t.comp);
+    return "<td>"+Math.round(c.Ac1)+" / "+Math.round(c.Ac3)+" / "+Math.round(c.Ms)+" / "+Math.round(c.Mf)+"</td>";
+  }, true);
+  rows += rowHtml(fr.noseEst, function(t){
+    var np = noseParams(t.comp);
+    return "<td>"+Math.pow(10, np.logTn).toFixed(1)+"</td>";
+  }, true);
+  CTRL_KEYS.forEach(function(k){ rows += rowHtml(ctrlLabel(k), function(t){ return statutCell(t, k); }, true); });
+  rows += rowHtml(T("ficheAtt"), attCell, true);
+  box.innerHTML = "<table><thead>"+head+"</thead><tbody>"+rows+"</tbody></table>";
+}
+
+function render(){
+  renderChrome(); renderTable(); renderForm(); renderCycle(); renderBar(); renderTraction(); renderKV(); renderRadar(); renderTTT(); renderTRC(); renderFiche(); renderPlanning();
+}
+load(); render();
+</script>
+</body>
+</html>

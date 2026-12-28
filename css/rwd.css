@@ -1,0 +1,139 @@
+
+/* ===== Couche multi-appareils : iPhone 16 / iPad mini / PC =====
+   html[data-dev] = phone (<=600px) | tablet (601-999px) | desktop (>=1000px)
+   html[data-touch] = écran tactile */
+:root{--hh:72px;--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+#burger,#scrim,#devsw{display:none}
+@media screen{
+/* ---------- PC (>= 1000px) ---------- */
+html[data-dev=desktop] .shell{grid-template-columns:248px minmax(0,1fr);min-height:calc(100dvh - var(--hh))}
+html[data-dev=desktop] aside{position:sticky;top:var(--hh);height:calc(100dvh - var(--hh));overflow:auto;overscroll-behavior:contain}
+html[data-dev=desktop] main{padding:24px 28px;max-width:1900px}
+html[data-dev=desktop] .statcards{grid-template-columns:repeat(4,minmax(150px,1fr))}
+html[data-dev=desktop] .tablewrap{max-height:calc(100dvh - 290px);min-height:320px}
+html[data-dev=desktop] .nav button{transition:background .12s}
+html[data-dev=desktop] .nav button:hover:not(.active){background:#1a2b40}
+html[data-dev=desktop] #modhost iframe{height:calc(100dvh - 200px)}
+html[data-dev=desktop] #devsw{display:inline-flex}
+html[data-dev=desktop] .kbd{display:inline}
+.kbd{display:none;color:var(--muted);font-size:11px;margin-left:6px}
+
+/* ---------- iPad mini portrait (601-999px) : rail d'icônes ---------- */
+html[data-dev=tablet] header{padding:calc(10px + var(--sat)) calc(16px + var(--sar)) 10px calc(16px + var(--sal));flex-direction:row;align-items:center}
+html[data-dev=tablet] #burger{display:grid}
+html[data-dev=tablet] .actions{width:auto;justify-content:flex-end;flex-wrap:nowrap;gap:6px}html[data-dev=tablet] .actions button,html[data-dev=tablet] .actions .filebtn{padding:8px 9px;font-size:11.5px;white-space:nowrap}html[data-dev=tablet] .brand small{display:none}html[data-dev=tablet] .brand h1{font-size:15px;white-space:nowrap}html[data-dev=tablet] .logo{width:36px;height:36px;font-size:17px}html[data-dev=tablet] .brand{gap:9px}html[data-dev=tablet] header{gap:8px}
+html[data-dev=tablet] .shell{grid-template-columns:68px minmax(0,1fr);min-height:calc(100dvh - var(--hh))}
+html[data-dev=tablet] aside{position:sticky;top:var(--hh);height:calc(100dvh - var(--hh));overflow:auto;border-right:1px solid var(--line);border-bottom:0;padding:10px 6px;z-index:30;transition:width .18s,box-shadow .18s;width:68px;overflow-x:hidden}
+html[data-dev=tablet] .navlabel,html[data-dev=tablet] aside>div:last-child{display:none}
+html[data-dev=tablet] .nav{flex-direction:column;overflow:visible}
+html[data-dev=tablet] .nav button{display:flex;align-items:center;gap:12px;padding:0;height:46px;justify-content:center;border-left:3px solid transparent;border-radius:10px;white-space:nowrap}
+html[data-dev=tablet] .nav button.active{border-left-color:var(--orange)}
+html[data-dev=tablet] .nav .ni{font-size:19px;width:44px;text-align:center;flex:none}
+html[data-dev=tablet] .nav .nl{display:none}
+html[data-dev=tablet].navopen aside{position:fixed;left:0;top:var(--hh);bottom:0;width:290px;box-shadow:12px 0 40px #000a;padding:10px}
+html[data-dev=tablet].navopen .nav button{justify-content:flex-start;padding:0 8px}
+html[data-dev=tablet].navopen .nav .nl{display:inline}
+html[data-dev=tablet] main{padding:16px calc(16px + var(--sar)) calc(24px + var(--sab)) 16px;grid-column:2}
+html[data-dev=tablet] .statcards{grid-template-columns:repeat(2,1fr)}
+html[data-dev=tablet] .tablewrap{max-height:calc(100dvh - 300px);-webkit-overflow-scrolling:touch}
+html[data-dev=tablet] .drawer{width:min(560px,78vw)}
+html[data-dev=tablet] #modhost iframe{height:calc(100dvh - 190px)}
+html[data-dev=tablet] .dashgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---------- iPhone 16 (<= 600px) : menu plein écran + cartes ---------- */
+html[data-dev=phone] header{padding:calc(8px + var(--sat)) calc(12px + var(--sar)) 8px calc(12px + var(--sal));flex-direction:row;align-items:center;gap:10px}
+html[data-dev=phone] .brand{min-width:0;flex:1}
+html[data-dev=phone] .logo{width:36px;height:36px;font-size:17px;border-radius:10px}
+html[data-dev=phone] .brand h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-dev=phone] .brand small{display:none}
+html[data-dev=phone] header>.actions{display:none}
+html[data-dev=phone] #burger{display:grid}
+html[data-dev=phone] .shell{display:block;min-height:0}
+html[data-dev=phone] aside{position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(86vw,340px);transform:translateX(-102%);transition:transform .22s;border-right:1px solid var(--line);border-bottom:0;padding:calc(14px + var(--sat)) 10px calc(14px + var(--sab)) calc(10px + var(--sal));overflow:auto;overscroll-behavior:contain;box-shadow:12px 0 40px #000b}
+html[data-dev=phone].navopen aside{transform:none}
+html[data-dev=phone] .nav{flex-direction:column;overflow:visible}
+html[data-dev=phone] .nav button{display:flex;gap:12px;align-items:center;padding:0 12px;height:48px;font-size:15px;white-space:normal;text-align:left}
+html[data-dev=phone] .nav .ni{width:26px;text-align:center;flex:none;font-size:18px}
+html[data-dev=phone] .navlabel{display:block}
+html[data-dev=phone] #sideacts{display:grid}
+html[data-dev=phone] main{padding:12px calc(12px + var(--sar)) calc(28px + var(--sab)) calc(12px + var(--sal))}
+html[data-dev=phone] .topline{margin-bottom:12px}
+html[data-dev=phone] .topline h2{font-size:19px}
+html[data-dev=phone] .statcards{grid-template-columns:repeat(2,1fr);gap:8px}
+html[data-dev=phone] .stat{padding:11px}html[data-dev=phone] .stat .num{font-size:20px}
+html[data-dev=phone] .dashgrid,html[data-dev=phone] .helpsteps{grid-template-columns:1fr}
+html[data-dev=phone] .toolbar{padding:10px}
+html[data-dev=phone] .toolbar .search{min-width:100%;order:-1}
+html[data-dev=phone] .toolbar .hint{display:none}
+html[data-dev=phone] .toolbar button,html[data-dev=phone] .phasebar select{flex:1}
+html[data-dev=phone] .xg{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-dev=phone] .dsh{align-items:flex-start}
+html[data-dev=phone] .drawer{width:100vw;border-left:0}
+html[data-dev=phone] .drawer .dh{padding:calc(12px + var(--sat)) 12px 12px}
+html[data-dev=phone] .drawer .df{padding:10px 12px calc(10px + var(--sab));position:sticky;bottom:0;background:var(--panel)}
+html[data-dev=phone] .pager{flex-wrap:wrap;justify-content:center}
+html[data-dev=phone] .linkrow{flex-direction:column;align-items:stretch}
+html[data-dev=phone] #modhost iframe{height:calc(100dvh - 120px - var(--sat));min-height:420px;border-radius:8px}
+html[data-dev=phone] .foot{margin-bottom:calc(10px + var(--sab))}
+html[data-dev=phone] .toast{left:12px;right:12px;bottom:calc(14px + var(--sab));text-align:center}
+html[data-dev=phone] .tablewrap{max-height:none;overflow:visible}
+html[data-dev=phone] .workspace{overflow:visible;background:transparent;border:0}
+html[data-dev=phone] .toolbar{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+html[data-dev=phone] .v2panel{padding:6px 0}
+
+/* tableaux -> cartes (téléphone) */
+html[data-dev=phone] table.rcard,html[data-dev=phone] table.rcard thead,html[data-dev=phone] table.rcard tbody,html[data-dev=phone] table.rcard tr,html[data-dev=phone] table.rcard td{display:block;width:100%;min-width:0}
+html[data-dev=phone] table.rcard{font-size:13px;border-spacing:0}
+html[data-dev=phone] table.rcard thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html[data-dev=phone] table.rcard tbody tr{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:6px 0;overflow:hidden}
+html[data-dev=phone] table.rcard tbody td{border:0;border-bottom:1px solid #22324a;padding:8px 12px;min-width:0!important}
+html[data-dev=phone] table.rcard tbody td:last-child{border-bottom:0}
+html[data-dev=phone] table.rcard td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--orange);margin-bottom:3px;font-weight:700}
+html[data-dev=phone] table.rcard td:empty,html[data-dev=phone] table.rcard td.rc-empty{display:none}
+html[data-dev=phone] table.rcard td.rowtools{display:flex;flex-wrap:wrap;gap:6px;background:#16253a;white-space:normal}
+html[data-dev=phone] table.rcard td.rowtools .drag{display:none}
+html[data-dev=phone] table.rcard td.rowtools::before{display:none}
+html[data-dev=phone] table.rcard td.rowtools button{flex:1;min-width:44px;padding:8px}
+html[data-dev=phone] table.rcard td input,html[data-dev=phone] table.rcard td textarea{min-width:0;width:100%}
+html[data-dev=phone] .cl2{-webkit-line-clamp:4}
+html[data-dev=phone] table.rcard tr.rc-fold:not(.rc-open) td.rc-x{display:none}
+html[data-dev=phone] table.rcard td.rc-more{padding:0;border:0}
+html[data-dev=phone] table.rcard td.rc-more button{width:100%;border:0;border-radius:0;background:#16253a;color:var(--orange);font-size:13px}
+html[data-dev=tablet] td.rc-more,html[data-dev=desktop] td.rc-more{display:none}
+html[data-dev=phone] .lt td{max-width:none}
+html[data-dev=phone] table:not(.rcard){font-size:12px}
+html[data-dev=phone] .scrollx{overflow:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- tactile (iPhone / iPad, PC avec écran tactile) ---------- */
+html[data-touch] button,html[data-touch] .filebtn,html[data-touch] summary,html[data-touch] select{min-height:44px}
+html[data-touch] .rowtools button{min-width:44px;min-height:40px}
+html[data-touch] .filebtn{display:inline-flex;align-items:center}
+html[data-touch] input,html[data-touch] select,html[data-touch] textarea{font-size:16px!important} /* évite le zoom auto iOS */
+html[data-touch] td textarea{min-height:44px}
+html[data-touch] .nav button{min-height:46px}
+html[data-touch] .rowtools .drag{display:none}
+html[data-touch] button:hover,html[data-touch] .filebtn:hover{border-color:var(--line);background:var(--panel2)}
+html[data-touch] button.primary:hover{background:var(--orange);border-color:var(--orange)}
+html[data-touch] .nav button:hover:not(.active){background:transparent}
+html[data-touch] tbody tr:hover{background:transparent}
+
+/* ---------- éléments communs ---------- */
+.nav button{display:flex;align-items:center;gap:10px}.nav .ni{display:inline-block;width:24px;text-align:center;flex:none}
+#burger{width:44px;height:44px;padding:0;place-items:center;font-size:20px;flex:none;border-radius:11px}
+#devsw{align-items:center;gap:4px}
+#scrim{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+html[data-dev=phone].navopen #scrim,html[data-dev=tablet].navopen #scrim{display:block;opacity:1;pointer-events:auto}
+html[data-dev=phone].navopen #scrim{z-index:45}
+#sideacts{display:none;gap:8px;grid-template-columns:1fr 1fr;margin:18px 4px 6px}
+#sideacts button,#sideacts .filebtn{width:100%;justify-content:center;text-align:center}
+html[data-dev=desktop] #sideacts,html[data-dev=tablet] #sideacts{display:none}
+html.navopen,html.navopen body{overflow:hidden}
+/* mode forcé "téléphone" sur PC : colonne centrée pour prévisualiser */
+html[data-force=phone]:not([data-real=phone]) body{max-width:430px;margin:0 auto;box-shadow:0 0 0 1px var(--line),0 0 60px #000a}
+html[data-force=tablet]:not([data-real=tablet]) body{max-width:820px;margin:0 auto;box-shadow:0 0 0 1px var(--line),0 0 60px #000a}
+}
+@media screen and (orientation:landscape) and (max-height:520px){
+html[data-dev=tablet] #modhost iframe,html[data-dev=phone] #modhost iframe{height:calc(100dvh - 90px)}
+}

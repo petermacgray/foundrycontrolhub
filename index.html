@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1420"><meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Fonderie Hub"><meta name="format-detection" content="telephone=no"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src data: blob:; font-src data:; frame-src about: blob: data:; connect-src https://api.jsonbin.io; form-action 'none'; base-uri 'none'"><title>Fonderie Control Hub</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/rwd.css">
+<link rel="stylesheet" href="css/modules.css">
+<link rel="stylesheet" href="css/atelier.css">
+<link rel="stylesheet" href="css/theme.css">
+<script>try{var t=localStorage.getItem("fch_theme")||"light",a=localStorage.getItem("fch_accent");document.documentElement.setAttribute("data-theme",t);if(a)document.documentElement.style.setProperty("--accent",a)}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>html:not([data-auth]) body>*:not(#seclock):not(#toast){display:none!important}</style>
+</head><body>
+<header><button id="burger" aria-label="Menu" aria-expanded="false" onclick="rwdNav()">☰</button><div class="brand"><div class="logo">FC</div><div><h1>Fonderie Control Hub</h1><small>V2 • build 28/12 11h • Qualité process • IATF 16949 • Core Tools • Atelier</small></div></div>
+<div class="actions"><button onclick="saveLocal()">💾 Enregistrer</button><button onclick="exportAll()">⬇ Export global JSON</button><label class="filebtn">⬆ Import JSON<input type="file" accept=".json,application/json" onchange="importAnyEv(event)"></label><button onclick="window.print()">🖨 Imprimer</button><button id="devsw" onclick="rwdCycle()" title="Forcer un affichage (Auto / iPhone / iPad mini / PC)">🖥 Auto</button></div></header><div id="scrim" onclick="rwdNav(false)"></div>
+<div class="shell"><aside><div class="navlabel">Navigation qualité</div><nav class="nav" id="nav"></nav><div style="margin:20px 10px;color:#72859b;font-size:11px">Stockage local automatique<br>JSON portable • hors ligne</div></aside>
+<main><div id="bkbar" class="bkbar hidden"></div><div id="dashboard"></div><div class="topline"><div><h2 id="viewtitle">Dashboard</h2><p id="viewdesc">Vue synthétique des documents qualité et données process.</p></div><span class="badge" id="countbadge">Données locales</span></div><section class="workspace"><div class="toolbar" id="toolbar"><input id="filter" class="search" placeholder="Rechercher dans les lignes…" oninput="clearTimeout(window._d);window._d=setTimeout(()=>{LP.page=0;renderRows()},200)"><button class="primary" onclick="addRow()">＋ Ajouter une ligne</button><button onclick="exportXlsx('active')">⬇ Excel</button><span class="hint">Cliquez une ligne pour l’ouvrir et la modifier</span></div><div class="tablewrap" id="tablewrap"></div></section><div id="drawer" class="drawer hidden"></div><div id="modview" class="hidden"></div><div id="modhost" class="hidden"></div><div class="foot">Les fréquences et critères sont des propositions à valider avec les exigences client, la PFMEA, les capabilités, MSA et les responsables process. Autosauvegarde dans ce navigateur.</div></main></div><div class="toast" id="toast"></div>
+<script src="js/00-base.js"></script>
+<script src="js/05-pub.js"></script>
+<script src="js/05-modsrc.js"></script>
+<script src="js/05-pdfjs.js"></script>
+<script src="js/10-core.js"></script>
+<script src="js/20-soustraitants.js"></script>
+<script src="js/30-processflow.js"></script>
+<script src="js/40-fiches.js"></script>
+<script src="js/50-suivi-of.js"></script>
+<script src="js/60-remarques-fab.js"></script>
+<script src="js/65-remarques-fabrication.js"></script>
+<script src="js/70-ppap.js"></script>
+<script src="js/75-atelier.js"></script>
+<script src="js/80-revue-processus.js"></script>
+<script src="js/90-demarrage.js"></script>
+<script src="js/91-liens.js"></script>
+<script src="js/92-top10.js"></script>
+<script src="js/93-fusion.js"></script>
+<script src="js/94-lecture-pdf.js"></script>
+<script src="js/95-matrice.js"></script>
+<script src="js/96-registre-rf.js"></script>
+<script src="js/96-rapport.js"></script>
+<script src="js/96-comite.js"></script>
+<script src="js/96-vrs.js"></script>
+<script src="js/96-outils.js"></script>
+<script src="js/96-outils-liens.js"></script>
+<script src="js/96-ferrailles.js"></script>
+<script src="js/96-spc-fusion.js"></script>
+<script src="js/96-production.js"></script>
+<script src="js/95-multi-appareils.js"></script>
+<script src="js/96-theme.js"></script>
+<script src="js/97-melt.js"></script>
+<script src="js/97-dashboard.js"></script>
+<script src="js/97-prodfix.js"></script>
+<script src="js/97-vrs-registre.js"></script>
+<script src="js/97-essais-meca.js"></script>
+<script src="js/98-aide.js"></script>
+<script src="js/99-donnees.js"></script>
+<script src="js/99-jsonbin.js"></script>
+<script src="js/99-maj.js"></script>
+<script src="js/99-secret.js"></script>
+<script src="js/99-securite.js"></script>
+<script src="js/99-securite-ui.js"></script>
+
+
+</body></html>

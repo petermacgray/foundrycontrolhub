@@ -1,0 +1,5 @@
+tools/secret.hex
+tools/generer_cles.py
+dist/
+__pycache__/
+*.zip
