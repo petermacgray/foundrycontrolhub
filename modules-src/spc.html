@@ -1,0 +1,932 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suivi sablerie et noyautage</title>
+<style>
+:root{--bg:#eef0ee;--card:#fff;--ink:#22282b;--mute:#667177;--line:#d3d8d6;--steel:#2f4a57;--sand:#c89b52;--bad:#b3261e;--ok:#2e6b47;--warn:#c4700a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px "Segoe UI",system-ui,sans-serif}
+header{background:var(--steel);color:#fff;padding:12px 20px;border-bottom:5px solid var(--sand)}h1{margin:0 0 8px;font-size:22px}h2{font-size:17px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--steel)}
+nav{display:flex;flex-wrap:wrap;gap:2px}nav button{background:none;color:#fff;border:0;border-radius:4px;padding:7px 10px}nav button.on{background:var(--sand);color:#1d1d1d}
+main{padding:16px 20px}section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px;overflow:auto}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+input,select,textarea,button{font:inherit;padding:5px;border:1px solid var(--line);border-radius:4px}button{cursor:pointer;background:#f6f7f6}button:hover{background:#e9ecea}button.pri{background:var(--steel);color:#fff;border-color:var(--steel)}button.sm{padding:2px 7px;font-size:12px}
+textarea{width:100%;height:110px}td input{width:100%;min-width:60px}td textarea{height:70px;min-width:180px}input[type=checkbox]{width:auto;min-width:0}
+.bad{color:var(--bad);font-weight:700}.ok{color:var(--ok)}.warn{color:var(--warn);font-weight:600}.mute{color:var(--mute)}.small{font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--card);border-left:6px solid var(--ok);padding:9px 10px;border-radius:4px;cursor:pointer;box-shadow:0 1px 2px #0001}.k:hover{background:#fafbfa}
+.k.x{border-color:var(--bad)}.k.w{border-color:var(--warn)}.k.n0{border-color:#9aa5a9}.k b{display:block;font-size:26px;line-height:1.15}.k .nm{font-weight:600;color:var(--steel)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}.kp div{background:#f4f6f5;border-radius:4px;padding:8px 10px}.kp b{display:block;font-size:20px}
+svg{width:100%;min-width:600px}svg.sp{width:130px;min-width:0;height:30px;display:block}svg.sm{min-width:0;max-width:340px}
+.lv{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}.l0{background:var(--ok)}.l1{background:#b58a00}.l2{background:var(--warn)}.l3{background:var(--bad)}
+.st{display:inline-block;border-radius:3px;padding:1px 6px;font-size:12px;background:#e6e9e8}.st.todo{background:#f8d9d6;color:var(--bad);font-weight:700}.st.done{background:#d8ecdf;color:var(--ok)}.st.prog{background:#fbe8c8;color:#8a5200}
+.pre{white-space:pre-line;font-size:12.5px;min-width:200px}
+.note{background:#f4efe3;border-left:4px solid var(--sand);padding:8px 12px;margin:8px 0;border-radius:3px;font-size:13px}
+.sig{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}.sig:last-child{border:0}.sig>div{flex:1}
+.q1{background:#d8ecdf}.q4{background:#f8d9d6}.pos{color:var(--bad)}
+dialog{border:1px solid var(--line);border-radius:8px;padding:16px;width:min(560px,94vw)}dialog::backdrop{background:#0006}dialog label{display:block;margin:8px 0 2px;color:var(--mute);font-size:12px}dialog input,dialog select,dialog textarea{width:100%}
+a.go{color:var(--steel);cursor:pointer;text-decoration:underline}
+@media print{header,.bar,button,dialog{display:none}section{border:0;break-inside:avoid}}
+
+dialog.w{width:min(980px,96vw);max-height:92vh;overflow:auto}.n3 h3{margin:14px 0 6px;color:var(--steel)}.n3 ol,.n3 ul{margin:4px 0 4px 20px;padding:0}.n3 li{margin:4px 0}.n3b{background:var(--bad);color:#fff;border-color:var(--bad)}
+.cover{border:2px solid var(--steel);padding:22px}.rh{margin:22px 0 8px;color:var(--steel);border-bottom:2px solid var(--sand);padding-bottom:4px}.pg h3{margin:14px 0 6px}
+@media print{.rep section{break-inside:auto;padding:0}.pg{break-inside:avoid}.brk{break-before:page}.pg.brk{break-before:page}svg{min-width:0}body{font-size:11px}}
+h2.ct{background:var(--steel);color:#fff;padding:8px 12px;border-radius:4px}.cs button.on{background:var(--steel);color:#fff}h1.ch{background:var(--steel);color:#fff;padding:8px 12px;border-radius:4px;font-size:20px}@media print{h1.ch{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.op input,.op select{font-size:18px;padding:8px}.opg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.opf{display:block;min-width:0}.opf input{width:100%;box-sizing:border-box}.opf .bar input{width:48%}.opf .nm{display:block;font-weight:600;color:var(--steel)}.opf small{display:block;color:var(--mute)}.ops{display:block;min-height:20px;font-size:14px}
+.opbig{font-size:20px;padding:12px 22px}.opblock{background:#f8d9d6;border:2px solid var(--bad);border-radius:6px;padding:12px;margin:10px 0;font-size:16px}
+.opa{border:2px solid var(--line);border-left:8px solid var(--warn);border-radius:6px;padding:8px 12px;margin:10px 0}.opa.opl3{border-left-color:var(--bad)}.opa.opl1{border-left-color:#b58a00}.opsteps{margin:6px 0 6px 18px;padding:0}.opsteps li{margin:8px 0;font-size:16px}.opsteps input{width:22px;height:22px;vertical-align:middle;margin-right:6px}
+</style><style>:root{--bg:#0d1522;--card:#121f30;--ink:#eaf0f7;--mute:#a4b3c5;--line:#2a3a50;--steel:#19283b;--sand:#f49b35;--bad:#e87979;--ok:#46c38a;--warn:#f49b35;--b1:#19283b;--b2:#223650;--kp:#19283b;--st:#223650;--td:#4a2530;--dn:#1f4636;--pg:#4a3a1c;--nt:#2a2418;--ac:#6ca7ef}body{background:linear-gradient(130deg,#0c1420,#101d2c 60%,#101722)}header{background:var(--steel);border-bottom:5px solid var(--sand)}button{background:var(--b1);color:var(--ink)}button:hover{background:var(--b2)}button.pri,nav button.on{background:var(--sand);color:#1b1206;border-color:var(--sand)}input,select,textarea{background:#0d1826;color:var(--ink)}h3,.n3 h3,.rh,.k .nm,a.go{color:var(--sand)}.k:hover{background:var(--b2)}.kp div{background:var(--kp)}.st{background:var(--st)}.st.todo{background:var(--td)}.st.done{background:var(--dn)}.st.prog{background:var(--pg)}.note{background:var(--nt)}.q1{background:var(--dn)}.q4,.opblock{background:var(--td)}dialog{background:var(--card);color:var(--ink)}h2.ct,h1.ch,.cs button.on{background:var(--steel)}.cover{border-color:var(--sand)}svg text:not([fill]){fill:var(--ink)}svg text[fill="#667177"]{fill:var(--mute)}svg [fill="#22282b"]{fill:var(--ink)}svg [stroke="#e3e7e5"]{stroke:var(--line)}svg [stroke="#fff"]{stroke:var(--card)}svg [stroke="#2f4a57"]{stroke:var(--ac)}svg [fill^="#2f4a57"]{fill:var(--ac)}@media print{:root{--bg:#eef0ee;--card:#fff;--ink:#22282b;--mute:#667177;--line:#d3d8d6;--steel:#2f4a57;--sand:#c89b52;--bad:#b3261e;--ok:#2e6b47;--warn:#c4700a;--b1:#f6f7f6;--b2:#e9ecea;--kp:#f4f6f5;--st:#e6e9e8;--td:#f8d9d6;--dn:#d8ecdf;--pg:#fbe8c8;--nt:#f4efe3;--ac:#2f4a57}body{background:#fff}header{color:#fff}}</style><header><h1>Suivi sablerie — sable à vert et noyautage</h1><nav></nav></header><main></main>
+<script>
+const SEEDS={vert:{"rows":[],"lim":{"0":{"ti":1600,"ts":2200,"cl":1841.94,"ucl":2193.17,"lcl":1490.72,"mrb":132.04,"uclmr":431.38,"n":7,"obj":1900},"1":{"ti":600,"ts":1000,"cl":680,"ucl":863.49,"lcl":496.51,"mrb":68.98,"uclmr":225.36,"n":7,"obj":850},"2":{"ti":7.25,"ts":8,"cl":8.03,"ucl":8.83,"lcl":7.24,"mrb":0.3,"uclmr":0.98,"n":7,"obj":7.75},"3":{"ti":38,"ts":45,"cl":43.58,"ucl":51.53,"lcl":35.6,"mrb":3,"uclmr":9.8,"n":5,"obj":40},"4":{"ti":3,"ts":3.5,"cl":3.1,"ucl":3.53,"lcl":2.68,"mrb":0.16,"uclmr":0.52,"n":7,"obj":3.3},"5":{"ti":115,"ts":145,"cl":140.11,"ucl":164.53,"lcl":112.68,"mrb":9.18,"uclmr":30,"n":5,"obj":130},"29":{"obj":210,"ti":179,"ts":277,"n":5,"cap":0},"30":{"obj":660,"ti":350,"ts":1050,"n":5,"cap":0},"31":{"obj":400,"ti":180,"ts":960,"n":5,"cap":0},"28":{"n":5,"cap":0}},"plan":[["AS","X > UCLx","Vidanger et recycler le sable (si > à 10 points)\nVérification du comparatif AS Roto et AS Labo\nsi X > fourchette entre +6 et + 10 ==> utilisation du sable et suivi de la prod (Suivi Qualité)\nModifier manuellement la consigne eau de départ.","Vidanger et recycler le sable (si > à 10 points)\nModifier manuellement la consigne eau de départ.","Arret de l'installation, \nFaire intervenir la maintenance\nOuverture d'un groupe de travail avec des experts."],["AS","X < LCLx","Vidanger et recycler le sable \nModifier manuellement la consigne eau de départ","Vidanger et recycler le sable \nModifier manuellement la consigne eau de départ","Arret de l'installation, \nFaire intervenir la maintenance\nOuverture d'un groupe de travail avec des experts."],["AS","5 points en descente","Modification de la consigne +1 point d'AS\nRefaire une analyse\nVérification du comparatif AS Roto et AS Labo\nVérification du rotocontrole (cuillère de prélèvement, éléments mécaniques,…)\nNettoyer le RTC","Modification de la consigne +1 point d'AS\nVérification du comparatif AS Roto et AS Labo\nDevancer l'étalonnage du RTC mensuel","Arret de l'installation, \nFaire intervenir la maintenance\nOuverture d'un groupe de travail avec des experts."],["AS","5 points en montée","Modification de la consigne -1 point d'AS\nRefaire une analyse\nVérification du comparatif AS Roto et AS Labo\nVérification du rotocontrole (cuillère de prélèvement, éléments mécaniques,…)\nNettoyer le RTC","Modification de la consigne -1 point d'AS\nVérification du comparatif AS Roto et AS Labo\nDevancer l'étalonnage du RTC mensuel","Arret de l'installation, \nFaire intervenir la maintenance\nOuverture d'un groupe de travail avec des experts."],["AS","mr > UCLmr","Vérifier le comparatif RTC/LABO \nVérifier le matériel de laboratoire\nModifier manuellement la consigne eau de départ.","",""],["AS","mr < LCLmr","Vérifier le comparatif RTC/LABO \nVérifier le matériel de laboratoire\nModifier manuellement la consigne eau de départ.","",""],["Eau","X > UCLx","Baisser la consigne d'AS au RTC d'un point\nRefaire une mesure 3 heures après.","Baisser la consigne d'AS au RTC d'un point\nRefaire une mesure 3 heures apres.","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Eau","X < LCLx","Monter la consigne d'AS au RTC d'un point\nFaire une mesure 3 heures après","Si la densité en vrac monte, Monter la consigne d'AS au RTC d'un point\nFaire une mesure 3 heures après","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Eau","7 points en descente","Monter la consigne d'AS d'un point\nFaire une mesure 3 heures après","Faire contre analyse au FOUR labo","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Eau","7 points en montée","Diminuer la consigne d'AS d'un point\nFaire une mesure 3 heures après","Faire contre analyse au FOUR labo","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Eau","mr > UCLmr","Vérification du niveau des soutes\nvérification de la t° du sable\nvérifier le fonctionnement du TL\nVérification de la gestion des stocks (alternance soute)","Contrôle de respect du mode de fonctionnemnt dégradé du TL.","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Eau","mr < LCLmr","","",""],["Argile","X > UCLx","Faire une nouvelle mesure\nSi confirmation on baisse de 500g l'introduction de bentonite\nrefaire une analyse après 4 heures","Attendre que le volant de sable soit passé\nFaire une nouvelle mesure \nSi confirmation on baisse de 500g l'introduction de bentonite","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Argile","X < LCLx","Faire une nouvelle mesure\nSi confirmation on augmente de 500g l'introduction de bentonite\nrefaire une analyse après 4 heures","Attendre que le volant de sable soit passé\nFaire une nouvelle mesure\nSi confirmation on augmente de 500g l'introduction de bentonite","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Argile","7 points en descente","Faire une autre mesure. \nSi confirmation on augmente de 500g l'introduction de bentonite\nRefaire une analyse 4 heures après l'action","Faire une autre mesure. \nSi confirmation on augmente de 500g l'introduction de bentonite\nRefaire une analyse 4h après l'action","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Argile","7 points en montée","Faire une autre mesure. \nSi confirmation on baisse de 500g l'introduction de bentonite\nRefaire une analyse 4 heures après","Faire une autre mesure. \nSi confirmation on baisse de 500g l'introduction de bentonite\nRefaire une analyse 4 heures après","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Argile","mr > UCLmr","Faire une autre mesure. \nSi confirmation vérifier les appareils de mesure, \nVérifier date péremption du bleu de méthylène\nRefaire une analyse 4 heures après","Arret de l'installation, Ouverture d'un groupe de travail avec des experts.",""],["Argile","mr < LCLmr","","",""],["Compression","X > UCLx","Refaire une analyse\nAugmenter la consigne d'AS  d'un point.","Vérifier les appareils de mesure.\nRefaire une analyse","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Compression","X < LCLx","Refaire une analyse\nDiminuer la consigne d'AS  d'un point.","Vérifier les appareils de mesure.\nRefaire une analyse","Arret de l'installation, \nOuverture d'un groupe de travail avec des experts."],["Compression","7 points en descente","Refaire une analyse\nDiminuer la consigne d'AS  d'un point.","Vérifier le poids de  l'éprouvette de compression, si le poids augmente : diminuer la quantité de réintroduction de sable neuf (1kg.)\nVérifier la quantité de sable à noyaux brûlés réintroduits (entre 300 et 350 kg. à la tonne liquide)\nRefaire une analyse 8 heures après.",""],["Compression","7 points en montée","Refaire une analyse\nAugmenter la consigne d'AS  d'un point.","Vérifier le poids de  l'éprouvette de compression, si le poids diminue : augmenter la quantité de réintroduction de sable neuf (1kg.)\nVérifier la quantité de sable à noyaux brûlés réintroduits (entre 300 et 350 kg. à la tonne liquide)\nRefaire une analyse 8 heures après.",""],["Compression","mr > UCLmr","Vérification de l'appareil de mesure, \nVérification de l'introduction de silice neuve.\nRefaire une mesure","vérifier les programmes et l'introduction de Noyaux",""],["Compression","mr < LCLmr","","",""],["Cisaillement","X > UCLx","Vérifier la teneur en argile\nVérifier l'AS","",""],["Cisaillement","X < LCLx","idem, inversement","",""],["Cisaillement","7 points en descente","Vérifier la teneur en argile\nVérifier l'AS","",""],["Cisaillement","7 points en montée","Vérifier la teneur en argile\nVérifier l'AS","",""],["Cisaillement","mr > UCLmr","Vérifier la bascule d'argile,\nvérifier la teneur en AS (broyé NC ?) et teneur en argile","",""],["Cisaillement","mr < LCLmr","","",""],["Perméabilité","X > UCLx","Faire une autre mesure. \nSi confirmation vérifier les appareils de mesure, \nVerifier le TL / Tube de pitot + introdution sable neuf\nRefaire une analyse 4 heures après","Faire une granulométrie et verfier la teneur en fine\nverifier l'introcution de sable (Noyaux et sable neuf)",""],["Perméabilité","X < LCLx","Faire une autre mesure. \nSi confirmation vérifier les appareils de mesure, \nVerifier le TL / Tube de pitot + introdution sable neuf\nRefaire une analyse 4 heures après","Faire une granulométrie et verfier la teneur en fine\nverifier l'introcution de sable (Noyaux et sable neuf)",""],["Perméabilité","5 points en descente","Faire une autre mesure. \nSi confirmation vérifier les appareils de mesure, \nVerifier le TL / Tube de pitot + introdution sable neuf\nRefaire une analyse 4 heures après","Faire une granulométrie et verfier la teneur en fine\nverifier l'introcution de sable (Noyaux et sable neuf)",""],["Perméabilité","5 points en montée","Faire une autre mesure. \nSi confirmation vérifier les appareils de mesure, \nVerifier le TL / Tube de pitot + introdution sable neuf\nRefaire une analyse 4 heures après","Faire une granulométrie et verfier la teneur en fine\nverifier l'introcution de sable (Noyaux et sable neuf)",""],["Perméabilité","mr > UCLmr","","",""],["Perméabilité","mr < LCLmr","","",""],["SPC MOULE Perméabilité","X > UCLx","Contrôler la granulométrie et la quantité d'argile\nRefaire une mesure","Alerter en niveau 2",""],["SPC MOULE Perméabilité","X < LCLx","Vérifier l'humidité, le serrage, et le dosage de l'argile\nRefaire une mesure","Alerter en niveau 2",""],["SPC MOULE Perméabilité","5 points en descente","","",""],["SPC MOULE Perméabilité","5 points en montée","","",""],["SPC MOULE Perméabilité","mr > UCLmr","","",""],["SPC MOULE Perméabilité","mr < LCLmr","","",""],["SPC MOULE Compression","X > UCLx","Réduire le dosage d'argile, diminuer la pression de serrage\nRefaire une mesure","Alerter en niveau 2",""],["SPC MOULE Compression","X < LCLx","Vérifier le mélange, augmenter la pression de serrage\nRefaire une mesure","Alerter en niveau 2",""],["SPC MOULE Compression","5 points en descente","","",""],["SPC MOULE Compression","5 points en montée","","",""],["SPC MOULE Compression","mr > UCLmr","","",""],["SPC MOULE Compression","mr < LCLmr","","",""],["SPC MOULE Cisaillement","X > UCLx","Réduire le dosage d'argile diminuer la pression de serrage\nRefaire une mesure","Alerter en niveau 2",""],["SPC MOULE Cisaillement","X < LCLx","Vérifier le mélange, augmenter la pression de serrage\nRefaire une mesure","Alerter en niveau 2",""],["SPC MOULE Cisaillement","5 points en descente","","",""],["SPC MOULE Cisaillement","5 points en montée","","",""],["SPC MOULE Cisaillement","mr > UCLmr","","",""],["SPC MOULE Cisaillement","mr < LCLmr","","",""]],"gran":[],"hws":[]},s1:{"rows": [], "lim": {"0": {"ti": 260, "ts": 270, "cl": 267.38, "ucl": 273.57, "lcl": 261.19, "mrb": 2.33, "uclmr": 7.6, "n": 7}, "1": {"ti": 245, "ts": 255, "cl": 246.44, "ucl": 254.96, "lcl": 237.92, "mrb": 3.2, "uclmr": 10.47, "n": 7}, "2": {"ti": 1845, "ts": 1890, "cl": 1856.64, "ucl": 1883.95, "lcl": 1829.33, "mrb": 10.27, "uclmr": 33.54, "n": 7}, "3": {"ti": 41, "ts": 42, "cl": 41.4, "ucl": 41.9, "lcl": 40.9, "mrb": 0.19, "uclmr": 0.61, "n": 7}, "4": {"ti": 400, "ts": 700, "cl": 497.33, "ucl": 632.14, "lcl": 362.52, "mrb": 50.68, "uclmr": 165.57, "n": 7}, "5": {"n": 7}, "6": {"n": 7}, "7": {"n": 7}}, "plan": []},s2:{"rows": [], "lim": {"0": {"ti": 250, "ts": 260, "cl": 261, "ucl": 269, "lcl": 253, "mrb": 2.9, "uclmr": 9.47, "n": 7}, "1": {"ti": 235, "ts": 245, "cl": 246, "ucl": 254, "lcl": 238, "mrb": 3, "uclmr": 9.8, "n": 7}, "2": {"ti": 1925, "ts": 1975, "n": 7}, "3": {"ti": 40, "ts": 42, "cl": 41.32, "ucl": 42.13, "lcl": 40.51, "mrb": 0.31, "uclmr": 1, "n": 7}, "4": {"ti": 200, "ts": 500, "cl": 311.8, "ucl": 443.71, "lcl": 179.89, "mrb": 49.59, "uclmr": 162.02, "n": 7}, "5": {"ti": 820, "ts": 840, "n": 7}, "6": {"n": 7}, "7": {"n": 7}}, "plan": []}};
+/* ===== Suivi sablerie à vert — v2 =====
+   Données enregistrées dans ce navigateur (localStorage) + sauvegarde JSON, comme avant. */
+const KEY='suivi-sables-v1',OLD=['sablerie-v2','sablerie-v1'];
+const CIRCS={vert:(()=>{const EX=['T° avant TL','T° après TL','Poids éprouvette AS','Poids éprouvette compression','Niveau soute','Taux de régénération','Perte au feu','Poids GB 453 (recette)','Poids GEKO S (recette)','Poids total recette','Introduction noyaux (kg/j)','Poids total grappes coulées','Silice / tonne métal','Nombre de broyées','Poids total argile (kg)','Argile / tonne liquide'];
+const CH=[
+ {n:'Compression',s:'r',i:3,g:'p'},{n:'Cisaillement',s:'r',i:4,g:'p'},{n:'Argile',s:'r',i:5,g:'p'},{n:'AS',s:'r',i:6,g:'p'},
+ {n:'Eau',s:'r',i:7,g:'p'},{n:'Perméabilité',s:'r',i:8,g:'p'},{n:'T° sable',s:'r',i:9,g:'i'},{n:'Densité',s:'r',i:10,g:'i'},
+ {n:'% fines (granulo)',s:'g',i:1,g:'i'},{n:'AFS (granulo)',s:'g',i:2,g:'i'},{n:'< 150 µm (granulo)',s:'g',i:3,g:'i'},{n:'< 20 µm (granulo)',s:'g',i:4,g:'i'},
+ ...EX.map((n,k)=>({n,s:'r',i:12+k,g:'i'})),
+ {n:'SPC MOULE Poids éprouvette',s:'h',i:[3,4],g:'m'},{n:'SPC MOULE Perméabilité',s:'h',i:[5,6],g:'m'},{n:'SPC MOULE Compression',s:'h',i:[7,8],g:'m'},{n:'SPC MOULE Cisaillement',s:'h',i:[9,10],g:'m'}];
+const GRP=[['p','SPC de pilotage (sable de circuit)'],['m','Serrage du sable en moule (HWS) — 2 éprouvettes'],['i','Suivis indicatifs (résultantes)']];
+const COL=[2,3,4,8,12,16,20,28,32,34,38,66],EXC=[35,36,39,40,46,47,48,53,54,55,58,59,60,61,62,63],HWC=[0,1,2,3,4,8,9,13,14,18,19,20];return{EX,CH,GRP,COL,EXC,HWC,sheet:'Suivi_Sablerie'}})(),s1:{EX:[],CH:[{n:'Résine',s:'r',i:3,g:'p'},{n:'Durcisseur',s:'r',i:4,g:'p'},{n:'Oxyde de fer',s:'r',i:5,g:'p'},{n:'Silice',s:'r',i:6,g:'p'},{n:'Flexion',s:'r',i:7,g:'p'},{n:'T° résine',s:'r',i:8,g:'i'},{n:'T° durcisseur',s:'r',i:9,g:'i'},{n:'T° oxyde de fer',s:'r',i:10,g:'i'}],GRP:[['p','SPC de pilotage (sable de noyautage)'],['i','Suivis indicatifs (températures)']],COL:[3, 4, 5, 8, 14, 21, 28, 37, 10, 18, 25, 38],EXC:[],HWC:[],sheet:'Tableau de suivi Ash'},s2:{EX:[],CH:[{n:'Résine',s:'r',i:3,g:'p'},{n:'Durcisseur',s:'r',i:4,g:'p'},{n:'Oxyde de fer',s:'r',i:5,g:'p'},{n:'Silice',s:'r',i:6,g:'p'},{n:'Flexion',s:'r',i:7,g:'p'},{n:'Stargel',s:'r',i:8,g:'p'},{n:'T° résine',s:'r',i:9,g:'i'},{n:'T° durcisseur',s:'r',i:10,g:'i'}],GRP:[['p','SPC de pilotage (sable de noyautage)'],['i','Suivis indicatifs (températures)']],COL:[3, 4, 5, 8, 15, 22, 29, 45, 35, 12, 19, 46],EXC:[],HWC:[],sheet:'Tableau de suivi S2'}};
+const CNAME={vert:'Sable à vert',s1:'Noyautage — Sable 1',s2:'Noyautage — Sable 2'},CIRN=Object.keys(CIRCS);
+let EX,CH,GRP,COL,EXC,HWC,P,NC,IDS;const gof=c=>CH[c].g;
+const CFG0={cpk:1.67,cpkMin:1.33,per:12,win:8,n2:2,n3:4,run:0,out:1,consol:90};
+const DEF=[['inc','Inclusion'],['sou','Soufflure'],['tot','Inclusion + soufflure']];
+// Actions génériques (utilisées quand le plan de réaction de la caractéristique n'a rien pour la règle / le niveau)
+const N3G="Arrêt ou ralentissement de l'installation si risque produit ; appel de la maintenance.\nOuverture d'un 8D / groupe de travail pluridisciplinaire (IATF 16949 §10.2.3) ; mise à jour de l'AMDEC procédé et du plan de surveillance ; décision sur les produits suspects (§8.7).";
+const GEN0={
+ ucl:["Refaire la mesure (nouveau prélèvement) et vérifier l'appareil.\nSi confirmé : corriger la consigne de pilotage concernée et consigner l'action.\nNouvelle mesure à la fréquence suivante.","Contre-analyse au laboratoire (MSA : comparatif appareil atelier / labo).\nConfinement : identifier les moules et pièces produits depuis le dernier point conforme (IATF §8.7).\nFréquence de mesure ×2 jusqu'au retour dans les limites.",N3G],
+ lcl:["Refaire la mesure (nouveau prélèvement) et vérifier l'appareil.\nSi confirmé : corriger la consigne de pilotage concernée et consigner l'action.\nNouvelle mesure à la fréquence suivante.","Contre-analyse au laboratoire (MSA : comparatif appareil atelier / labo).\nConfinement : identifier les moules et pièces produits depuis le dernier point conforme (IATF §8.7).\nFréquence de mesure ×2 jusqu'au retour dans les limites.",N3G],
+ up:["Refaire une mesure. Chercher ce qui a changé (matière introduite, consigne, appareil).\nAnticiper l'ajustement de consigne avant d'atteindre la limite.","Analyse de la dérive (5M / Ishikawa) : sable neuf, noyaux brûlés, bentonite, température, état de l'installation.\nContre-analyse labo ; contrôle renforcé.",N3G],
+ dn:["Refaire une mesure. Chercher ce qui a changé (matière introduite, consigne, appareil).\nAnticiper l'ajustement de consigne avant d'atteindre la limite.","Analyse de la dérive (5M / Ishikawa) : sable neuf, noyaux brûlés, bentonite, température, état de l'installation.\nContre-analyse labo ; contrôle renforcé.",N3G],
+ mr:["Variation anormale entre deux mesures : vérifier appareil, préparation de l'échantillon et prélèvement.\nRefaire la mesure.","Vérifier le fonctionnement de l'installation (soutes, dosages, malaxeur, transport) ; comparatif de mesure (MSA).",N3G],
+ tolh:["Hors tolérance : refaire la mesure immédiatement, prévenir le chef d'équipe, corriger la consigne sans attendre le relevé suivant.","Confinement : moules et pièces coulés depuis le dernier point conforme (IATF §8.7) ; décision tri / poursuite par la qualité ; contrôle renforcé.",N3G],
+ toll:["Hors tolérance : refaire la mesure immédiatement, prévenir le chef d'équipe, corriger la consigne sans attendre le relevé suivant.","Confinement : moules et pièces coulés depuis le dernier point conforme (IATF §8.7) ; décision tri / poursuite par la qualité ; contrôle renforcé.",N3G],
+ run:["Décalage de la moyenne (série du même côté) : vérifier changement de réglage, de lot ou d'appareil.","Décider : recentrer le process (consigne) ou recalculer les limites (onglet « Capabilité & pilotage »). Documenter la décision.",N3G],
+ def:["Refaire la mesure et vérifier l'appareil. Corriger si confirmé et consigner.","Contre-analyse, confinement des produits depuis le dernier point conforme, contrôle renforcé.",N3G],
+ rebI:["Contrôler les valeurs sable de la semaine (compression, cisaillement, argile, AS, eau) par rapport aux zones visées.\nContrôler l'état des moules (balayage, soufflage, poussières, éboulements) et le sable de remplissage.","Analyse des pièces rebutées (photos, localisation, fréquence) ; Ishikawa 5M ; croiser avec l'onglet « Rebuts & corrélation ».\nContrôle visuel renforcé, tri des pièces suspectes.",N3G],
+ rebS:["Contrôler eau, perméabilité, T° sable et densité de la semaine ; contrôler évents, noyaux (séchage, dégazage) et enduits.","Analyse des pièces rebutées (localisation, aspect) ; Ishikawa 5M ; croiser avec l'onglet « Rebuts & corrélation ».\nContrôle renforcé, tri des pièces suspectes.",N3G]};
+const GLAB={ucl:'X > UCLx',lcl:'X < LCLx',up:'Tendance montante',dn:'Tendance descendante',mr:'mr > UCLmr',tolh:'X > TS (hors tolérance)',toll:'X < TI (hors tolérance)',run:'Série du même côté de la moyenne',def:'Par défaut (toute autre règle)',rebI:'Rebut inclusion (carte p)',rebS:'Rebut soufflure (carte p)'};
+
+// ---------- utilitaires ----------
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{const s=String(v??'').trim().replace(',','.');return s===''||isNaN(s)?null:+s},f=v=>v==null||!isFinite(v)?'–':(+v.toFixed(Math.abs(v)<10?2:1)).toLocaleString('fr');
+const f3=v=>v==null||!isFinite(v)?'–':(+v.toFixed(3)).toLocaleString('fr');
+const fd=d=>d.split('-').reverse().join('/'),mean=a=>a.reduce((s,v)=>s+v,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1))};
+const addDays=(d,n)=>{const t=new Date(d+'T12:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const monday=d=>{const t=new Date(d+'T12:00Z');return addDays(d,-((t.getUTCDay()+6)%7))};
+const week=d=>{const t=new Date(d+'T12:00Z');t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));return t.getUTCFullYear()+'-S'+String(Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)).padStart(2,'0')};
+const opts=(a,s)=>a.map((x,i)=>`<option value="${i}"${i==s?' selected':''}>${x}</option>`).join('');
+const optv=(a,s)=>a.map(([v,t])=>`<option value="${v}"${v==s?' selected':''}>${t}</option>`).join('');
+const table=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(l=>`<tr>${l.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const sec=(t,h)=>`<section><h2>${t}</h2>${h}</section>`;
+const q=(a,p)=>{const k=(a.length-1)*p,i=Math.floor(k),j=Math.ceil(k);return a[i]+(a[j]-a[i])*(k-i)};
+const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
+const date=s=>{let m=String(s).match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m)return`${m[3].length==2?'20'+m[3]:m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return/^\d{4}-\d\d-\d\d/.test(s)?s.slice(0,10):null};
+
+// ---------- statistiques ----------
+function pearson(x,y){const n=x.length;if(n<3)return null;const mx=mean(x),my=mean(y);let a=0,b=0,c=0;for(let i=0;i<n;i++){a+=(x[i]-mx)*(y[i]-my);b+=(x[i]-mx)**2;c+=(y[i]-my)**2}return b&&c?a/Math.sqrt(b*c):null}
+function rank(a){const ix=a.map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]),r=Array(a.length);for(let i=0;i<ix.length;){let j=i;while(j+1<ix.length&&ix[j+1][0]===ix[i][0])j++;for(let k=i;k<=j;k++)r[ix[k][1]]=(i+j)/2+1;i=j+1}return r}
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(let j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function betacf(a,b,x){const F=1e-300,qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Math.abs(d)<F)d=F;d=1/d;let h=d;for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+const pval=(r,n)=>{if(r==null||n<4)return null;if(Math.abs(r)>=1)return 0;const df=n-2,t=r*Math.sqrt(df/(1-r*r));return betai(df/2,.5,df/(df+t*t))};
+function linreg(x,y){const n=x.length;if(n<3)return null;const mx=mean(x),my=mean(y);let a=0,b=0;for(let i=0;i<n;i++){a+=(x[i]-mx)*(y[i]-my);b+=(x[i]-mx)**2}if(!b)return null;const sl=a/b,r=pearson(x,y);return{sl,ic:my-sl*mx,r,p:pval(r,n)}}
+function clean(a){if(!DB.cfg.out||a.length<8)return a;const s=[...a].sort((x,y)=>x-y),q1=q(s,.25),q3=q(s,.75),i=q3-q1;return i?a.filter(v=>v>=q1-3*i&&v<=q3+3*i):a}
+// Capabilité sur une liste de valeurs : σ court terme = moyenne des étendues mobiles / 1,128 (Cpk), σ global (Ppk)
+function cpStats(a0,L,k){const a=clean(a0);if(a.length<3)return null;const m=mean(a),s=sd(a),mr=[];for(let i=1;i<a.length;i++)mr.push(Math.abs(a[i]-a[i-1]));
+ const mrb=mean(mr),sw=mrb/1.128,so=[...a].sort((x,y)=>x-y),T=L.ti!=null&&L.ts!=null,o={n:a.length,nx:a0.length-a.length,m,s,sw,mrb,q1:q(so,.25),med:q(so,.5),q3:q(so,.75),min:so[0],max:so.at(-1),T};
+ if(T&&sw>0){const d=Math.min(L.ts-m,m-L.ti);o.cp=(L.ts-L.ti)/(6*sw);o.cpk=d/(3*sw);o.ppk=s?d/(3*s):null;o.lo=L.ti+3*k*sw;o.hi=L.ts-3*k*sw;o.ok=o.lo<=o.hi;o.smax=(L.ts-L.ti)/(6*k)}return o}
+
+// ---------- données ----------
+const memo={};let DB,canSave=true;
+function shared(){return ALL.sh??={prod:[],rbt:[],audit:[],hist:[],seq:0}}
+function absorb(db){const sh=shared(),K={prod:x=>x.d+'|'+(x.ref||'')+'|'+(x.line||''),rbt:x=>x.id,audit:x=>x.ts+'|'+x.id+'|'+x.act,hist:x=>x.ts+'|'+x.m};
+ ['prod','rbt','audit','hist'].forEach(k=>{const dsc=Object.getOwnPropertyDescriptor(db,k);
+  if(dsc&&'value' in dsc){const ex=new Set(sh[k].map(K[k]));(Array.isArray(dsc.value)?dsc.value:[]).forEach(x=>{if(!ex.has(K[k](x))){sh[k].push(x);ex.add(K[k](x))}});delete db[k]}
+  if(!(Object.getOwnPropertyDescriptor(db,k)?.get))Object.defineProperty(db,k,{get:()=>ALL.sh[k],set:v=>{ALL.sh[k]=v},enumerable:false,configurable:true})});
+ sh.seq=Math.max(sh.seq||0,+db.meta?.seq||0)}
+function migrate(db){absorb(db);db.rows||=[];db.lim||={};db.plan||=[];db.gran||=(db.mat?.['Granulométrie']?.r||[]).map(r=>[r[0],...r.slice(1,5).map(num)]);delete db.mat;db.hws||=[];db.reb||=[];db.react||={};db.meta||={};db.cfg={...CFG0,...db.cfg};db.gen||={};for(const k in GEN0)db.gen[k]||=[...GEN0[k]];
+ db.prod||=[];db.rbt||=[];db.audit||=[];db.hist||=[];db.meta.seq||=0;
+ if(db.reb?.length&&!db.meta.rebMig){ // ancienne saisie (date, quantité coulée, inclusion, soufflure) : conservée dans db.reb, convertie en production + événements de rebut
+  const ts=new Date().toISOString();let n=0;db.reb.forEach(r=>{if(!r[0])return;const q=+r[1]||0;if(q>0)db.prod.push({d:r[0],q,ref:'',line:'',com:'Repris de l’ancienne saisie'});
+   [['Inclusion',r[2]],['Soufflure',r[3]]].forEach(([fam,v])=>{if(+v>0){db.rbt.push({id:'RB-'+String(++db.meta.seq).padStart(5,'0'),ref:'',qty:+v,fam,nat:'',fab:r[0],det:r[0],dec:r[0],line:'',team:'',orig:'',com:'Repris de l’ancienne saisie : date unique (fabrication et détection non distinguées). '+(r[4]||''),src:'ancien',ts,upd:ts});n++}})});
+  db.audit.push({ts,id:'MIGRATION',act:'migration',ch:{info:['',n+' rebut(s) et '+db.reb.length+' ligne(s) de production repris de l’ancienne saisie (conservée dans la sauvegarde)']}});db.meta.rebMig=1}
+ IDS.forEach(i=>{const L=db.lim[i]??={};if(L.cap==null)L.cap=CH[i].g==='p'&&L.ti!=null&&L.ts!=null?1:0;if(L.n==null)L.n=7;if(L.fq==null)L.fq=CH[i].g==='p'?(CIR==='vert'?4:1):CH[i].g==='m'?1:0});return db}
+// Reprise d'une sauvegarde de l'ancienne version : on garde les saisies et réglages de l'utilisateur, les données Excel complètes viennent du fichier
+function mergeOld(db,o){const ix=new Map(db.rows.map((r,i)=>[r[0]+'|'+r[1],i]));
+ (o.rows||[]).forEach(r=>{const i=ix.get(r[0]+'|'+r[1]);if(i==null){const n=r.slice(0,12);while(n.length<28)n.push(null);db.rows.push(n)}else{const t=db.rows[i];for(let j=3;j<11;j++)if(r[j]!=null)t[j]=r[j];if(r[11])t[11]=r[11]}});
+ ['reb','prod','rbt','audit','hist','react','meta','plan','cfg','gen'].forEach(k=>{if(o[k]&&(!Array.isArray(o[k])||o[k].length))db[k]=o[k]});
+ const og=o.gran||(o.mat?.['Granulométrie']?.r||[]).map(r=>[r[0],...r.slice(1,5).map(num)]);if(og.length)db.gran=og;
+ for(let i=0;i<12;i++){const a=o.lim?.[i];if(a&&!a.auto){const L=db.lim[i]??={};['cl','lcl','ucl','mrb','uclmr','n','cap','maj'].forEach(k=>{if(a[k]!=null)L[k]=a[k]})}}}
+let ALL=null,CIR='vert',NOREB=0;
+const LEG={vert:'sablerie-v3',s1:'noyautage-s1-v1',s2:'noyautage-s2-v1'};
+function useC(id,keep){const ch=id!==CIR;CIR=id;({EX,CH,GRP,COL,EXC,HWC}=CIRCS[id]);P=CH.slice(0,8).map(x=>x.n);NC=CH.length;IDS=CH.map((_,i)=>i);DB=ALL.circ[id];for(const k in memo)delete memo[k];if(ch&&!keep)try{S.p=-1;S.pn=CH[0].n}catch(e){}}
+try{const r=localStorage.getItem(KEY);ALL=r?JSON.parse(r):null}catch(e){ALL=null;canSave=false}
+if(!ALL||!ALL.circ)ALL={v:2,circ:{}};
+for(const id of Object.keys(CIRCS)){if(!ALL.circ[id]){let db=null;try{const r=localStorage.getItem(LEG[id]);db=r?JSON.parse(r):null}catch(e){}
+ if(!db){db=structuredClone(SEEDS[id]);if(id==='vert')try{const r1=OLD.map(k=>localStorage.getItem(k)).find(Boolean);if(r1)mergeOld(db,JSON.parse(r1))}catch(e){}}
+ ALL.circ[id]=db}
+ useC(id,1);ALL.circ[id]=DB=migrate(ALL.circ[id])}
+const save=()=>{for(const k in memo)delete memo[k];if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){alert('Enregistrement impossible : exportez une sauvegarde.')}};
+const clr=()=>{for(const k in memo)delete memo[k]};
+function setDB(j,id=CIR){if(id!==CIR)useC(id);DB=ALL.circ[id]=migrate(j);clr();autoLim();clr()}
+function restoreAll(j){if(j.sh)ALL.sh=j.sh;else if(Object.values(j.circ).some(c=>c.prod||c.rbt))ALL.sh={prod:[],rbt:[],audit:[],hist:[],seq:0};for(const id of CIRN)if(j.circ[id]){useC(id,1);setDB(j.circ[id],id)}useC(CIR,1)}
+const last=()=>DB.rows.length?DB.rows.at(-1)[0]:new Date().toISOString().slice(0,10);
+const M=(k,fn)=>k in memo?memo[k]:(memo[k]=fn());
+function raw(c){return M('raw'+c,()=>{const h=CH[c];if(h.s==='h')return DB.hws.flatMap(r=>h.i.map((j,k)=>({d:r[0],h:(r[1]||'')+' '+'AB'[k],v:r[j],r}))).filter(o=>o.v!=null&&o.v!=='');return h.s==='g'?DB.gran.filter(r=>r[h.i]!=null).map(r=>({d:r[0],h:'',v:r[h.i],r})):DB.rows.filter(r=>r[h.i]!=null&&r[h.i]!=='').map(r=>({d:r[0],h:r[1]||'',v:r[h.i],r}))})}
+function period(c){const cut=addDays(last(),-30*DB.cfg.per),r=raw(c),p=r.filter(o=>o.d>=cut);return p.length>=12?p:r.slice(-12)}
+// Limites recalculées (méthode des étendues mobiles : LCL/UCL = moyenne ± 2,66 × MR moyen ; UCLmr = 3,267 × MR moyen)
+function recalc(c){const a=clean(period(c).map(o=>o.v));if(a.length<5)return null;const m=mean(a),mr=[];for(let i=1;i<a.length;i++)mr.push(Math.abs(a[i]-a[i-1]));const b=mean(mr);if(!(b>0))return null;return{cl:m,mrb:b,ucl:m+2.66*b,lcl:m-2.66*b,uclmr:3.267*b}}
+function autoLim(){IDS.forEach(c=>{const L=DB.lim[c];if(L.cl==null||L.ucl==null||L.lcl==null){const r=recalc(c);if(r){Object.assign(L,r);L.auto=1}}})}
+for(const id of CIRN){useC(id,1);autoLim()}useC('vert',1);
+const lv3=k=>k>=DB.cfg.n3?3:k>=DB.cfg.n2?2:1;
+// Cartes de contrôle : règles X>UCL, X<LCL, tendance, étendue mobile, + hors tolérance et série (si activée)
+function series(c){return M('s'+c,()=>{const L=DB.lim[c]||{},n=L.n,run=DB.cfg.run,out=[],hist=[];let prev=null,up=0,dn=0,side=0,rl=0;
+ raw(c).forEach(o=>{const v=o.v,mr=prev==null?null:Math.abs(v-prev),al=[];
+  if(prev!=null){up=v>prev?up+1:0;dn=v<prev?dn+1:0}
+  if(L.ucl!=null&&v>L.ucl)al.push({t:'ucl',r:'X > UCLx'});if(L.lcl!=null&&v<L.lcl)al.push({t:'lcl',r:'X < LCLx'});
+  if(n&&up>=n-1)al.push({t:'up',r:n+' points en montée'});if(n&&dn>=n-1)al.push({t:'dn',r:n+' points en descente'});
+  if(L.uclmr&&mr>L.uclmr)al.push({t:'mr',r:'mr > UCLmr'});
+  if(L.ts!=null&&v>L.ts)al.push({t:'tolh',r:'X > TS (hors tolérance)'});if(L.ti!=null&&v<L.ti)al.push({t:'toll',r:'X < TI (hors tolérance)'});
+  if(run&&L.cl!=null){const s=v>L.cl?1:v<L.cl?-1:0;rl=s&&s===side?rl+1:s?1:0;side=s;if(rl>=run)al.push({t:'run',r:run+' points du même côté de la moyenne'})}
+  hist.push(al.length?1:0);const k=hist.slice(-DB.cfg.win).reduce((s,x)=>s+x,0);
+  const tol=al.some(a=>a.t==='tolh'||a.t==='toll');
+  out.push({...o,mr,al,lv:al.length?Math.min(Math.max(lv3(k),tol?2:1),CH[c].g==='i'?2:3):0,tol});prev=v});return out})}
+const allAlerts=(from,to,cs=IDS)=>cs.flatMap(c=>series(c).filter(o=>o.al.length&&o.d>=from&&o.d<=to).flatMap(o=>o.al.map(a=>({c,o,a})))).sort((a,b)=>b.o.d.localeCompare(a.o.d)||String(b.o.h).localeCompare(String(a.o.h)));
+const akey=(c,o,a)=>`${c}|${o.d}|${o.h}|${a.r}`;
+const planRow=(c,a)=>DB.plan.find(x=>x[0]===CH[c].n&&x[1]===a.r);
+const actText=(c,a,lv)=>{const x=planRow(c,a);return (x&&x[1+lv])||(DB.gen[a.t]||DB.gen.def)[lv-1]||''};
+function groups(from,to,cs){const G={};allAlerts(from,to,cs).forEach(({c,o,a})=>{const k=c+'|'+a.t,g=G[k]??={c,a,n:0,pts:[]};g.n++;g.pts.push(o)});
+ return Object.values(G).map(g=>{g.o=g.pts[0];g.lv=Math.max(...g.pts.map(o=>o.lv));g.key=akey(g.c,g.o,g.a);return g}).sort((a,b)=>b.lv-a.lv||b.o.d.localeCompare(a.o.d))}
+// ---------- capabilité, limites, pilotage ----------
+const capab=c=>M('cap'+c,()=>cpStats(period(c).map(o=>o.v),DB.lim[c]||{},DB.cfg.cpk));
+function capLv(o){if(!o||o.cpk==null)return null;const k=DB.cfg.cpk,m=DB.cfg.cpkMin;return o.cpk>=k?0:o.cpk>=m?1:o.cpk>=1?2:3}
+const capCause=o=>o.cp<DB.cfg.cpk?(o.cp-o.cpk>.2*o.cp?'dispersion et centrage':'dispersion'):'centrage';
+function capText(lv,o){const k=f(DB.cfg.cpk),m=f(DB.cfg.cpkMin),ctr=o&&o.cp!=null&&o.cp>=DB.cfg.cpk?'Cp suffisant : le problème est le CENTRAGE → recentrer la moyenne sur la cible (onglet « Capabilité & pilotage »).':'Cp insuffisant : DISPERSION trop grande'+(o&&o.cp!=null&&o.cp-o.cpk>.2*o.cp?' (et moyenne décentrée)':'')+' → réduire la variabilité (AMDEC procédé, causes communes, MSA) et recentrer.';
+ return [`Cpk < ${k} (cible). ${ctr}\nPlan d'action daté, suivi en revue qualité.`,`Cpk < ${m} : plan d'amélioration formalisé (AMDEC procédé, étude de variance), contrôle renforcé, suivi hebdomadaire.\nPoint avec le client si exigence de capabilité contractuelle (PPAP).`,`Cpk < 1 : processus non capable → 8D, confinement et contrôle 100 % des moules/pièces sensibles jusqu'au retour de la capabilité (IATF §8.7, §9.1.1.1).\nInformer le client si des pièces suspectes ont été livrées.`][lv-1]}
+function verifLim(c){const L=DB.lim[c]||{},r=recalc(c),o=capab(c),fl=[];if(!r)return{fl:['Pas assez de données'],r};
+ if(L.cl==null||L.ucl==null||L.lcl==null)fl.push('Limites non définies');else{
+  if(L.ucl<=L.lcl)fl.push('UCL ≤ LCL');
+  const sw=r.mrb/1.128;if(Math.abs(L.cl-r.cl)>.5*sw)fl.push('Moyenne déportée de '+f((L.cl-r.cl)/sw)+' σ');
+  const w=(L.ucl-L.lcl)/(r.ucl-r.lcl);if(w>1.3)fl.push('Limites trop larges (×'+f(w)+')');if(w<.75)fl.push('Limites trop serrées (×'+f(w)+')')}
+ if(L.ti!=null&&L.ts!=null){if(L.ucl!=null&&L.ucl>L.ts)fl.push('UCL > TS : la carte ne protège pas la tolérance');if(L.lcl!=null&&L.lcl<L.ti)fl.push('LCL < TI : la carte ne protège pas la tolérance');
+  if(L.cl!=null&&Math.abs(L.cl-(L.ts+L.ti)/2)>.1*(L.ts-L.ti))fl.push('Moyenne visée décentrée de la tolérance')}
+ if(L.cap&&o&&o.cpk!=null&&o.cpk<DB.cfg.cpk)fl.push('Cpk '+f(o.cpk)+' < cible '+f(DB.cfg.cpk));
+ return{fl,r}}
+// ---------- rebuts, tendance, corrélation ----------
+// Semaines de FABRICATION consolidées (fin de semaine + délai de consolidation dépassé) : production et rebuts imputés à leur semaine de fabrication
+function weekly(){return M('wk',()=>{const W={},lim=addDays(today(),-DB.cfg.consol);
+ DB.prod.forEach(p=>{if(!p.d||!(p.q>0))return;const k=monday(p.d),w=W[k]??={k,prod:0,inc:0,sou:0};w.prod+=p.q});
+ evs().forEach(e=>{if(!e.fab)return;const w=W[monday(e.fab)];if(!w)return;const f=(e.fam||'').toLowerCase();if(f.startsWith('inclusion'))w.inc+=e.qty||0;else if(f.startsWith('soufflure'))w.sou+=e.qty||0});
+ const a=Object.values(W).filter(w=>w.prod>0&&addDays(w.k,6)<=lim).sort((p,q)=>p.k.localeCompare(q.k));a.forEach(w=>{w.tot=w.inc+w.sou;w.pinc=w.inc/w.prod;w.psou=w.sou/w.prod;w.ptot=w.tot/w.prod});return a})}
+const cnt=(w,d)=>w[d],rate=(w,d)=>w['p'+d];
+// Carte p (attributs) : limite variable selon la quantité coulée de la semaine
+function pchart(d){return M('pc'+d,()=>{const W=weekly().slice(-52);if(W.length<4)return null;const X=W.reduce((s,w)=>s+w[d],0),N=W.reduce((s,w)=>s+w.prod,0),p=X/N;
+ const pts=W.map(w=>{const u=p+3*Math.sqrt(p*(1-p)/w.prod);return{w,p:rate(w,d),ucl:u,out:rate(w,d)>u}});
+ const n6=pts.slice(-6),up=n6.length===6&&n6.every((o,i)=>i===0||o.p>n6[i-1].p),lr=linreg(pts.map((_,i)=>i),pts.map(o=>o.p));
+ return{pts,p,up,lr}})}
+function sandAt(c,k){const M2=M('sw'+c,()=>{if(CH[c].s==='g')return null;const m={};raw(c).forEach(o=>{const w=monday(o.d),e=m[w]??=[0,0];e[0]+=o.v;e[1]++});for(const w in m)m[w]=m[w][1]>=(c<8?2:1)?m[w][0]/m[w][1]:null;return m});
+ if(M2)return M2[k]??null;const end=addDays(k,6),beg=addDays(k,-45),g=raw(c);for(let i=g.length-1;i>=0;i--)if(g[i].d<=end)return g[i].d>=beg?g[i].v:null;return null}
+function pairs(c,d,lag){const out=[];weekly().forEach(w=>{const x=sandAt(c,addDays(w.k,-7*lag));if(x!=null)out.push({x,y:rate(w,d),w})});return out}
+function corr(c,d,lag){return M(`co${c}${d}${lag}`,()=>{const a=pairs(c,d,lag),x=a.map(o=>o.x),y=a.map(o=>o.y);if(a.length<8)return{n:a.length};const r=pearson(x,y),rho=pearson(rank(x),rank(y));return{n:a.length,r,rho,p:pval(r,a.length),lr:linreg(x,y)}})}
+// Quartiles de la valeur sable → taux de rebut dans chaque quartile
+function quart(c,d,lag){return M(`qu${c}${d}${lag}`,()=>{const a=pairs(c,d,lag).sort((p,q)=>p.x-q.x),n=a.length;if(n<12)return null;
+ const B=[0,1,2,3].map(i=>{const g=a.slice(Math.floor(i*n/4),Math.floor((i+1)*n/4)),pr=g.reduce((s,o)=>s+o.w.prod,0),ct=g.reduce((s,o)=>s+cnt(o.w,d),0);return{lo:g[0].x,hi:g.at(-1).x,n:g.length,rate:ct/pr,med:q(g.map(o=>o.x),.5)}});
+ const best=B.reduce((b,x,i)=>x.rate<B[b].rate?i:b,0),worst=B.reduce((b,x,i)=>x.rate>B[b].rate?i:b,0);return{B,best,worst,n}})}
+// Moyenne à viser = optimum rebut (médiane du meilleur quartile) ramenée dans la zone qui garantit le Cpk cible
+function reco(c,d,lag){const L=DB.lim[c]||{},o=capab(c);if(!o)return null;const qu=quart(c,d,lag),k=DB.cfg.cpk,R={o,qu};let t,note=[];
+ const mid=L.ti!=null&&L.ts!=null?(L.ti+L.ts)/2:null;
+ if(o.T&&o.ok){R.zone=[o.lo,o.hi]}else if(o.T){note.push('Tolérance trop étroite pour Cpk '+f(k)+' avec σ = '+f(o.sw)+' : réduire σ à '+f(o.smax)+' ou moins (−'+f(100*(1-o.smax/o.sw))+' %).')}
+ if(qu){R.best=qu.B[qu.best];t=R.best.med;if(R.zone){const c2=clamp(t,...R.zone);if(c2!==t)note.push('Optimum rebut (' +f(t)+') hors zone capable : cible ramenée à '+f(c2)+'. Arbitrage tolérance / rebut à discuter.');else note.push('Optimum rebut compatible avec la capabilité.');t=c2}}
+ else{t=R.zone?clamp(o.m,...R.zone):mid??o.m;note.push(weekly().length<12?'Pas assez de semaines de rebuts (<12) : cible basée sur la capabilité seule.':'Pas assez de données pour la quartilisation.');if(!R.zone&&mid!=null)t=mid}
+ if(o.T&&!R.zone){const h=(L.ts-L.ti)/4;t=clamp(t,mid-h,mid+h);note.push('Cible limitée à la moitié centrale de la tolérance (Cpk maximal au centre).')}else if(o.T)t=clamp(t,L.ti,L.ts);
+ R.t=t;R.sw=o.sw;R.lcl=t-3*o.sw;R.ucl=t+3*o.sw;R.cpk=o.T&&o.sw?Math.min(L.ts-t,t-L.ti)/(3*o.sw):null;R.note=note;return R}
+function applyLim(c,r){const L=DB.lim[c];Object.assign(L,{cl:r.cl,lcl:r.lcl,ucl:r.ucl,mrb:r.mrb,uclmr:r.uclmr});delete L.auto;L.maj=last()}
+
+// ---------- graphiques SVG ----------
+function mchart(S,lines=[],lab=[],o={}){const W=960,H=o.h||235,L=52,R=118,T=14,B=26,vs=S.flatMap(s=>s.v).concat(lines.map(l=>l[0])).filter(v=>v!=null&&isFinite(v));if(!vs.length)return'<p>Aucune donnée.</p>';
+ let a=Math.min(...vs),b=Math.max(...vs);if(a===b){a-=1;b+=1}const pd=(b-a)*.06,nn=a>=0;a-=pd;b+=pd;if(nn&&a<0)a=0;const n=Math.max(...S.map(s=>s.v.length),1),x=i=>L+i*(W-L-R)/Math.max(n-1,1),y=v=>H-B-(v-a)/(b-a)*(H-B-T);
+ let g='';for(let i=0;i<=4;i++){const v=a+(b-a)*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7e5"/><text x="${L-6}" y="${y(v)+4}" font-size="11" fill="#667177" text-anchor="end">${f(v)}</text>`}
+ if(lab.length)for(let i=0;i<6;i++){const j=Math.round(i*(lab.length-1)/5);g+=`<text x="${x(j)}" y="${H-8}" font-size="11" fill="#667177" text-anchor="middle">${lab[j]}</text>`}
+ g+=lines.filter(l=>l[0]!=null).map(([v,t,c])=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="6 4"/><text x="${W-R+6}" y="${y(v)+4}" font-size="11" fill="${c}">${t} ${f(v)}</text>`).join('');
+ S.forEach(s=>{let d='',pen=false;s.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true});
+  g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w||1.5}"${s.dash?' stroke-dasharray="'+s.dash+'"':''}/>`;
+  if(!s.nodots)g+=s.v.map((v,i)=>{if(v==null)return'';const fl=s.fl?.[i],cl=fl===2?'#c4700a':fl?'#b3261e':s.c;return`<circle cx="${x(i)}" cy="${y(v)}" r="${n>150?2:3}" fill="${cl}"><title>${lab[i]??i} : ${f(v)}</title></circle>`}).join('')});
+ const lg=S.filter(s=>s.name).map((s,i)=>`<text x="${L+i*190}" y="10" font-size="11" fill="${s.c}">● ${s.name}</text>`).join('');
+ return`<svg viewBox="0 0 ${W} ${H}">${lg}${g}</svg>`}
+const chart=(vals,lines,flags,lab)=>mchart([{v:vals,c:'#2f4a57',fl:flags}],lines,lab);
+function spark(vals,L={}){if(vals.length<2)return'';const w=130,h=30,ls=[L.ucl,L.lcl].filter(v=>v!=null),all=vals.concat(ls),a=Math.min(...all),b=Math.max(...all),y=v=>h-2-(v-a)/((b-a)||1)*(h-4),x=i=>2+i*(w-4)/(vals.length-1);
+ return`<svg class="sp" viewBox="0 0 ${w} ${h}">${ls.map(v=>`<line x1="0" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="#b3261e55" stroke-dasharray="3 3"/>`).join('')}${L.cl!=null?`<line x1="0" x2="${w}" y1="${y(L.cl)}" y2="${y(L.cl)}" stroke="#2e6b4766"/>`:''}<polyline fill="none" stroke="#2f4a57" stroke-width="1.3" points="${vals.map((v,i)=>x(i)+','+y(v))}"/></svg>`}
+function hist(vals,L,o){if(vals.length<5)return'<p>Pas assez de données.</p>';const W=960,H=210,Lm=40,Rm=20,T=12,B=26,lo=[...vals,L.ti,L.ts].filter(v=>v!=null),a=Math.min(...lo),b=Math.max(...lo),nb=clamp(Math.round(Math.sqrt(vals.length)*1.5),8,40),st=(b-a)/nb||1,bins=Array(nb).fill(0);
+ vals.forEach(v=>bins[Math.min(nb-1,Math.floor((v-a)/st))]++);const mx=Math.max(...bins),x=v=>Lm+(v-a)/(b-a||1)*(W-Lm-Rm),y=v=>H-B-v/mx*(H-B-T),bw=(W-Lm-Rm)/nb;
+ let g=bins.map((c,i)=>`<rect x="${Lm+i*bw+1}" y="${y(c)}" width="${bw-2}" height="${H-B-y(c)}" fill="#2f4a5799"/>`).join('');
+ if(o?.sw){const pts=[];for(let i=0;i<=80;i++){const v=a+(b-a)*i/80,d=vals.length*st*Math.exp(-.5*((v-o.m)/o.sw)**2)/(o.sw*2.5066);pts.push(x(v)+','+y(Math.min(d,mx*1.4)))}g+=`<polyline points="${pts}" fill="none" stroke="#c89b52" stroke-width="2"/>`}
+ [[L.ti,'TI','#c4700a'],[L.ts,'TS','#c4700a'],[L.lcl,'LCL','#b3261e'],[L.ucl,'UCL','#b3261e'],[o?.m,'moy.','#2e6b47']].forEach(([v,t,c])=>{if(v!=null&&v>=a&&v<=b)g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="${c}" stroke-width="1.5" stroke-dasharray="${t==='moy.'?'':'6 4'}"/><text x="${x(v)+3}" y="${T+9}" font-size="11" fill="${c}">${t} ${f(v)}</text>`});
+ for(let i=0;i<=5;i++){const v=a+(b-a)*i/5;g+=`<text x="${x(v)}" y="${H-8}" font-size="11" fill="#667177" text-anchor="middle">${f(v)}</text>`}
+ return`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
+function scatter(pts,xl,yl,lr){if(pts.length<3)return'<p>Pas assez de points.</p>';const W=620,H=300,L=58,R=36,T=12,B=40,xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),a=Math.min(...xs),b=Math.max(...xs),c=0,d=Math.max(...ys)*1.08||1,x=v=>L+(v-a)/((b-a)||1)*(W-L-R),y=v=>H-B-(v-c)/d*(H-B-T);
+ let g='';for(let i=0;i<=4;i++){const v=c+d*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7e5"/><text x="${L-6}" y="${y(v)+4}" font-size="11" fill="#667177" text-anchor="end">${(100*v).toFixed(1)} %</text>`;const u=a+(b-a)*i/4;g+=`<text x="${x(u)}" y="${H-B+15}" font-size="11" fill="#667177" text-anchor="middle">${f(u)}</text>`}
+ g+=`<text x="${(L+W-R)/2}" y="${H-4}" font-size="12" fill="#22282b" text-anchor="middle">${xl}</text><text x="12" y="${T+6}" font-size="12" fill="#22282b">${yl}</text>`;
+ if(lr)g+=`<line x1="${x(a)}" x2="${x(b)}" y1="${y(lr.ic+lr.sl*a)}" y2="${y(lr.ic+lr.sl*b)}" stroke="#b3261e" stroke-width="2"/>`;
+ g+=pts.map(p=>`<circle cx="${x(p.x)}" cy="${y(p.y)}" r="4" fill="#2f4a57aa"><title>Sem. du ${fd(p.w.k)} : sable ${f(p.x)} → rebut ${(100*p.y).toFixed(2)} %</title></circle>`).join('');return`<svg class="sm" viewBox="0 0 ${W} ${H}" style="max-width:640px">${g}</svg>`}
+function capBars(rows){const W=700,rh=26,H=rows.length*rh+26,L=150,mx=Math.max(2.5,DB.cfg.cpk*1.3,...rows.map(r=>r.v)),x=v=>L+Math.max(v,0)/mx*(W-L-20);let g='';
+ rows.forEach((r,i)=>{const cl=r.v>=DB.cfg.cpk?'#2e6b47':r.v>=DB.cfg.cpkMin?'#b58a00':r.v>=1?'#c4700a':'#b3261e';g+=`<text x="${L-8}" y="${i*rh+17}" font-size="12" text-anchor="end">${r.n}</text><rect x="${L}" y="${i*rh+5}" width="${x(r.v)-L}" height="16" fill="${cl}"/><text x="${x(r.v)+5}" y="${i*rh+17}" font-size="12">${f(r.v)}</text>`});
+ [[DB.cfg.cpkMin,'#b58a00'],[DB.cfg.cpk,'#2e6b47']].forEach(([v,c])=>g+=`<line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${rows.length*rh}" stroke="${c}" stroke-dasharray="5 3" stroke-width="2"/><text x="${x(v)}" y="${rows.length*rh+14}" font-size="11" fill="${c}" text-anchor="middle">${f(v)}</text>`);
+ return`<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px">${g}</svg>`}
+
+// ===== Rebuts : chronologie fabrication / détection / déclaration =====
+const today=()=>new Date().toISOString().slice(0,10),mo=d=>d?String(d).slice(0,7):'',nowIso=()=>new Date().toISOString();
+const dBetween=(a,b)=>Math.round((new Date(b+'T12:00Z')-new Date(a+'T12:00Z'))/864e5);
+const mEnd=m=>m+'-'+String(new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7),0)).getUTCDate()).padStart(2,'0');
+const mLab=m=>m?m.slice(5)+'/'+m.slice(0,4):'—';
+const evs=()=>M('ev',()=>DB.rbt.filter(e=>!e.del));
+const FAMS=['Inclusion','Soufflure','Retassure','Fissure / crique','Manque de matière','Dimensionnel','Sable collé / brûlage','Autre'];
+function mStatus(m){const t=today(),e=mEnd(m);return t<=e?'En production':dBetween(e,t)<=DB.cfg.consol?'Provisoire':'Consolidé'}
+// f = filtres {fam,ref,line,fm,dm} ; skip = filtres ignorés
+const evF=(f,skip=[])=>evs().filter(e=>(!f.fam||e.fam===String(f.fam))&&(!f.ref||e.ref===String(f.ref))&&(!f.line||e.line===String(f.line))&&(skip.includes('fm')||!f.fm||mo(e.fab)===f.fm)&&(skip.includes('dm')||!f.dm||mo(e.det)===f.dm));
+function prodM(f){const m={};DB.prod.forEach(p=>{if(!p.d||!(p.q>0))return;if((f.ref&&p.ref!==String(f.ref))||(f.line&&p.line!==String(f.line)))return;const k=mo(p.d);m[k]=(m[k]||0)+p.q});return m}
+function delayCDF(){return M('cdf',()=>{const L=[];evs().forEach(e=>{if(e.fab&&e.det&&e.src!=='ancien'){const d=dBetween(e.fab,e.det);if(d>=0)L.push([d,e.qty||0])}});return{L,T:L.reduce((s,x)=>s+x[1],0)}})}
+const cdf=a=>{const{L,T}=delayCDF();return T<30?null:L.filter(x=>x[0]<=a).reduce((s,x)=>s+x[1],0)/T};
+// Tableau par mois de FABRICATION (taux de rebut de production)
+function fabMonths(f){const E=evF(f,['fm','dm']),P=prodM(f),ms=new Set(Object.keys(P));E.forEach(e=>e.fab&&ms.add(mo(e.fab)));
+ return[...ms].sort().filter(m=>!f.fm||m===f.fm).map(m=>{const Em=E.filter(e=>mo(e.fab)===m),q=Em.reduce((s,e)=>s+(e.qty||0),0),p=P[m]||0,st=mStatus(m),h=[...DB.hist].reverse().find(x=>x.m===m);
+  let pend=null;if(st==='Consolidé')pend=0;else if(st==='Provisoire'){const F=cdf(Math.max(0,dBetween(mEnd(m),today())));if(F>.05)pend=q*(1/F-1)}
+  const upd=(h?.ts||Em.map(e=>e.upd||e.ts||'').sort().pop()||'').slice(0,10);
+  return{m,prod:p,qty:q,st,pend,prov:p?100*q/p:null,cons:st==='Consolidé'&&p?100*q/p:null,fin:pend!=null&&p?100*(q+pend)/p:null,upd}})}
+// Tableau par mois de DÉTECTION (charge de détection ; ratio indicatif seulement)
+function detMonths(f){const E=evF(f).filter(e=>e.det),P=prodM(f),G={};E.forEach(e=>{const k=mo(e.det);G[k]=(G[k]||0)+(e.qty||0)});
+ return Object.keys(G).sort().map(m=>({m,qty:G[m],prod:P[m]||0,ind:P[m]?100*G[m]/P[m]:null}))}
+function wstats(L){const T=L.reduce((s,x)=>s+x[1],0);if(!T)return null;const s=[...L].sort((a,b)=>a[0]-b[0]);let c=0,med=s.at(-1)[0];for(const[d,w]of s){c+=w;if(c>=T/2){med=d;break}}
+ return{T,n:L.length,mean:L.reduce((s,x)=>s+x[0]*x[1],0)/T,med,max:Math.max(...L.map(x=>x[0])),b:[x=>x<7,x=>x>=7&&x<=30,x=>x>30&&x<=60,x=>x>60].map(fn=>L.filter(x=>fn(x[0])).reduce((s,x)=>s+x[1],0))}}
+function delays(f){const L=[];evF(f).forEach(e=>{if(e.fab&&e.det&&e.src!=='ancien'){const d=dBetween(e.fab,e.det);if(d>=0)L.push([d,e.qty||0])}});return wstats(L)}
+function anomalies(){const A=[],E=evs(),t=today(),sig={};
+ E.forEach(e=>{const add=(type,msg)=>A.push({id:e.id,type,msg});
+  if(!e.fab)add('Date de fabrication inconnue','Rebut placé dans « Date de fabrication inconnue » : non affecté à un mois de fabrication.');
+  if(!e.det&&e.src!=='ancien')add('Date de détection manquante','Délai de détection non calculable.');
+  if(e.fab&&e.det&&e.fab>e.det)add('Fabrication après détection','Dates incohérentes (fabrication postérieure à la détection).');
+  if(e.det&&e.dec&&e.det>e.dec)add('Détection après déclaration','Dates incohérentes (détection postérieure à la déclaration).');
+  if(e.fab&&e.fab>t)add('Fabrication dans le futur','Date de fabrication postérieure à aujourd’hui.');
+  if(!(e.qty>0))add('Quantité invalide','Quantité rebutée absente ou ≤ 0.');
+  if(!e.fam)add('Famille de défaut manquante','Rebut non classé.');
+  if(e.src!=='ancien'){const k=[e.ref,e.fam,e.nat,e.fab,e.det,e.dec,e.line,e.team,e.qty].join('|');(sig[k]??=[]).push(e)}});
+ Object.values(sig).forEach(g=>{if(g.length>1)g.forEach(e=>A.push({id:e.id,type:'Doublon probable',msg:'Même référence, défaut, dates, ligne, équipe et quantité que '+(g.length-1)+' autre(s) saisie(s). Annulez le doublon s’il s’agit d’un double comptage.'}))});
+ const P=prodM({});[...new Set(E.filter(e=>e.fab).map(e=>mo(e.fab)))].forEach(m=>{if(!P[m])A.push({id:'',type:'Production manquante',msg:'Rebuts rattachés à '+mLab(m)+' mais aucune production saisie pour ce mois : taux non calculable.'})});
+ return A}
+// Historique : l'état d'un mois est horodaté à chaque changement (jamais écrasé)
+function monthAll(m){const p=DB.prod.filter(x=>mo(x.d)===m&&x.q>0).reduce((s,x)=>s+x.q,0),q=evs().filter(e=>mo(e.fab)===m).reduce((s,e)=>s+(e.qty||0),0);return{p,q,rate:p?100*q/p:null}}
+function preSnap(ms){[...new Set(ms.filter(Boolean))].forEach(m=>{if(!DB.hist.some(x=>x.m===m)){const a=monthAll(m);if(a.p||a.q)DB.hist.push({ts:nowIso(),m,prod:a.p,qty:a.q,rate:a.rate,why:'État avant la première modification suivie'})}})}
+function commit(why,ms){save();[...new Set(ms.filter(Boolean))].forEach(m=>{const a=monthAll(m),h=[...DB.hist].reverse().find(x=>x.m===m);if(!h||h.prod!==a.p||h.qty!==a.q)DB.hist.push({ts:nowIso(),m,prod:a.p,qty:a.q,rate:a.rate,why})});save()}
+const newId=()=>{let id;do id='RB-'+String(++shared().seq).padStart(5,'0');while(DB.rbt.some(e=>e.id===id));return id};
+const blankEv=()=>({ref:'',qty:null,fam:'',nat:'',fab:'',det:'',dec:'',line:'',team:'',orig:'',com:''});
+function addEv(o,why='Déclaration d’un rebut'){const ts=nowIso(),e={...blankEv(),...o,ts,upd:ts};e.id=o.id||newId();e.dec=e.dec||today();preSnap([mo(e.fab)]);DB.rbt.push(e);DB.audit.push({ts,id:e.id,act:'création',ch:{qty:['',e.qty],fam:['',e.fam],fab:['',e.fab],det:['',e.det]}});return e}
+function editEv(id,k,raw){const e=DB.rbt.find(x=>x.id===id);if(!e)return;let v=raw;if(k==='qty')v=num(raw);else if(['fab','det','dec'].includes(k))v=raw?date(raw)||'':'';else v=String(raw||'').trim();if(e[k]===v||(e[k]==null&&v===''))return;
+ const before=e[k],ms=[mo(e.fab)];preSnap(ms);e[k]=v;if(k==='det'&&e.src==='ancien')delete e.src;e.upd=nowIso();DB.audit.push({ts:e.upd,id,act:'modification',ch:{[k]:[before,v]}});commit('Modification de '+id+' ('+k+')',[...ms,mo(e.fab)])}
+function cancelEv(id){const e=DB.rbt.find(x=>x.id===id);if(!e||e.del)return;preSnap([mo(e.fab)]);e.del=nowIso();DB.audit.push({ts:e.del,id,act:'annulation',ch:{qty:[e.qty,'annulé']}});commit('Annulation de '+id,[mo(e.fab)])}
+function putProd(o,why){const i=DB.prod.findIndex(p=>p.d===o.d&&(p.ref||'')===(o.ref||'')&&(p.line||'')===(o.line||''));const ts=nowIso();preSnap([mo(o.d)]);
+ if(i<0){DB.prod.push(o);DB.audit.push({ts,id:'PROD '+o.d,act:'création',ch:{qty:['',o.q]}})}else if(DB.prod[i].q!==o.q){DB.audit.push({ts,id:'PROD '+o.d,act:'modification',ch:{qty:[DB.prod[i].q,o.q]}});DB.prod[i]={...DB.prod[i],...o}}else return false;return true}
+
+// ===== Vues =====
+const S={p:-1,n:80,per:1,ref:null,row:0,col:1,m:0,ag:0,win:3,df:'tot',lag:0,cc:0,pn:'Compression'};
+const fp=p=>p==null?'–':p<.001?'< 0,001':f3(p);
+const pc=v=>v==null||!isFinite(v)?'–':(100*v).toFixed(2).replace('.',',')+' %';
+const lvChip=l=>l?`<span class="lv l${l}">N${l}</span>`:'<span class="lv l0">OK</span>';
+const stChip=r=>!r?'<span class="st todo">À traiter</span>':`<span class="st ${r.st==='Clôturée'?'done':'prog'}">${esc(r.st)}</span>`;
+const reactCell=(key,lab,lv,tx)=>stChip(DB.react[key])+` <button class="sm" data-a="react" data-k="${esc(key)}" data-lab="${esc(lab)}" data-lv="${lv}" data-tx="${esc(tx)}">${DB.react[key]?'Modifier':'Réaction'}</button>`+(lv===3?` <button class="sm n3b" data-a="n3" data-k="${esc(key)}" data-lab="${esc(lab)}" data-tx="${esc(tx)}">Aide N3</button>`:'');
+const go=(v,t)=>`<a class="go" data-go="${esc(v)}">${t}</a>`;
+const pre=t=>`<div class="pre">${esc(t)}</div>`;
+const LAB=s=>s.map(o=>fd(o.d).slice(0,5)+(o.h?' '+o.h:''));
+const alertTable=l=>l.length?table(['Date','Caractéristique','Valeur','Règle','Niveau','Action à mener (niveau automatique)','Réaction'],l.slice(0,60).map(({c,o,a})=>{const tx=actText(c,a,o.lv);return[fd(o.d)+' '+esc(o.h),CH[c].n,f(o.v),`<span class="bad">${a.r}</span>`,lvChip(o.lv),pre(tx),reactCell(akey(c,o,a),`${CH[c].n} — ${a.r} (${fd(o.d)} ${o.h})`,o.lv,tx)]})):'<p class="ok">Aucune alerte sur la période.</p>';
+const stats=rows=>table(['Caractéristique','n','Moyenne','Min','Max','Écart type','% en tolérance','Cpk','Ppk'],P.map((n,p)=>{const a=rows.map(r=>r[3+p]).filter(v=>v!=null),L=DB.lim[p]||{};if(!a.length)return[n,0,'–','–','–','–','–','–','–'];const o=cpStats(a,L,DB.cfg.cpk),T=L.ti!=null&&L.ts!=null;
+ return[n,a.length,f(mean(a)),f(Math.min(...a)),f(Math.max(...a)),f(a.length>1?sd(a):0),T?f(100*a.filter(v=>v>=L.ti&&v<=L.ts).length/a.length):'–',f(o?.cpk),f(o?.ppk)]}));
+// ----- signaux de pilotage (hors règles SPC ponctuelles) -----
+function signals(){const R=[],d=last();
+ IDS.forEach(c=>{if(!DB.lim[c].cap)return;const o=capab(c),lv=capLv(o);if(lv)R.push({lv,lab:`<b>${CH[c].n}</b> : Cpk ${f(o.cpk)} sous la cible ${f(DB.cfg.cpk)} (${capCause(o)})`,go:'Capabilité & pilotage',key:`cap|${c}|${d.slice(0,7)}`,klab:`Capabilité ${CH[c].n} ${d.slice(0,7)}`,tx:capText(lv,o)})});
+ const nl=IDS.filter(c=>gof(c)!=='i').filter(c=>verifLim(c).fl.filter(x=>!/^Cpk/.test(x)).length).length;if(nl)R.push({lv:1,lab:`<b>${nl} caractéristique(s)</b> dont les limites de contrôle sont à vérifier`,go:'Capabilité & pilotage'});
+ [['inc','rebI','inclusion'],['sou','rebS','soufflure']].forEach(([k,g,n])=>{const p=pchart(k);if(!p)return;const rec=p.pts.filter(o=>o.w.k>=addDays(monday(d),-14)),l4=p.pts.slice(-4).filter(o=>o.out).length;
+  if(rec.some(o=>o.out)||p.up){const lv=l4>=3?3:l4>=2||p.up?2:1;R.push({lv,lab:`<b>Rebut ${n}</b> : ${rec.some(o=>o.out)?'semaine au-dessus de la limite de la carte p':'6 semaines de hausse consécutives'} (moyenne ${pc(p.p)})`,go:'Rebuts & corrélation',key:`reb|${k}|${monday(d)}`,klab:`Rebut ${n} sem. du ${fd(monday(d))}`,tx:DB.gen[g][lv-1]})}
+  else if(p.lr&&p.lr.p<.05&&p.lr.sl>0)R.push({lv:1,lab:`<b>Rebut ${n}</b> : tendance à la hausse significative sur 52 semaines`,go:'Rebuts & corrélation'})});
+ const ex=DB.meta.exp,age=ex?(Date.now()-new Date(ex))/864e5:null;if(age==null||age>7)R.push({lv:1,lab:ex?`Dernière sauvegarde exportée il y a ${Math.floor(age)} jours`:'Aucune sauvegarde exportée depuis la mise à jour',go:'Sauvegarde'});
+ return R.sort((a,b)=>b.lv-a.lv)}
+const V={
+'Tableau de bord':()=>{const d=last(),from=addDays(d,-(S.win-1)),GA=groups(from,d),G=GA.filter(g=>gof(g.c)!=='i'),GI=GA.filter(g=>gof(g.c)==='i'),todo=G.filter(g=>!DB.react[g.key]).length,sg=signals(),W=weekly(),lw=W.at(-1),pr=W.slice(-13,-1);
+ const kpi=(t,v,s)=>`<div>${t}<b>${v}</b>${s||''}</div>`,rb=k=>{if(!lw)return['–',''];const b=pr.length?pr.reduce((s,w)=>s+w[k],0)/pr.reduce((s,w)=>s+w.prod,0):null;return[pc(lw['p'+k]),b!=null?`moy. 12 sem. précédentes : ${pc(b)}`:'']};
+ const old=addDays(d,-120),card=c=>{const s=series(c),o=s.at(-1);if(!o)return`<div class="k n0" data-go="SPC|${c}" style="opacity:.6"><span class="nm">${CH[c].n}</span><b>–</b><span class="small">Aucun relevé</span></div>`;const cp=capab(c),L=DB.lim[c],ina=o.d<old;if(ina)return`<div class="k n0" data-go="SPC|${c}" style="opacity:.65"><span class="nm">${CH[c].n}</span><b>${f(o.v)}</b><span class="small">Plus de relevé depuis le ${fd(o.d)}</span>${spark(s.slice(-40).map(x=>x.v),L)}</div>`;return`<div class="k${o.al.length?(o.lv>=2?' x':' w'):''}" data-go="SPC|${c}"><span class="nm">${CH[c].n}</span><b>${f(o.v)}</b>${fd(o.d)} ${esc(o.h)}<br>${o.al.length?`<span class="bad">${o.al.map(a=>a.r).join(', ')}</span> ${lvChip(o.lv)}`:L.ucl!=null?'<span class="ok">Conforme aux règles</span>':'Limites à définir'}${cp?.cpk!=null&&L.cap?`<br><span class="small mute">Cpk ${f(cp.cpk)} / cible ${f(DB.cfg.cpk)}</span>`:''}${spark(s.slice(-40).map(x=>x.v),L)}</div>`},cards=GRP.map(([k,t])=>`<h3>${t}</h3><div class="g">${IDS.filter(c=>gof(c)===k).map(card).join('')}</div>`).join('');
+ const aTab=l=>table(['Caractéristique','Règle','Occurrences','Dernier point','Niveau','Action à mener (niveau automatique)','Réaction'],l.slice(0,40).map(g=>{const tx=actText(g.c,g.a,g.lv);return[`<b>${CH[g.c].n}</b>`,`<span class="bad">${g.a.r}</span>`,g.n,`${fd(g.o.d)} ${esc(g.o.h)} → ${f(g.o.v)}`,lvChip(g.lv),pre(tx),reactCell(g.key,`${CH[g.c].n} — ${g.a.r} (${fd(g.o.d)} ${g.o.h})`,g.lv,tx)]}));
+ return(DB.rows.length?'':'<p class="note"><b>Aucune donnée chargée.</b> Onglet « Sauvegarde » → « Restaurer » pour charger le fichier JSON de données, ou « Saisie et import » pour coller des lignes depuis Excel.</p>')+`<div class="bar">Alertes sur les <select data-s="win">${optv([[1,'dernier jour'],[3,'3 derniers jours'],[7,'7 derniers jours'],[30,'30 derniers jours']],S.win)}</select> (jusqu'au ${fd(d)})</div>`
+ +`<div class="kp">${kpi('Alertes SPC en cours',G.length,`dont ${G.filter(g=>g.lv>=2).length} de niveau 2 ou 3`)}${kpi('Réactions à enregistrer',todo,'alertes sans réaction tracée')}${kpi('Cpk sous la cible',IDS.filter(c=>DB.lim[c].cap&&capLv(capab(c))).length,'sur '+IDS.filter(c=>DB.lim[c].cap).length+' suivies')}${rebKpis(kpi)}</div>`
+ +cards
+ +sec('Actions à mener — SPC de pilotage et moule, du '+fd(from)+' au '+fd(d),G.length?aTab(G)+`<p class="small mute">Le niveau monte automatiquement avec la récurrence (${DB.cfg.n2} alertes sur les ${DB.cfg.win} derniers relevés → N2, ${DB.cfg.n3} → N3) ou dès qu'une valeur sort de la tolérance (N2 minimum). Détail : onglet SPC ; règles : onglet Plan de réaction.</p>`:'<p class="ok">Aucune alerte sur la période.</p>')
+ +(GI.length?sec(`Suivis indicatifs en alerte (${GI.length})`,aTab(GI)):'')
+ +rebDash()
+ +sec('Signaux de pilotage (capabilité, limites, rebuts, sauvegarde)',sg.length?sg.map(s=>`<div class="sig">${lvChip(s.lv)}<div>${s.lab}${s.tx?pre(s.tx):''}</div><div style="flex:none">${go(s.go,'Ouvrir')} ${s.key?reactCell(s.key,s.klab,s.lv,s.tx):''}</div></div>`).join(''):'<p class="ok">Aucun signal.</p>')},
+
+'SPC':()=>{const c=+S.p,bar=`<div class="bar"><select data-s="p"><option value="-1">Vue d'ensemble — toutes les caractéristiques</option>${GRP.map(([k,t])=>`<optgroup label="${t}">${optv(IDS.filter(i=>gof(i)===k).map(i=>[i,CH[i].n]),c)}</optgroup>`).join('')}</select><label>Derniers points <input type="number" data-s="n" value="${S.n}" min="10" max="500" style="width:80px"></label></div>`;
+ if(c<0)return bar+GRP.map(([gk,gt])=>sec(gt,table(['Caractéristique','Dernière valeur','Statut','Alertes (points affichés)','Cpk','Tendance (limites en rouge)',''],IDS.filter(i=>gof(i)===gk).map(i=>{const s=series(i).slice(-S.n),o=s.at(-1),cp=capab(i);if(!o)return[CH[i].n,'–','–','–','–','',''];const na=s.filter(x=>x.al.length).length;
+  return[`<b>${CH[i].n}</b>`,`${f(o.v)}<br><span class="small mute">${fd(o.d)}</span>`,o.al.length?lvChip(o.lv)+' <span class="bad small">'+o.al.map(a=>a.r).join(', ')+'</span>':'<span class="ok">Conforme</span>',na,DB.lim[i].cap&&cp?.cpk!=null?`<span class="${capLv(cp)?'bad':'ok'}">${f(cp.cpk)}</span>`:'–',spark(s.map(x=>x.v),DB.lim[i]),`<button class="sm" data-go="SPC|${i}">Détail</button>`]})))).join('');
+ const s=series(c).slice(-S.n),L=DB.lim[c]||{},o=capab(c),lab=LAB(s),kp=(t,v)=>`<div>${t}<b>${v}</b></div>`;
+ return bar+sec('Valeurs individuelles — '+CH[c].n,chart(s.map(x=>x.v),[[L.ucl,'UCL','#b3261e'],[L.cl,'Moy.','#2e6b47'],[L.lcl,'LCL','#b3261e'],[L.ts,'TS','#c4700a'],[L.ti,'TI','#c4700a'],[L.obj,'Obj.','#7a5d9a']],s.map(x=>x.tol?2:x.al.length?1:0),lab)+'<p class="small mute">Points rouges : règle SPC · orange : hors tolérance.</p>')
+ +sec('Étendues mobiles',chart(s.map(x=>x.mr??0),[[L.uclmr,'UCLmr','#b3261e'],[L.mrb,'MR moy.','#2e6b47']],s.map(x=>x.al.some(a=>a.t==='mr')?1:0),lab))
+ +sec(`Capabilité sur ${DB.cfg.per} mois`,o?`<div class="kp">${kp('Points',o.n+(o.nx?` (+${o.nx} aberrants écartés)`:''))}${kp('Moyenne',f(o.m))}${kp('σ court terme (MR/1,128)',f(o.sw))}${kp('σ global',f(o.s))}${kp('Cp',f(o.cp))}${kp('Cpk (cible '+f(DB.cfg.cpk)+')',o.cpk!=null?`<span class="${capLv(o)?'bad':'ok'}">${f(o.cpk)}</span>`:'–')}${kp('Ppk',f(o.ppk))}${kp('Q1 · Méd. · Q3',`${f(o.q1)} · ${f(o.med)} · ${f(o.q3)}`)}</div>`+(o.T?'':`<p class="note">Renseignez TI et TS dans l'onglet « Limites » pour obtenir Cp / Cpk / Ppk.</p>`)+hist(clean(period(c).map(x=>x.v)),L,o):'<p>Pas assez de données.</p>')
+ +sec('Alertes sur les points affichés',alertTable(s.flatMap(x=>x.al.map(a=>({c,o:x,a}))).reverse()))},
+
+'Rebuts & corrélation':()=>{const W=weekly(),dn=DEF.find(x=>x[0]===S.df)[1],lag=+S.lag;
+ const bar=`<div class="bar">Défaut analysé <select data-s="df">${optv(DEF,S.df)}</select> Décalage sable → rebut <select data-s="lag">${optv([0,1,2,3,4].map(i=>[i,i?i+' semaine(s) avant':'même semaine']),S.lag)}</select></div>`;
+ const ent=sec('Saisie des rebuts',`<p>La saisie se fait désormais par <b>date de fabrication / détection / déclaration</b> dans l’onglet ${go('Rebuts (chronologie)','Rebuts (chronologie)')}. Cet onglet analyse les <b>semaines de fabrication consolidées</b> (plus de ${DB.cfg.consol} jours écoulés) : tendance, carte p, corrélation avec le sable et quartiles.</p>`);
+ if(W.length<4)return bar+ent+sec('Analyse',`<p class="note">Il faut au moins 4 semaines de fabrication consolidées (rebuts + production saisis dans l’onglet « Rebuts (chronologie) ») pour la tendance et la carte p, et 8 semaines (idéalement 26+) pour la corrélation avec les valeurs du sable. Actuellement : ${W.length} semaine(s). Dès la saisie, tout se calcule automatiquement.</p>`);
+ const lab=W.map(w=>fd(w.k).slice(0,5)),ch=(d,t)=>{const p=pchart(d);if(!p)return'';const v=W.map(w=>100*w['p'+d]),ma=v.map((_,i)=>i<3?null:mean(v.slice(i-3,i+1))),lr=p.lr,fut=8,L2=[...lab,...Array.from({length:fut},(_,i)=>fd(addDays(W.at(-1).k,7*(i+1))).slice(0,5))],n0=Math.max(0,W.length-p.pts.length);
+  const tr=lr?L2.map((_,i)=>{const j=i-n0;return j>=0?Math.max(0,100*(lr.ic+lr.sl*j)):null}):[];
+  return`<h3>${t} — carte p hebdomadaire, moyenne mobile 4 sem. et tendance projetée sur ${fut} semaines</h3>`+mchart([{v:[...v,...Array(fut).fill(null)],c:'#2f4a57',name:'Taux hebdo (%)',fl:[...W.map((w,i)=>{const o=p.pts[i-n0];return o?.out?1:0})]},{v:[...ma,...Array(fut).fill(null)],c:'#c89b52',name:'Moyenne mobile 4 sem.',nodots:1,w:2},{v:tr,c:'#b3261e',name:'Tendance linéaire',dash:'6 4',nodots:1},{v:[...W.map((w,i)=>{const o=p.pts[i-n0];return o?100*o.ucl:null}),...Array(fut).fill(null)],c:'#b3261e88',name:'UCL carte p',nodots:1,dash:'2 3',w:1}],[[100*p.p,'Moy.','#2e6b47']],L2)};
+ const tt=DEF.map(([k,n])=>{const p=pchart(k);if(!p)return[n,'–','–','–','–'];const lr=p.lr,pm=lr?100*lr.sl*4.345:null,pj=lr?Math.max(0,lr.ic+lr.sl*(p.pts.length-1+8)):null;return[n,pc(p.p),`<span class="${pm>0?'pos':'ok'}">${pm==null?'–':(pm>0?'+':'')+f(pm)+' pt / mois'}</span>`,lr?fp(lr.p):'–',pc(pj)]});
+ const cs=IDS.map(c=>({c,k:corr(c,S.df,lag)})).sort((a,b)=>Math.abs(b.k.r??0)-Math.abs(a.k.r??0)),cc=+S.cc,sel=corr(cc,S.df,lag),pr=pairs(cc,S.df,lag);
+ const lect=k=>k.r==null?'Pas assez de semaines':k.p<.01?`<b>${k.r>0?'Positive':'Négative'} très significative</b>`:k.p<.05?`<b>${k.r>0?'Positive':'Négative'} significative</b>`:'Non significative';
+ const qt=IDS.map(c=>({c,u:quart(c,S.df,lag)}));
+ return bar+ent
+ +sec('Tendance des rebuts',table(['Défaut','Taux moyen 52 sem.','Pente','p (pente ≠ 0)','Taux projeté +8 sem.'],tt)+ch('inc','Inclusion')+ch('sou','Soufflure'))
+ +sec(`Corrélation valeurs sable ↔ rebut « ${dn} » (moyennes hebdomadaires)`,(W.length<8?'<p class="note">Moins de 8 semaines : corrélation indisponible.</p>':'')+table(['Caractéristique sable','Semaines','r (Pearson)','ρ (Spearman)','p','Lecture',''],cs.map(({c,k})=>[`<b>${CH[c].n}</b>`,k.n,f3(k.r),f3(k.rho),fp(k.p),lect(k),`<button class="sm" data-a="cc" data-c="${c}">Voir le nuage</button>`]))
+  +`<p class="small mute">Une corrélation n'est pas une causalité : elle désigne les facteurs à investiguer (AMDEC / Ishikawa) et à piloter en priorité.</p>`
+  +(sel.n>=8?`<h3>${CH[cc].n} ↔ rebut ${dn} — ${sel.n} semaines, r = ${f3(sel.r)}${sel.lr?`, +1 unité de ${CH[cc].n} ≈ ${sel.lr.sl>0?'+':''}${(100*sel.lr.sl).toFixed(3).replace('.',',')} pt de rebut`:''}</h3>`+scatter(pr,CH[cc].n,'Taux de rebut',sel.lr):''))
+ +sec(`Taux de rebut « ${dn} » par quartile de valeur sable`,`<p class="small mute">${qt.filter(x=>!x.u).length} caractéristique(s) masquée(s) faute de 12 semaines de données communes avec les rebuts. `+'Les semaines sont classées par valeur croissante de la caractéristique puis coupées en 4 groupes égaux. Vert = quartile au rebut le plus faible (zone à viser), rouge = le plus élevé.</p>'+table(['Caractéristique','Q1 (valeurs basses)','Q2','Q3','Q4 (valeurs hautes)','Zone optimale','Écart pire / meilleur'],qt.filter(x=>x.u).map(({c,u})=>{const b=u.B[u.best],w=u.B[u.worst];
+   return[`<b>${CH[c].n}</b>`,...u.B.map((x,i)=>`<div class="${i===u.best?'q1':i===u.worst?'q4':''}" style="padding:2px 4px"><b>${pc(x.rate)}</b><br><span class="small">${f(x.lo)} → ${f(x.hi)} (${x.n} sem.)</span></div>`),`<b>${f(b.lo)} → ${f(b.hi)}</b><br><span class="small">médiane ${f(b.med)}</span>`,b.rate?`×${f(w.rate/b.rate)}`:'–']})))},
+
+'Capabilité & pilotage':()=>{const k=DB.cfg.cpk,caps=IDS.filter(c=>DB.lim[c].cap),dn=DEF.find(x=>x[0]===S.df)[1],lag=+S.lag;
+ const bar=`<div class="bar"><label>Période <select data-cfg="per">${optv([[3,'3 mois'],[6,'6 mois'],[12,'12 mois'],[24,'24 mois'],[60,'5 ans']],DB.cfg.per)}</select></label><label>Cpk cible <input type="number" step="0.01" data-cfg="cpk" value="${DB.cfg.cpk}" style="width:80px"></label><label>Défaut de référence <select data-s="df">${optv(DEF,S.df)}</select></label><label>Décalage <select data-s="lag">${optv([0,1,2,3,4].map(i=>[i,i?i+' sem.':'0']),S.lag)}</select></label><label><input type="checkbox" data-cfg="out" ${DB.cfg.out?'checked':''}> Écarter les valeurs aberrantes</label></div>`;
+ const cap=sec(`Capabilité (cible Cpk ≥ ${f(k)}) — ${DB.cfg.per} mois`,caps.length?capBars(caps.map(c=>({n:CH[c].n,v:capab(c)?.cpk??0})))+table(['Caractéristique','n','Moyenne','σ court terme','σ global','Cp','Cpk','Ppk','Q1','Médiane','Q3','Verdict'],caps.map(c=>{const o=capab(c);if(!o||o.cpk==null)return[CH[c].n,'','','','','','','','','','','TI / TS ou données manquantes'];const lv=capLv(o);return[`<b>${CH[c].n}</b>`,o.n,f(o.m),f(o.sw),f(o.s),f(o.cp),`<b class="${lv?'bad':'ok'}">${f(o.cpk)}</b>`,f(o.ppk),f(o.q1),f(o.med),f(o.q3),lvChip(lv)+' '+(lv===0?'Capable':{centrage:'Décentré','dispersion':'Dispersion trop grande'}[capCause(o)]||'Dispersion et centrage')]}))+'<p class="small mute">σ court terme = moyenne des étendues mobiles / 1,128 (Cpk) ; σ global = écart type de la période (Ppk). Cochez « Capabilité suivie » dans l\'onglet Limites pour ajouter ou retirer une caractéristique.</p>':'<p>Aucune caractéristique avec TI/TS et « Capabilité suivie » coché.</p>');
+ const ver=sec('Vérification de la conformité des limites de contrôle',`<div class="bar"><button class="pri" data-a="recalcall">Recalculer toutes les limites sur ${DB.cfg.per} mois</button></div>`+table(['Caractéristique','TI – TS','LCL · Moy. · UCL enregistrées','LCL · Moy. · UCL recalculées','Diagnostic',''],IDS.filter(c=>gof(c)!=='i'||DB.lim[c].auto===undefined||1).map(c=>{const L=DB.lim[c],{fl,r}=verifLim(c);return[`<b>${CH[c].n}</b> <span class="small mute">${{p:'pilotage',m:'moule',i:'indicatif'}[gof(c)]}</span>${L.auto?' <span class="st">auto</span>':''}`,L.ti!=null||L.ts!=null?`${f(L.ti)} – ${f(L.ts)}`:'<span class="mute">à définir</span>',`${f(L.lcl)} · ${f(L.cl)} · ${f(L.ucl)}`,r?`${f(r.lcl)} · ${f(r.cl)} · ${f(r.ucl)}`:'–',fl.length?fl.map(x=>`<div class="warn small">⚠ ${x}</div>`).join(''):'<span class="ok">Conforme</span>',r?`<button class="sm" data-a="recalc" data-c="${c}">Appliquer le recalcul</button>`:'']})));
+ const pil=sec(`Pilotage : moyenne à viser pour tenir Cpk ≥ ${f(k)} et minimiser le rebut « ${dn} »`,caps.length?table(['Caractéristique','Moy. actuelle','σ actuel','σ max admissible','Zone de moyenne capable','Optimum rebut (quartile)','Moyenne à viser','LCL – UCL proposés','Cpk attendu','Commentaire',''],caps.map(c=>{const R=reco(c,S.df,lag);if(!R)return[CH[c].n,'','','','','','','','','Pas assez de données',''];const o=R.o;
+  return[`<b>${CH[c].n}</b>`,f(o.m),f(o.sw),o.T?f(o.smax):'–',R.zone?`${f(R.zone[0])} → ${f(R.zone[1])}`:'<span class="bad">aucune</span>',R.best?`${f(R.best.lo)} → ${f(R.best.hi)}`:'–',`<b>${f(R.t)}</b>`,`${f(R.lcl)} – ${f(R.ucl)}`,R.cpk!=null?`<b class="${R.cpk>=k?'ok':'bad'}">${f(R.cpk)}</b>`:'–',`<div style="min-width:280px">${R.note.map(x=>`<div class="small">${x}</div>`).join('')}</div>`,`<button class="sm" data-a="reco" data-c="${c}">Appliquer comme limites</button>`]}))
+  +`<p class="note">Zone de moyenne capable = [TI + 3·Cpk·σ ; TS − 3·Cpk·σ] avec σ court terme actuel : hors de cette zone, le Cpk cible est inatteignable. L'optimum rebut vient des quartiles (onglet « Rebuts & corrélation ») ; il est ramené dans la zone capable. « Appliquer » remplace Moyenne, LCL, UCL et limites d'étendue mobile par la cible ± 3σ : les alertes pousseront alors le process vers cette cible.</p>`:'<p>–</p>');
+ return bar+cap+ver+pil},
+
+'Saisie et import':()=>sec('Coller des lignes depuis Excel','<p>Copiez des lignes entières de la feuille Suivi_Sablerie (à partir de la colonne A), puis collez-les ici. Une ligne avec la même date et la même heure remplace l’ancienne.</p><textarea id="paste"></textarea><button data-a="imp">Ajouter les lignes</button> <span id="msg"></span>')
+ +sec('Saisir un relevé',`<div class="bar"><input type="date" id="n0"><input id="n1" placeholder="Heure (ex. 7h)"><input id="n2" placeholder="Opérateur">${P.map((n,i)=>`<input id="n${i+3}" placeholder="${n}">`).join('')}<input id="n11" placeholder="Commentaire"><button class="pri" data-a="add">Enregistrer le relevé</button></div><details><summary>Autres valeurs du relevé (températures TL, soute, régénération, recette, grappes, silice, argile…)</summary><div class="bar" style="margin-top:8px">${EX.map((n,i)=>`<input id="n${12+i}" placeholder="${n}" style="width:190px">`).join('')}</div></details>`)
+ +sec('50 derniers relevés (modifiables)',table(['Date','Heure','Op.',...P,'Commentaire',''],DB.rows.map((r,i)=>[i,r]).slice(-50).reverse().map(([i,r])=>[fd(r[0]),...r.slice(1).map((v,j)=>`<input data-r="${i}" data-c="${j+1}" value="${esc(v)}">`),`<button data-a="del" data-i="${i}">Supprimer</button>`])))
+ +sec('Serrage du sable en moule (HWS) — 2 éprouvettes A et B',`<div class="bar"><input type="date" id="h0"><input id="h1" placeholder="Heure" style="width:90px"><input id="h2" placeholder="Opérateur" style="width:100px">${['Poids A','Poids B','Perméab. A','Perméab. B','Compress. A','Compress. B','Cisaill. A','Cisaill. B'].map((n,i)=>`<input id="h${i+3}" placeholder="${n}" style="width:100px">`).join('')}<input id="h11" placeholder="Commentaire"><button class="pri" data-a="addhw">Enregistrer</button></div><p class="small mute">Collage depuis la feuille « Serrage sable HWS » (lignes entières à partir de la colonne A) :</p><textarea id="pasteh" style="height:60px"></textarea><button data-a="imphw">Ajouter les lignes collées</button> <span id="msgh"></span>`+table(['Date','Heure','Op.','Poids A','Poids B','Perm. A','Perm. B','Comp. A','Comp. B','Cis. A','Cis. B','Commentaire',''],DB.hws.map((r,i)=>[i,r]).slice(-15).reverse().map(([i,r])=>[fd(r[0]),...r.slice(1).map((x,j)=>`<input data-hw="${i}" data-c="${j+1}" value="${esc(x)}">`),`<button class="sm" data-a="delhw" data-i="${i}">Supprimer</button>`])))
+ +sec('Granulométrie du sable de circuit (suivie en SPC)',`<div class="bar"><input type="date" id="g0"><input id="g1" placeholder="% fines"><input id="g2" placeholder="AFS"><input id="g3" placeholder="< 150 µm"><input id="g4" placeholder="< 20 µm"><button class="pri" data-a="addg">Enregistrer</button></div><p class="small mute">Collage Excel (Date · % fines · AFS · &lt; 150 µm · &lt; 20 µm) :</p><textarea id="pasteg" style="height:60px"></textarea><button data-a="impg">Ajouter les lignes collées</button> <span id="msgg"></span>`+table(['Date','% fines','AFS','< 150 µm','< 20 µm',''],DB.gran.map((r,i)=>[i,r]).slice(-12).reverse().map(([i,r])=>[fd(r[0]),...[1,2,3,4].map(j=>`<input data-gr="${i}" data-c="${j}" value="${esc(r[j])}">`),`<button class="sm" data-a="delg" data-i="${i}">Supprimer</button>`]))),
+
+'Limites':()=>{const c=DB.cfg,pf=(k,t,st)=>`<label>${t} <input type="number" step="${st||1}" data-cfg="${k}" value="${c[k]}" style="width:80px"></label>`;
+ return sec('Limites de contrôle et tolérances',table(['Caractéristique','TI','TS','Objectif','Moyenne','LCLx','UCLx','MR moyen','UCLmr','Points en tendance','Mesures mini / jour','Capabilité suivie','Origine'],IDS.map(p=>{const L=DB.lim[p]||{};return[`<b>${CH[p].n}</b>`,...['ti','ts','obj','cl','lcl','ucl','mrb','uclmr','n','fq'].map(k=>`<input data-l="${p}" data-k="${k}" value="${L[k]??''}">`),`<input type="checkbox" data-lc="${p}" ${L.cap?'checked':''}>`,`<span class="small mute">${L.auto?'calculée automatiquement':L.maj?'recalculée le '+fd(L.maj):'saisie'}</span>`]}))+'<p class="small mute">Les limites de contrôle (LCL/UCL) viennent des données ; les tolérances TI/TS sont vos exigences. Vérifiez la cohérence dans « Capabilité & pilotage ». <b>Mesures mini / jour</b> : nombre minimal de relevés exigés chaque jour attendu (0 = non exigé) ; il sert au contrôle des jours avec valeurs SPC manquantes (par défaut : sable de circuit 4, MOULE 1, noyautage 1 par caractéristique).</p>')
+ +sec('Paramètres de pilotage automatique',`<div class="bar">${pf('cpk','Cpk cible',.01)}${pf('cpkMin','Cpk minimal accepté',.01)}${pf('per','Période d\'analyse (mois)')}${pf('consol','Consolidation des mois de fabrication (jours)')}</div><div class="bar">${pf('win','Fenêtre de récurrence (relevés)')}${pf('n2','Alertes pour passer en N2')}${pf('n3','Alertes pour passer en N3')}${pf('run','Série du même côté (0 = règle désactivée)')}<label><input type="checkbox" data-cfg="out" ${c.out?'checked':''}> Écarter les valeurs aberrantes (&gt; 3×IQR) des calculs</label></div><p class="small mute">Règles de détection actives : X &gt; UCL, X &lt; LCL, tendance (n points), étendue mobile &gt; UCLmr, hors tolérance (TS/TI)${c.run?`, ${c.run} points du même côté de la moyenne`:''}. La série du même côté est désactivée par défaut : activez-la (ex. 8) quand les limites ont été recalibrées.</p>`)},
+
+'Plan de réaction':()=>{const c=DB.cfg,names=[...new Set([...CH.map(h=>h.n),...DB.plan.map(x=>x[0])])],rows=DB.plan.map((x,i)=>[i,x]).filter(([i,x])=>x[0]===S.pn),reg=Object.entries(DB.react).sort((a,b)=>(b[1].ts||'').localeCompare(a[1].ts||''));
+ const proto=sec('Protocole de réaction (IATF 16949 / Core Tools)',table(['Étape','Ce que l\'on fait','Qui','Délai','Référence'],[
+  ['1. Détecter','Les règles SPC se déclenchent automatiquement à chaque relevé (carte X-mR, hors tolérance, carte p des rebuts, Cpk sous la cible).','Outil','Immédiat','Core Tool SPC · IATF §9.1.1.1–9.1.1.3'],
+  ['2. Contenir','Identifier les moules et pièces coulés depuis le dernier point conforme ; décider tri, poursuite ou blocage.','Conducteur → Qualité','Dans le poste','IATF §8.7 (produit non conforme)'],
+  ['3. Corriger','Appliquer l\'action du niveau (colonnes N1/N2/N3 ci-dessous) et la consigner dans le registre.','Selon le niveau','Avant le relevé suivant','Plan de surveillance / plan de réaction · IATF §8.5.1.1'],
+  ['4. Vérifier','Refaire la mesure après action (délai indiqué dans l\'action) ; en cas de doute sur la mesure : comparatif atelier / labo.','Opérateur / labo','3 à 8 h','Core Tool MSA · IATF §7.1.5.1.1'],
+  ['5. Analyser','Si l\'alerte revient (N2/N3) ou si Cpk < cible : Ishikawa 5M, 5 pourquoi, AMDEC procédé, corrélation avec les rebuts.','Technique + Qualité','≤ 24 h pour N3','Core Tool AMDEC (AIAG-VDA) · IATF §10.2.3'],
+  ['6. Standardiser','Mettre à jour consignes, limites, plan de surveillance et AMDEC ; vérifier l\'efficacité (Cpk, rebut) ; clôturer.','Responsable technique','≤ 30 jours','8D (D7-D8) · IATF §10.2.3, §10.2.4']]))
+ +sec('Niveaux d\'escalade (calculés automatiquement)',table(['Niveau','Déclencheur automatique','Responsable','Délai'],[
+  [lvChip(1),`1re alerte sur la caractéristique (moins de ${c.n2} alertes sur les ${c.win} derniers relevés)`,'Conducteur / opérateur sablerie','Immédiat, avant le prochain relevé'],
+  [lvChip(2),`${c.n2} alertes ou plus sur les ${c.win} derniers relevés, OU toute valeur hors tolérance, OU Cpk entre 1 et ${f(c.cpkMin)}`,'Technicien process + Qualité','Dans le poste (≤ 8 h)'],
+  [lvChip(3),`${c.n3} alertes ou plus sur les ${c.win} derniers relevés, OU Cpk < 1, OU rebut hors carte p sur 3 des 4 dernières semaines`,'Resp. technique + maintenance + groupe de travail','Arrêt si risque produit ; 8D ouvert sous 24 h']]));
+ const plan=sec('Actions par caractéristique et par règle (modifiables)',`<div class="bar"><select data-s="pn">${names.map(n=>`<option${n===S.pn?' selected':''}>${esc(n)}</option>`).join('')}</select><button data-a="addplan">Ajouter les règles manquantes</button></div>`+(rows.length?table(['Règle','Niveau 1','Niveau 2','Niveau 3'],rows.map(([i,x])=>[`<b>${x[1]}</b>`,...[2,3,4].map(j=>`<textarea data-pl="${i}" data-c="${j}">${esc(x[j])}</textarea>`)])):'<p>Aucune règle pour cette caractéristique : le plan générique ci-dessous s\'applique.</p>')+'<p class="small mute">Un niveau laissé vide reprend automatiquement l\'action générique.</p>');
+ const gen=sec('Actions génériques (repli, nouvelles règles et caractéristiques sans plan)',table(['Règle','Niveau 1','Niveau 2','Niveau 3'],Object.keys(GEN0).map(t=>[`<b>${GLAB[t]}</b>`,...[0,1,2].map(j=>`<textarea data-gn="${t}" data-c="${j}">${esc(DB.gen[t][j])}</textarea>`)])));
+ const cap=sec('Réaction selon la capabilité (Cpk)',table(['Cpk','Niveau','Action'],[[`≥ ${f(c.cpk)}`,lvChip(0),'Capable : maintenir la surveillance, réviser les limites une fois par an.'],[`${f(c.cpkMin)} à ${f(c.cpk)}`,lvChip(1),pre(capText(1))],[`1 à ${f(c.cpkMin)}`,lvChip(2),pre(capText(2))],['< 1',lvChip(3),pre(capText(3))]]));
+ const rg=sec(`Registre des réactions (${reg.length}) — preuve de réaction IATF`,`<div class="bar"><button data-a="csvreg">Exporter le registre en CSV</button></div>`+(reg.length?table(['Date','Élément','Niveau','Statut','Par','Action menée','Réf. 8D'],reg.slice(0,100).map(([k,r])=>[fd((r.ts||'').slice(0,10))+' '+(r.ts||'').slice(11,16),esc(r.lab),lvChip(+r.lv),`<span class="st ${r.st==='Clôturée'?'done':'prog'}">${esc(r.st)}</span>`,esc(r.by),pre(r.act),esc(r.ref)])):'<p class="mute">Aucune réaction enregistrée. Utilisez le bouton « Réaction » du tableau de bord.</p>'));
+ return proto+plan+gen+cap+rg},
+
+'Rapports':()=>{const ref=S.ref||last(),key=[d=>d,week,d=>d.slice(0,7)][S.per],k=key(ref),rows=DB.rows.filter(r=>key(r[0])===k),al=rows.length?allAlerts(rows[0][0],rows.at(-1)[0],[0,1,2,3,4,5,6,7]):[],W={};DB.rows.slice(-1500).forEach(r=>(W[week(r[0])]??=[]).push(r));
+ return`<div class="bar"><select data-s="per">${opts(['Quotidien','Hebdomadaire','Mensuel'],S.per)}</select><input type="date" data-s="ref" value="${ref}"><button data-a="print">Imprimer ou enregistrer en PDF</button></div>`+sec(`Rapport ${k} (${rows.length} relevés)`,stats(rows))+sec(`Alertes (${al.length}) et plan de réaction`,alertTable(al))+sec('Suivi des 12 dernières semaines (moyennes)',table(['Semaine',...P],Object.entries(W).slice(-12).map(([w,a])=>[w,...P.map((n,p)=>{const v=a.map(r=>r[3+p]).filter(x=>x!=null);return v.length?f(mean(v)):'–'})])))},
+'Tableaux croisés':()=>{const D=[['Année',r=>r[0].slice(0,4)],['Mois',r=>r[0].slice(5,7)],['Semaine',r=>week(r[0])],['Opérateur',r=>r[2]||'?'],['Heure',r=>r[1]||'?']],A=['Moyenne','Nombre','Minimum','Maximum'],from=String(+last().slice(0,4)-2),G={},C=new Set();DB.rows.forEach(r=>{const v=r[3+ +S.m];if(v==null||r[0]<from)return;const a=D[S.row][1](r),b=D[S.col][1](r);C.add(b);((G[a]??={})[b]??=[]).push(v)});const cols=[...C].sort(),g=a=>!a?'':f([mean,x=>x.length,x=>Math.min(...x),x=>Math.max(...x)][S.ag](a));PV=[[D[S.row][0],...cols],...Object.keys(G).sort().map(k=>[k,...cols.map(c=>g(G[k][c]))])];return`<div class="bar">Lignes <select data-s="row">${opts(D.map(d=>d[0]),S.row)}</select> Colonnes <select data-s="col">${opts(D.map(d=>d[0]),S.col)}</select> Mesure <select data-s="m">${opts(P,S.m)}</select> Calcul <select data-s="ag">${opts(A,S.ag)}</select><button data-a="csv">Exporter en CSV</button></div>`+sec('Depuis le 1er janvier '+from,table(PV[0].map(esc),PV.slice(1).map(r=>r.map(esc))))},
+'Sauvegarde':()=>sec('Données — tous les circuits (un seul fichier JSON)','<p>Les modifications restent dans ce navigateur (enregistrement automatique). Exportez régulièrement une sauvegarde : '+(DB.meta.exp?'dernier export le '+new Date(DB.meta.exp).toLocaleString('fr')+'.':'<b>aucun export effectué.</b>')+'</p><button class="pri" data-a="exp">Exporter la sauvegarde (sable à vert + noyautage)</button><p>Restaurer une sauvegarde : <input type="file" id="file" accept=".json"></p><p class="small mute">Un fichier de cette version remplace les circuits qu’il contient (les autres sont conservés). Une ancienne sauvegarde d’un seul circuit est chargée dans le circuit choisi ci-dessous.</p><p>Circuit concerné (ancienne sauvegarde, remise à zéro) : <select id="tgt">'+optv(CIRN.map(i=>[i,CNAME[i]]),CIR)+'</select> <button data-a="reset">Remettre ce circuit à l’état initial</button></p>')};
+const ORDER=['Tableau de bord','Saisie opérateur','SPC','Rebuts (chronologie)','Rebuts & corrélation','Capabilité & pilotage','Saisie et import','Limites','Plan de réaction','Rapports','Rapport détaillé','Tableaux croisés','Sauvegarde'];
+let cur=ORDER[0],PV=[];
+const ORD=()=>ORDER.filter(n=>V[n]);
+const GLOB=n=>['Tableau de bord','Sauvegarde','Rapport détaillé','Rebuts (chronologie)','Saisie opérateur'].includes(n);
+function dashAll(){const keep=CIR,rows=[];let body='';NOREB=1;
+ for(const id of CIRN){useC(id,1);const d=last(),G=groups(addDays(d,-(S.win-1)),d).filter(g=>gof(g.c)!=='i'),cap=IDS.filter(c=>DB.lim[c].cap),nod=IDS.filter(c=>!raw(c).length).length;
+  rows.push([`<a class="go" href="#dash-${id}"><b>${CNAME[id]}</b></a>`,DB.rows.length?fd(d):'–',G.length,G.filter(g=>g.lv>=2).length,G.filter(g=>!DB.react[g.key]).length,cap.filter(c=>capLv(capab(c))).length+' / '+cap.length,nod?`<span class="bad">${nod}</span> / ${IDS.length}`:'0']);
+  body+=`<div data-circ="${id}" id="dash-${id}"><h2 class="ct">${CNAME[id]}</h2>${V['Tableau de bord']()}</div>`}
+ NOREB=0;useC(keep,1);
+ return sec('Vue d’ensemble des circuits',table(['Circuit','Dernier relevé','Alertes SPC','dont N2/N3','Réactions à enregistrer','Cpk sous la cible','Éléments sans relevé'],rows))+rebGlobal()+body}
+function draw(){if(!ORD().includes(cur)&&!GLOB(cur))cur='Tableau de bord';$('nav').innerHTML=ORD().map(n=>`<button data-v="${esc(n)}" class="${n===cur?'on':''}">${n}</button>`).join('');
+ const bar=GLOB(cur)?'':`<div class="bar cs"><b>Circuit :</b> ${CIRN.map(i=>`<button data-cs="${i}" class="${i===CIR?'on':''}">${CNAME[i]}</button>`).join('')}</div>`;
+ $('main').innerHTML=bar+(cur==='Tableau de bord'?dashAll():V[cur]())}
+function put(r){const i=DB.rows.findIndex(x=>x[0]===r[0]&&x[1]===r[1]);i<0?DB.rows.push(r):DB.rows[i]=r}
+function putBy2(a,r){const i=a.findIndex(x=>x[0]===r[0]&&x[1]===r[1]);i<0?a.push(r):a[i]=r}
+function putBy(a,r){const i=a.findIndex(x=>x[0]===r[0]);i<0?a.push(r):a[i]=r}
+const done=()=>{[DB.rows,DB.gran,DB.reb,DB.hws].forEach(a=>a.sort((x,y)=>x[0].localeCompare(y[0])));save();draw()};
+const dl=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=n;a.click()};
+const dlg=document.createElement('dialog');dlg.id='dlg';dlg.innerHTML='<h2 id="rt">Réaction</h2><p class="small mute" id="rl"></p><label>Réalisée par<input id="r_by"></label><label>Niveau appliqué<select id="r_lv"><option value="1">N1</option><option value="2">N2</option><option value="3">N3</option></select></label><label>Statut<select id="r_st"><option>En cours</option><option>Contenue</option><option>Clôturée</option></select></label><label>Action menée<textarea id="r_act" style="height:130px"></textarea></label><label>Référence 8D / fiche (facultatif)<input id="r_ref"></label><p class="bar" style="margin:12px 0 0"><button class="pri" data-a="rsave">Enregistrer</button><button data-a="rcancel">Annuler</button><button data-a="rdel">Supprimer la trace</button></p>';document.body.appendChild(dlg);
+document.onclick=e=>{const g=e.target.closest('[data-go]');if(g&&!e.target.closest('button[data-a]')){const[v,p]=g.dataset.go.split('|');cur=v;if(p!=null)S.p=+p;draw();scrollTo(0,0);return}
+ const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,d=b.dataset;
+ if(d.v){cur=d.v;draw()}
+ if(a==='imp'){let ok=0,ko=0,day=null;$('#paste').value.split('\n').filter(l=>l.trim()).forEach(l=>{const c=l.split('\t'),dd=day=date((c[COL[0]]||'').trim())||day,r=[dd,...COL.slice(1).map((i,j)=>j<2||j===10?(c[i]||'').trim():num(c[i])),...EXC.map(i=>num(c[i]))];if(dd&&[...r.slice(3,11),...r.slice(12)].some(v=>v!=null)){put(r);ok++}else ko++});done();$('#msg').textContent=`${ok} ligne(s) ajoutée(s), ${ko} ignorée(s) (date ou mesures absentes).`}
+ if(a==='add'){const v=[...Array(12+EX.length)].map((_,i)=>$('#n'+i).value);if(!v[0])return alert('Indiquez la date du relevé.');put(v.map((x,i)=>(i>2&&i<11)||i>11?num(x):x));done()}
+ if(a==='addhw'){const v=[...Array(12)].map((_,i)=>$('#h'+i).value);if(!v[0])return alert('Indiquez la date.');putBy2(DB.hws,v.map((x,i)=>i>2&&i<11?num(x):x));done()}
+ if(a==='imphw'){let ok=0,ko=0;$('#pasteh').value.split('\n').filter(l=>l.trim()).forEach(l=>{const c=l.split('\t'),dd=date((c[0]||'').trim()),r=[dd,...HWC.slice(1).map((i,j)=>j<2||j===10?(c[i]||'').trim():num(c[i])||null)];if(dd&&r.slice(3,11).some(x=>x!=null)){putBy2(DB.hws,r);ok++}else ko++});done();$('#msgh').textContent=`${ok} ligne(s) ajoutée(s), ${ko} ignorée(s).`}
+ if(a==='delhw'&&confirm('Supprimer cette ligne ?')){DB.hws.splice(d.i,1);done()}
+ if(a==='del'&&confirm('Supprimer ce relevé ?')){DB.rows.splice(d.i,1);done()}
+ if(a==='addrb'){const v=[...Array(5)].map((_,i)=>$('#b'+i).value);if(!v[0]||!num(v[1]))return alert('Indiquez la date et la quantité coulée.');putBy(DB.reb,[v[0],num(v[1]),num(v[2])||0,num(v[3])||0,v[4]]);done()}
+ if(a==='impb'){let ok=0,ko=0;$('#pasteb').value.split('\n').filter(l=>l.trim()).forEach(l=>{const c=l.split('\t'),dd=date((c[0]||'').trim());if(dd&&num(c[1])>0){putBy(DB.reb,[dd,num(c[1]),num(c[2])||0,num(c[3])||0,(c[4]||'').trim()]);ok++}else ko++});done();$('#msgb').textContent=`${ok} ligne(s) ajoutée(s), ${ko} ignorée(s).`}
+ if(a==='delrb'&&confirm('Supprimer cette ligne ?')){DB.reb.splice(d.i,1);done()}
+ if(a==='addg'){const v=[...Array(5)].map((_,i)=>$('#g'+i).value);if(!v[0])return alert('Indiquez la date.');putBy(DB.gran,[v[0],...v.slice(1).map(num)]);done()}
+ if(a==='impg'){let ok=0,ko=0;$('#pasteg').value.split('\n').filter(l=>l.trim()).forEach(l=>{const c=l.split('\t'),dd=date((c[0]||'').trim());if(dd&&c.slice(1,5).some(x=>num(x)!=null)){putBy(DB.gran,[dd,...[1,2,3,4].map(i=>num(c[i]))]);ok++}else ko++});done();$('#msgg').textContent=`${ok} ligne(s) ajoutée(s), ${ko} ignorée(s).`}
+ if(a==='delg'&&confirm('Supprimer cette ligne ?')){DB.gran.splice(d.i,1);done()}
+ if(a==='cc'){S.cc=+d.c;draw()}
+ if(a==='recalc'){const r=recalc(+d.c);if(r&&confirm(`Remplacer les limites de ${CH[+d.c].n} par les valeurs recalculées sur ${DB.cfg.per} mois ?`)){applyLim(+d.c,r);save();draw()}}
+ if(a==='recalcall'&&confirm(`Recalculer les limites de TOUTES les caractéristiques sur ${DB.cfg.per} mois ? (les tolérances ne changent pas)`)){IDS.forEach(c=>{const r=recalc(c);if(r)applyLim(c,r)});save();draw()}
+ if(a==='reco'){const c=+d.c,R=reco(c,S.df,+S.lag);if(R&&confirm(`Appliquer pour ${CH[c].n} : moyenne ${f(R.t)}, LCL ${f(R.lcl)}, UCL ${f(R.ucl)} ?\nLes alertes porteront alors sur l'écart à cette cible.`)){const b=R.sw*1.128;applyLim(c,{cl:R.t,lcl:R.lcl,ucl:R.ucl,mrb:b,uclmr:3.267*b});save();draw()}}
+ if(a==='addplan'){const c=CH.findIndex(h=>h.n===S.pn),L=DB.lim[c]||{},rules=c<0?[]:['X > UCLx','X < LCLx',L.n+' points en montée',L.n+' points en descente','mr > UCLmr','X > TS (hors tolérance)','X < TI (hors tolérance)'];rules.forEach(r=>{if(!DB.plan.some(x=>x[0]===S.pn&&x[1]===r))DB.plan.push([S.pn,r,'','',''])});save();draw()}
+ if(a==='react'){dlg.dataset.k=d.k;$('#rt').textContent='Réaction à une alerte';$('#rl').textContent=d.lab;const r=DB.react[d.k]||{};$('#r_by').value=r.by||'';$('#r_lv').value=r.lv||d.lv;$('#r_st').value=r.st||'En cours';$('#r_act').value=r.act??d.tx;$('#r_ref').value=r.ref||'';dlg.dataset.lab=d.lab;dlg.showModal()}
+ if(a==='rsave'){DB.react[dlg.dataset.k]={lab:dlg.dataset.lab,by:$('#r_by').value,lv:+$('#r_lv').value,st:$('#r_st').value,act:$('#r_act').value,ref:$('#r_ref').value,ts:new Date().toISOString()};dlg.close();save();draw()}
+ if(a==='rcancel')dlg.close();
+ if(a==='rdel'){delete DB.react[dlg.dataset.k];dlg.close();save();draw()}
+ if(a==='csvreg')dl('registre_reactions.csv','\ufeff'+['Date;Élément;Niveau;Statut;Par;Action;Réf'].concat(Object.values(DB.react).sort((x,y)=>(y.ts||'').localeCompare(x.ts||'')).map(r=>[r.ts,r.lab,'N'+r.lv,r.st,r.by,String(r.act).replace(/\s*\n\s*/g,' / '),r.ref].map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';'))).join('\n'));
+ if(a==='print')print();
+ if(a==='csv')dl('tableau_croise.csv','\ufeff'+PV.map(r=>r.join(';')).join('\n'));
+ if(a==='exp'){CIRN.forEach(i=>ALL.circ[i].meta.exp=new Date().toISOString());save();dl('sauvegarde_sables_'+today()+'.json',JSON.stringify(ALL));draw()}
+ if(a==='reset'){const t=$('#tgt').value;if(confirm('Effacer toutes les mesures de « '+CNAME[t]+' » ?\n(Les rebuts, communs aux circuits, sont conservés.)')){setDB(structuredClone(SEEDS[t]),t);done()}}};
+document.onchange=e=>{const t=e.target,d=t.dataset;
+ if(d.s){S[d.s]=t.value!==''&&!isNaN(t.value)?+t.value:t.value;draw()}
+ else if(d.cfg){DB.cfg[d.cfg]=t.type==='checkbox'?+t.checked:num(t.value)??CFG0[d.cfg];save();draw()}
+ else if(d.lc){DB.lim[d.lc].cap=+t.checked;save();draw()}
+ else if(d.r){DB.rows[d.r][d.c]=d.c>2&&d.c<11?num(t.value):t.value;save()}
+ else if(d.rb){DB.reb[d.rb][d.c]=d.c<4?num(t.value)||0:t.value;save()}
+ else if(d.hw){DB.hws[d.hw][d.c]=d.c<3||d.c===11?t.value:num(t.value);save()}
+ else if(d.gr){DB.gran[d.gr][d.c]=num(t.value);save()}
+ else if(d.l){const L=DB.lim[d.l]??={};L[d.k]=num(t.value);if(d.k!=='fq')delete L.auto;save()}
+ else if(d.pl){DB.plan[d.pl][d.c]=t.value;save()}
+ else if(d.gn){DB.gen[d.gn][d.c]=t.value;save()}
+ else if(t.id==='file')t.files[0].text().then(x=>{const j=JSON.parse(x);if(j.circ){restoreAll(j);done()}else if(j.rows&&j.lim&&j.plan){setDB(j,$('#tgt')?.value||CIR);done()}else alert('Ce fichier n’est pas une sauvegarde.')})};
+
+// ===== Rebuts (chronologie) : vues, saisie, import, filtres =====
+Object.assign(S,{fm:'',dm:'',ff:'',fr:'',fl:''});
+const FL=()=>({fam:S.ff,ref:S.fr,line:S.fl,fm:S.fm,dm:S.dm});
+const q1=v=>v==null||!isFinite(v)?'–':(+v.toFixed(2)).toLocaleString('fr')+' %';
+const qn=v=>v==null||!isFinite(v)?'–':(+v.toFixed(1)).toLocaleString('fr');
+const stTag=s=>`<span class="st ${s==='Consolidé'?'done':s==='Provisoire'?'prog':''}">${s}</span>`;
+function hbars(items,o={}){if(!items.length)return'<p class="mute">Aucune donnée.</p>';const W=700,rh=26,L=o.L||190,mx=Math.max(...items.map(i=>i.v),1e-9),x=v=>L+v/mx*(W-L-70);
+ return`<svg viewBox="0 0 ${W} ${items.length*rh+4}" style="max-width:${W}px">${items.map((it,i)=>`<text x="${L-8}" y="${i*rh+17}" font-size="12" text-anchor="end">${esc(it.n)}</text><rect x="${L}" y="${i*rh+5}" width="${Math.max(x(it.v)-L,1)}" height="16" fill="${it.c||'#2f4a57'}"/><text x="${x(it.v)+5}" y="${i*rh+17}" font-size="12">${it.t??qn(it.v)}</text>`).join('')}</svg>`}
+function filtBar(){const E=evs(),u=a=>[...new Set(a.filter(Boolean))].sort(),
+ fms=u([...DB.prod.map(p=>mo(p.d)),...E.map(e=>mo(e.fab))]).reverse(),dms=u(E.map(e=>mo(e.det))).reverse(),
+ sel=(k,l,a,fmt)=>`<label>${l} <select data-s="${k}"><option value="">Tous</option>${a.map(x=>`<option value="${esc(x)}"${String(S[k])===x?' selected':''}>${esc(fmt?fmt(x):x)}</option>`).join('')}</select></label>`;
+ return`<div class="bar">${sel('fm','Mois de fabrication',fms,mLab)}${sel('dm','Mois de détection',dms,mLab)}${sel('ff','Famille de défaut',u([...FAMS,...E.map(e=>e.fam)]))}${sel('fr','Référence',u([...E.map(e=>e.ref),...DB.prod.map(p=>p.ref)]))}${sel('fl','Ligne / secteur',u([...E.map(e=>e.line),...DB.prod.map(p=>p.line)]))}<button data-a="fclr">Effacer les filtres</button></div>`}
+const labs=a=>a.map(m=>mLab(m));
+// Séries mensuelles alignées sur les mêmes mois (24 derniers)
+function monthSeries(f){const FM=fabMonths({...f,fm:''}),DM=detMonths({...f,dm:'',fm:''}),ms=[...new Set([...FM.map(x=>x.m),...DM.map(x=>x.m)])].sort().slice(-24),a=m=>FM.find(x=>x.m===m),b=m=>DM.find(x=>x.m===m);
+ return{ms,det:ms.map(m=>b(m)?.qty??0),fab:ms.map(m=>a(m)?.st==='En production'?null:(a(m)?.qty??0)),cons:ms.map(m=>a(m)?.cons??null),prov:ms.map(m=>a(m)&&a(m).cons==null&&a(m).st!=='En production'?a(m).prov:null),ind:ms.map(m=>b(m)?.ind??null),FM,DM}}
+function rebKpis(kpi){if(NOREB)return'';const f={...FL(),fm:'',dm:''},cm=today().slice(0,7),E=evF({...f},['fm','dm']),det=E.filter(e=>mo(e.det)===cm).reduce((s,e)=>s+(e.qty||0),0),FM=fabMonths({...f,fm:''}).filter(x=>x.cons!=null).at(-1);
+ if(!DB.rbt.length)return kpi('Rebuts détectés ce mois','–','Aucun rebut saisi')+kpi('Taux de rebut — dernier mois consolidé','–','');
+ return kpi('Rebuts détectés en '+mLab(cm),qn(det),'pièces, quel que soit le mois de fabrication')+kpi('Taux de rebut — dernier mois consolidé',FM?q1(FM.cons):'–',FM?'fabrication '+mLab(FM.m)+' (consolidé)':'aucun mois consolidé')}
+// Réponses aux deux questions : détectés ce mois-ci / mois de fabrication responsables
+function q12(){const f=FL(),E0=evF({...f,dm:'',fm:''},['dm','fm']),cm=S.dm||today().slice(0,7);let m=cm,E=E0.filter(e=>mo(e.det)===m);
+ if(!E.length&&!S.dm){const l=E0.filter(e=>e.det).map(e=>mo(e.det)).sort().pop();if(l){m=l;E=E0.filter(e=>mo(e.det)===m)}}
+ const tot=E.reduce((s,e)=>s+(e.qty||0),0),by={},fam={};E.forEach(e=>{const k=e.fab?mo(e.fab):'';by[k]=(by[k]||0)+(e.qty||0);const g=e.fam||'(non classé)';fam[g]=(fam[g]||0)+(e.qty||0)});
+ const P=prodM(f);
+ return`<div class="g" style="grid-template-columns:1fr 1fr"><div><h3>1. Rebuts détectés en ${mLab(m)} (${qn(tot)} pièces)</h3>${tot?table(['Famille','Quantité'],Object.entries(fam).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[esc(k),qn(v)])):'<p class="mute">Aucun rebut détecté ce mois.</p>'}<p class="small mute">Ratio indicatif détecté / produit du mois : ${P[m]?q1(100*tot/P[m]):'–'} — ne pas lire comme taux de rebut de production.</p></div>
+ <div><h3>2. Mois de fabrication responsables</h3>${tot?table(['Mois de fabrication','Quantité','Part'],Object.entries(by).sort((a,b)=>a[0]===''?1:b[0]===''?-1:b[0].localeCompare(a[0])).map(([k,v])=>[k?mLab(k):'<span class="warn">Date de fabrication inconnue</span>',qn(v),q1(100*v/tot)])):'<p class="mute">–</p>'}</div></div>`}
+function delayBlock(f){const d=delays(f);if(!d)return'<p class="mute">Aucun rebut avec dates de fabrication et de détection renseignées (les rebuts repris de l’ancienne saisie n’ont pas de délai).</p>';
+ return`<div class="kp"><div>Délai moyen<b>${qn(d.mean)} j</b></div><div>Délai médian<b>${qn(d.med)} j</b></div><div>Délai maximum<b>${qn(d.max)} j</b></div><div>Rebuts avec délai<b>${qn(d.T)}</b>${d.n} saisies</div></div>`+hbars(['< 7 jours','7 à 30 jours','31 à 60 jours','> 60 jours'].map((n,i)=>({n,v:d.b[i],t:qn(d.b[i])+' ('+q1(100*d.b[i]/d.T)+')'})),{L:120})}
+// ----- Section du tableau de bord -----
+function rebDash(){if(NOREB)return'';if(!DB.rbt.length)return sec('Rebuts — vision par mois de fabrication',`<p class="note">Aucun rebut saisi. Utilisez l’onglet ${go('Rebuts (chronologie)','Rebuts (chronologie)')} (saisie ou collage Excel/CSV).</p>`);
+ const f=FL(),ms=monthSeries(f),an=anomalies().length;
+ return sec('Rebuts — détectés ce mois-ci et mois de fabrication responsables',filtBar()+q12()+'<h3>Comparaison : rebuts par mois de détection / par mois de fabrication</h3>'+mchart([{v:ms.det,c:'#c89b52',name:'Par mois de détection'},{v:ms.fab,c:'#2f4a57',name:'Par mois de fabrication'}],[],labs(ms.ms))
+  +'<h3>Taux de rebut de production par mois de fabrication (%)</h3>'+mchart([{v:ms.cons,c:'#2e6b47',name:'Taux consolidé'},{v:ms.prov,c:'#c4700a',name:'Taux provisoire',dash:'4 3'}],[],labs(ms.ms))
+  +'<h3>Délai de détection</h3>'+delayBlock(f)+`<p>${go('Rebuts (chronologie)','Détail, tableau de décalage, saisie et anomalies')}${an?` — <span class="warn">${an} anomalie(s) de données</span>`:''}</p>`)}
+// ----- Onglet -----
+V['Rebuts (chronologie)']=()=>{const f=FL(),ms=monthSeries(f),FM=fabMonths(f),DM=detMonths(f),sel=evF(f),tot=sel.reduce((s,e)=>s+(e.qty||0),0),unk=evF(f,['fm']).filter(e=>!e.fab).reduce((s,e)=>s+(e.qty||0),0),AN=anomalies(),legacy=evs().filter(e=>e.src==='ancien').length;
+ const dl=delays(f),cons=FM.filter(x=>x.cons!=null).at(-1),prodNote=(S.fr||S.fl)?'<p class="note">Filtre référence / ligne actif : la production n’est comptée que pour les lignes de production portant cette référence / ligne.</p>':'';
+ const kp=(t,v,s)=>`<div>${t}<b>${v}</b>${s||''}</div>`;
+ const head=filtBar()+prodNote+`<div class="kp">${kp('Rebuts (sélection)',qn(tot),'pièces')}${kp('Date de fabrication inconnue',`<span class="${unk?'warn':''}">${qn(unk)}</span>`,'non affectés à un mois')}${kp('Dernier mois consolidé',cons?q1(cons.cons):'–',cons?'fabrication '+mLab(cons.m):'')}${kp('Délai moyen / médian',dl?qn(dl.mean)+' / '+qn(dl.med)+' j':'–',dl?'max '+qn(dl.max)+' j':'')}${kp('Anomalies de données',`<span class="${AN.length?'warn':'ok'}">${AN.length}</span>`,'voir plus bas')}</div>`;
+ const A=sec('A. Par mois de DÉTECTION — charge de détection',table(['Mois de détection','Quantité détectée','Production du mois','Ratio indicatif (pas un taux de production)'],DM.slice(-24).reverse().map(x=>[mLab(x.m),qn(x.qty),qn(x.prod),`<span class="mute">${q1(x.ind)}</span>`]))+(evF(f,['dm','fm']).some(e=>!e.det)?`<p class="small warn">${qn(evF(f,['dm','fm']).filter(e=>!e.det).reduce((s,e)=>s+(e.qty||0),0))} pièces sans date de détection : absentes de cette analyse.</p>`:'')+'<p class="small mute">Le ratio rapporte les pièces détectées au cours du mois à la production du même mois : indicatif uniquement.</p>');
+ const B=sec('B. Par mois de FABRICATION — taux de rebut de production (référence)',table(['Mois de fabrication','Production','Rebuts imputés','Taux de rebut','Statut'],FM.slice(-24).reverse().map(x=>[mLab(x.m),qn(x.prod),qn(x.qty),`<b>${q1(x.prov)}</b>`,stTag(x.st)]))+(unk?`<p class="small warn">+ ${qn(unk)} pièces « Date de fabrication inconnue » (hors de ce tableau).</p>`:''));
+ const D=sec('Tableau de suivi du décalage temporel',`<p class="small mute">Un mois reste <b>provisoire</b> pendant ${DB.cfg.consol} jours après sa fin (paramètre dans l’onglet Limites). Estimation des rebuts en attente : d’après la répartition observée des délais de détection (≥ 30 pièces avec délai).</p>`+table(['Mois de fabrication','Quantité produite','Rebutée détectée','Rebutée en attente (estimée)','Taux provisoire','Taux consolidé','Taux final estimé','Dernière mise à jour','Statut'],FM.slice(-24).reverse().map(x=>[mLab(x.m),qn(x.prod),qn(x.qty),x.pend==null?'–':qn(x.pend),q1(x.prov),x.cons==null?'<span class="mute">–</span>':`<b>${q1(x.cons)}</b>`,`<span class="mute">${q1(x.fin)}</span>`,x.upd?fd(x.upd):'–',stTag(x.st)])));
+ const defs={};sel.forEach(e=>{const k=(e.fam||'(non classé)')+(e.nat?' › '+e.nat:'');defs[k]=(defs[k]||0)+(e.qty||0)});
+ const top=Object.entries(defs).sort((a,b)=>b[1]-a[1]).slice(0,12),fams=[...new Set(sel.map(e=>e.fam||'(non classé)'))],topF=fams.map(g=>[g,sel.filter(e=>(e.fam||'(non classé)')===g).reduce((s,e)=>s+e.qty,0)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+ const G=sec('Graphiques',`<h3>Évolution mensuelle — par mois de détection (pièces)</h3>`+mchart([{v:ms.det,c:'#c89b52'}],[],labs(ms.ms))+`<h3>Évolution mensuelle — par mois de fabrication (pièces)</h3>`+mchart([{v:ms.fab,c:'#2f4a57'}],[],labs(ms.ms))+`<h3>Comparaison des deux courbes</h3>`+mchart([{v:ms.det,c:'#c89b52',name:'Par mois de détection'},{v:ms.fab,c:'#2f4a57',name:'Par mois de fabrication'}],[],labs(ms.ms))+`<h3>Évolution du taux de rebut (%) : consolidé / provisoire / ratio de détection indicatif</h3>`+mchart([{v:ms.cons,c:'#2e6b47',name:'Taux consolidé',w:2},{v:ms.prov,c:'#c4700a',name:'Taux provisoire',dash:'4 3'},{v:ms.ind,c:'#99a3a7',name:'Ratio détection (indicatif)',dash:'2 3',nodots:1}],[],labs(ms.ms))
+  +`<h3>Répartition des délais de détection</h3>`+delayBlock(f)
+  +`<h3>Classement des défauts${S.fm?' — fabrication '+mLab(S.fm):' — tous mois de fabrication'}</h3>`+hbars(top.map(([n,v])=>({n,v}))))
+  +sec('Défauts par mois de fabrication (12 derniers mois, pièces)',topF.length?table(['Mois de fabrication',...topF.map(esc),'Total'],FM.slice(-12).reverse().map(x=>{const E=sel.filter(e=>mo(e.fab)===x.m);return[mLab(x.m),...topF.map(g=>{const v=E.filter(e=>(e.fam||'(non classé)')===g).reduce((s,e)=>s+e.qty,0);return v?qn(v):'<span class="mute">·</span>'}),`<b>${qn(x.qty)}</b>`]})):'<p class="mute">–</p>');
+ const dtl=`<datalist id="dfam">${FAMS.map(x=>`<option>${x}</option>`).join('')}</datalist>`;
+ const Ein=sec('Déclarer un rebut',dtl+`<div class="bar"><input id="e_ref" placeholder="Référence pièce"><input id="e_qty" placeholder="Quantité rebutée" style="width:130px"><input id="e_fam" list="dfam" placeholder="Famille de défaut"><input id="e_nat" placeholder="Nature du défaut"><label>Fabrication <input type="date" id="e_fab"></label><label>Détection <input type="date" id="e_det"></label><label>Déclaration <input type="date" id="e_dec" value="${today()}"></label></div><div class="bar"><input id="e_line" placeholder="Ligne / secteur"><input id="e_team" placeholder="Équipe / poste"><input id="e_orig" placeholder="Origine du défaut"><input id="e_com" placeholder="Commentaire" style="min-width:260px"><button class="pri" data-a="ev-add">Enregistrer le rebut</button></div><p class="small mute">Sans date de fabrication, le rebut va dans « Date de fabrication inconnue » (jamais rattaché au mois de détection) et apparaît dans les anomalies.</p>`
+  +`<h3>Importer depuis Excel / CSV</h3><p class="small mute">Colonnes dans cet ordre (séparées par tabulation ou « ; ») : <b>Identifiant · Référence · Quantité · Famille · Nature · Date fabrication · Date détection · Date déclaration · Ligne · Équipe · Origine · Commentaire</b>. Identifiant vide = nouveau rebut ; identifiant existant = mise à jour tracée ; saisie identique à une existante = ignorée (pas de double comptage).</p><textarea id="pasteE" style="height:80px"></textarea><button data-a="ev-imp">Importer les rebuts</button> <button data-a="ev-csv">Exporter les rebuts en CSV</button> <span id="msgE"></span>`);
+ const Pin=sec('Production par date de fabrication (base du taux de rebut)',`<div class="bar"><label>Date <input type="date" id="p_d"></label><input id="p_q" placeholder="Quantité produite" style="width:150px"><input id="p_ref" placeholder="Référence (facultatif)"><input id="p_line" placeholder="Ligne (facultatif)"><button class="pri" data-a="pr-add">Enregistrer</button></div><p class="small mute">Collage Excel / CSV : <b>Date · Quantité · Référence · Ligne</b> (même date + référence + ligne = remplace, avec trace).</p><textarea id="pasteP" style="height:60px"></textarea><button data-a="pr-imp">Importer la production</button> <span id="msgP"></span>`
+  +(DB.prod.length?`<h3>20 dernières lignes</h3>`+table(['Date','Quantité','Référence','Ligne','Commentaire'],DB.prod.map((p,i)=>[i,p]).sort((a,b)=>b[1].d.localeCompare(a[1].d)).slice(0,20).map(([i,p])=>[fd(p.d),`<input data-pr="${i}" data-k="q" value="${esc(p.q)}">`,esc(p.ref),esc(p.line),esc(p.com)])):''));
+ const col=['ref','qty','fam','nat','fab','det','dec','line','team','orig','com'],lst=sel.slice().sort((a,b)=>(b.ts||'').localeCompare(a.ts||'')).slice(0,40);
+ const Lst=sec(`Rebuts saisis (${sel.length}${sel.length>40?', 40 plus récents':''})`,lst.length?table(['Id','Réf.','Qté','Famille','Nature','Fabrication','Détection','Déclaration','Ligne','Équipe','Origine','Commentaire',''],lst.map(e=>[`<span class="small">${e.id}</span>${e.src==='ancien'?'<br><span class="st">ancien</span>':''}`,...col.map(k=>`<input data-ev="${e.id}" data-k="${k}" ${['fab','det','dec'].includes(k)?'type="date" style="min-width:128px" ':''}value="${esc(e[k])}">`),`<button class="sm" data-a="ev-cancel" data-id="${e.id}">Annuler</button>`])):'<p class="mute">Aucun rebut pour cette sélection.</p>');
+ const AnT=sec(`Anomalies de données (${AN.length})`,(legacy?`<p class="note">${legacy} rebut(s) repris de l’ancienne saisie : date de détection non distinguée de la fabrication (supposée identique), exclus des statistiques de délai. Corrigez-les dans la liste ci-dessus si vous retrouvez les vraies dates.</p>`:'')+(AN.length?table(['Anomalie','Rebut','Explication','Correction manuelle'],AN.slice(0,100).map(a=>{const e=DB.rbt.find(x=>x.id===a.id);return[`<span class="warn">${a.type}</span>`,a.id,a.msg,e?`<div class="bar" style="margin:0"><label class="small">Fab. <input type="date" data-ev="${e.id}" data-k="fab" value="${esc(e.fab)}"></label><label class="small">Détect. <input type="date" data-ev="${e.id}" data-k="det" value="${esc(e.det)}"></label>${a.type==='Doublon probable'?`<button class="sm" data-a="ev-cancel" data-id="${e.id}">Annuler ce doublon</button>`:''}</div>`:'–']})):'<p class="ok">Aucune anomalie.</p>'));
+ const H=sec('Historique de consolidation (jamais écrasé)',`<p class="small mute">Chaque déclaration, modification, annulation ou import ajoute une ligne horodatée pour les mois de fabrication concernés.</p>`+(DB.hist.length?table(['Horodatage','Mois de fabrication','Production','Rebuts imputés','Taux','Motif'],DB.hist.filter(h=>!S.fm||h.m===S.fm).slice().reverse().slice(0,60).map(h=>[new Date(h.ts).toLocaleString('fr'),mLab(h.m),qn(h.prod),qn(h.qty),q1(h.rate),esc(h.why)])):'<p class="mute">Aucun historique pour le moment.</p>')+`<h3>Journal des modifications</h3>`+(DB.audit.length?table(['Horodatage','Objet','Action','Détail'],DB.audit.slice().reverse().slice(0,60).map(a=>[new Date(a.ts).toLocaleString('fr'),esc(a.id),a.act,Object.entries(a.ch||{}).map(([k,v])=>`${k} : ${esc(v[0]||'∅')} → ${esc(v[1]??'∅')}`).join('<br>')])):'<p class="mute">–</p>'));
+ return head+q12().replace(/^/,'<section><h2>Les deux questions</h2>')+'</section>'+B+A+D+G+Ein+Pin+Lst+AnT+H};
+// ----- Actions -----
+const splitL=t=>t.split('\n').filter(l=>l.trim()).map(l=>l.split(l.includes('\t')?'\t':';').map(x=>x.trim()));
+const prevClick=document.onclick,prevChange=document.onchange;
+document.onclick=e=>{const b=e.target.closest('button'),a=b?.dataset.a;
+ if(a==='fclr'){Object.assign(S,{fm:'',dm:'',ff:'',fr:'',fl:''});return draw()}
+ if(a==='ev-add'){const v=k=>$('#e_'+k).value.trim();if(!(num(v('qty'))>0))return alert('Indiquez une quantité rebutée supérieure à 0.');if(!v('fam'))return alert('Indiquez la famille de défaut.');
+  const e=addEv({ref:v('ref'),qty:num(v('qty')),fam:v('fam'),nat:v('nat'),fab:v('fab'),det:v('det'),dec:v('dec'),line:v('line'),team:v('team'),orig:v('orig'),com:v('com')});commit('Déclaration '+e.id,[mo(e.fab)]);return draw()}
+ if(a==='ev-cancel'){if(confirm('Annuler ce rebut ? Il restera visible dans le journal de traçabilité.')){cancelEv(b.dataset.id);draw()}return}
+ if(a==='ev-imp'){let ok=0,upd=0,dup=0,ko=0,dt=0;const ms=[];preSnap([]);
+  splitL($('#pasteE').value).forEach(c=>{if(/famille|identifiant/i.test(c[3]||c[0])&&!(num(c[2])>0))return;const qty=num(c[2]);if(!(qty>0)){ko++;return}
+   const pd=i=>{const s=(c[i]||'').trim();if(!s)return'';const d=date(s);if(!d)dt++;return d||''},o={id:c[0]||'',ref:c[1]||'',qty,fam:c[3]||'',nat:c[4]||'',fab:pd(5),det:pd(6),dec:pd(7),line:c[8]||'',team:c[9]||'',orig:c[10]||'',com:c[11]||''},ex=o.id&&DB.rbt.find(x=>x.id===o.id);
+   if(ex){ms.push(mo(ex.fab),mo(o.fab));preSnap([mo(ex.fab)]);['ref','qty','fam','nat','fab','det','dec','line','team','orig','com'].forEach(k=>{if(o[k]!==ex[k]&&!(ex[k]==null&&o[k]==='')){DB.audit.push({ts:nowIso(),id:ex.id,act:'modification (import)',ch:{[k]:[ex[k],o[k]]}});ex[k]=o[k];ex.upd=nowIso()}});upd++;return}
+   const sg=x=>[x.ref,x.fam,x.nat,x.fab,x.det,x.dec||today(),x.line,x.team,x.qty].join('|');if(!o.id&&evs().some(x=>x.src!=='ancien'&&sg(x)===sg(o))){dup++;return}
+   addEv(o,'Import');ms.push(mo(o.fab));ok++});
+  commit(`Import (${ok} ajoutés, ${upd} mis à jour)`,ms);draw();$('#msgE').textContent=`${ok} ajouté(s), ${upd} mis à jour, ${dup} doublon(s) ignoré(s), ${ko} ligne(s) refusée(s) (quantité)${dt?`, ${dt} date(s) illisible(s) laissée(s) vide(s)`:''}.`;return}
+ if(a==='ev-csv'){const H=['Identifiant','Référence','Quantité','Famille','Nature','Date fabrication','Date détection','Date déclaration','Ligne','Équipe','Origine','Commentaire','Statut'],q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';dl('rebuts.csv','\ufeff'+[H.join(';')].concat(DB.rbt.map(e=>[e.id,e.ref,e.qty,e.fam,e.nat,e.fab,e.det,e.dec,e.line,e.team,e.orig,e.com,e.del?'annulé':'actif'].map(q).join(';'))).join('\n'));return}
+ if(a==='pr-add'){const d=$('#p_d').value,qy=num($('#p_q').value);if(!d||!(qy>0))return alert('Indiquez la date et une quantité > 0.');preSnap([mo(d)]);putProd({d,q:qy,ref:$('#p_ref').value.trim(),line:$('#p_line').value.trim(),com:''});commit('Production '+d,[mo(d)]);return draw()}
+ if(a==='pr-imp'){let ok=0,ko=0;const ms=[];splitL($('#pasteP').value).forEach(c=>{const d=date(c[0]||''),qy=num(c[1]);if(!d||!(qy>0)){ko++;return}if(putProd({d,q:qy,ref:c[2]||'',line:c[3]||'',com:''}))ok++;ms.push(mo(d))});commit(`Import production (${ok} ligne(s))`,ms);draw();$('#msgP').textContent=`${ok} ligne(s) ajoutée(s) ou modifiée(s), ${ko} refusée(s).`;return}
+ prevClick(e)};
+document.onchange=e=>{const t=e.target,d=t.dataset;
+ if(d.ev){editEv(d.ev,d.k,t.value);return draw()}
+ if(d.pr){const p=DB.prod[d.pr],v=num(t.value);if(p&&v>0&&v!==p.q){preSnap([mo(p.d)]);DB.audit.push({ts:nowIso(),id:'PROD '+p.d,act:'modification',ch:{qty:[p.q,v]}});p.q=v;commit('Production '+p.d+' modifiée',[mo(p.d)])}return draw()}
+ prevChange(e)};
+
+// ===== v5 : limites métier proposées, jours SPC manquants, rapport détaillé, aide N3 =====
+(()=>{
+Object.assign(S,{mp:60,mi:0,rn:120,ri:0});
+const WD=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],wd=d=>new Date(d+'T12:00Z').getUTCDay(),GN=()=>DB.gapNote??={};
+const dname=d=>DEF.find(x=>x[0]===d)?.[1]||d;
+const stc=(t,c)=>`<span class="st ${c}">${t}</span>`;
+
+// ---------------------------------------------------------------- A. Limites métier proposées
+const byWeek=c=>M('bw'+c,()=>{const m={};raw(c).forEach(o=>{(m[monday(o.d)]??=[]).push(o.v)});return m});
+const rnd=(v,r)=>{const s=Math.pow(10,Math.floor(Math.log10(r||1))-1);return +(Math.round(v/s)*s).toFixed(6)};
+// Semaines de fabrication consolidées les plus basses en rebut (<= Q1) → mesures "correctes" (hors aberrants) → P5 / médiane / P95
+function propLim(c,d,lag){return M(`pl${c}${d}${lag}`,()=>{
+ const W=weekly(),bw=byWeek(c),R={c};
+ const rows=W.map(w=>{const k=addDays(w.k,-7*lag);let v;if(CH[c].s==='g'){const x=sandAt(c,k);v=x==null?[]:[x]}else v=bw[k]||[];return{w,v,r:w['p'+d]}}).filter(o=>o.v.length);
+ R.nw=rows.length;if(rows.length<12)return{...R,why:`${rows.length} semaine(s) consolidée(s) avec relevés (minimum 12). Saisissez production et rebuts par date de fabrication.`};
+ const rs=rows.map(o=>o.r).sort((a,b)=>a-b),q1=q(rs,.25),q3=q(rs,.75),good=rows.filter(o=>o.r<=q1),bad=rows.filter(o=>o.r>=q3&&o.r>q1);
+ const gv=clean(good.flatMap(o=>o.v));
+ if(good.length<4||gv.length<20)return{...R,why:`Pas assez de mesures dans les semaines à faible rebut (${gv.length} mesure(s), ${good.length} semaine(s) ; minimum 20 et 4).`};
+ const s=[...gv].sort((a,b)=>a-b),p5=q(s,.05),p95=q(s,.95),span=p95-p5;
+ if(!(span>0))return{...R,why:'Valeurs constantes : aucune plage exploitable.'};
+ const ti=rnd(p5,span),ts=rnd(p95,span),obj=rnd(q(s,.5),span);
+ const inb=[],out=[];rows.forEach(o=>{const m=mean(o.v);(m>=ti&&m<=ts?inb:out).push(o)});
+ const rt=a=>{const p=a.reduce((x,o)=>x+o.w.prod,0);return p?a.reduce((x,o)=>x+o.w[d],0)/p:null};
+ const rIn=rt(inb),rOut=rt(out),ratio=rIn!=null&&rOut!=null?(rIn>0?rOut/rIn:(rOut>0?Infinity:null)):null;
+ const conf=ratio!=null&&ratio>=1.5&&inb.length>=8&&out.length>=8?'forte':ratio!=null&&ratio>=1.2&&inb.length>=6&&out.length>=6?'moyenne':'faible';
+ const bs=bad.flatMap(o=>o.v).sort((a,b)=>a-b),o=capab(c),sw=o?.sw;
+ return{...R,ti,ts,obj,span,q1:q(s,.25),q3:q(s,.75),med:q(s,.5),badMed:bs.length?q(bs,.5):null,ng:good.length,nm:gv.length,nb:bad.length,nIn:inb.length,nOut:out.length,rIn,rOut,ratio,conf,r1:q1,
+  cp:sw?(ts-ti)/(6*sw):null,cpkAt:sw?Math.min(ts-obj,obj-ti)/(3*sw):null,cpkNow:sw&&o.m!=null?Math.min(ts-o.m,o.m-ti)/(3*sw):null,sw}})}
+const diffLim=(P,L)=>L.ti==null||L.ts==null||Math.abs(P.ti-L.ti)>.05*(P.ts-P.ti)||Math.abs(P.ts-L.ts)>.05*(P.ts-P.ti);
+const confChip=P=>P.conf==='forte'?stc('forte','done'):P.conf==='moyenne'?stc('moyenne','prog'):stc('faible','');
+function propTable(ids){const d=S.df,lag=+S.lag;
+ const rows=ids.map(c=>{const P=propLim(c,d,lag),L=DB.lim[c]||{},cur=L.ti!=null&&L.ts!=null?`${f(L.ti)} – ${f(L.ts)}<br><span class="small mute">obj. ${f(L.obj)}</span>`:'<span class="mute">non définies</span>';
+  if(P.why)return[`<b>${CH[c].n}</b>`,cur,`<span class="small mute">${esc(P.why)}</span>`,'','','',''];
+  const ev=`Rebut ${pc(P.rIn)} dans la plage (${P.nIn} sem.)<br>${pc(P.rOut)} hors plage (${P.nOut} sem.)<br><b>${P.ratio==null?'–':isFinite(P.ratio)?'× '+f(P.ratio):'∞'}</b>`;
+  const ok=P.conf!=='faible',ch=L.ti!=null&&L.ts!=null&&!diffLim(P,L);
+  return[`<b>${CH[c].n}</b>`,cur,`<b>${f(P.ti)} – ${f(P.ts)}</b><br><span class="small">cible ${f(P.obj)}</span>`,`${f(P.q1)} – ${f(P.q3)}<br><span class="small mute">${P.nm} mesures · ${P.ng} sem. · sem. à rebut élevé : médiane ${f(P.badMed)}</span>`,ev+'<br>'+confChip(P),P.cp==null?'–':`Cp ${f(P.cp)}<br><span class="${P.cpkAt>=DB.cfg.cpk?'ok':'bad'}">Cpk ${f(P.cpkAt)} (à la cible)</span><br><span class="small mute">à la moyenne actuelle : ${f(P.cpkNow)}</span>`,
+   !ok?'<span class="small mute">Pas de lien net avec le rebut : ne pas modifier</span>':ch?'<span class="ok small">Limites déjà alignées</span>':`<button class="sm pri" data-a="plim" data-c="${c}">Appliquer</button>`]});
+ return table(['Caractéristique','Limites actuelles (TI – TS)','Limites proposées','Zone « bonne » Q1 – Q3','Preuve rebut ('+dname(d)+')','Capabilité','Mise à jour'],rows)}
+function propSection(){const ids=IDS.filter(c=>gof(c)!=='i'),idi=IDS.filter(c=>gof(c)==='i'&&CH[c].s==='r');
+ const nap=ids.filter(c=>{const P=propLim(c,S.df,+S.lag);return P.conf&&P.conf!=='faible'&&diffLim(P,DB.lim[c]||{})}).length;
+ return sec(`Limites métier proposées d’après les rebuts les plus bas — ${dname(S.df)}, décalage ${S.lag} sem.`,
+ `<p class="small">Méthode : parmi les semaines de fabrication <b>consolidées</b>, on retient celles dont le taux de rebut est dans le <b>quart le plus bas</b> (≤ Q1). Leurs mesures individuelles, <b>aberrants écartés</b>, donnent la plage « correcte » : <b>TI = percentile 5, TS = percentile 95, cible = médiane</b>. La proposition n’est recommandée que si le rebut est réellement plus bas quand la moyenne hebdomadaire est dans cette plage (confiance <b>forte</b> : rebut ≥ 1,5 fois plus élevé hors plage, ≥ 8 semaines de chaque côté ; <b>moyenne</b> : ≥ 1,2 fois, ≥ 6 semaines). Les limites ne sont jamais modifiées sans votre clic ; chaque mise à jour est inscrite au journal.</p>`
+ +`<div class="bar"><button class="pri" data-a="plimall"${nap?'':' disabled'}>Appliquer toutes les propositions fiables (${nap})</button><span class="small mute">Défaut et décalage : réglés dans la barre en haut de l’onglet.</span></div>`
+ +propTable(ids)+`<details><summary>Suivis indicatifs (${idi.length})</summary>${propTable(idi)}</details>`
+ +`<p class="note">Après application : revoyez les limites de contrôle (UCL / LCL) avec « Appliquer la moyenne cible » ou « Recalculer » plus haut, puis laissez le suivi tourner 4 à 8 semaines avant de rejuger. Une limite métier plus étroite que la variabilité naturelle (Cpk à la cible < ${f(DB.cfg.cpk)}) impose d’abord de réduire σ.</p>`)}
+function applyProp(c,P){const L=DB.lim[c],o={ti:L.ti,ts:L.ts,obj:L.obj};L.ti=P.ti;L.ts=P.ts;L.obj=P.obj;if(CH[c].g==='p')L.cap=1;L.majM=last();
+ DB.audit.push({ts:nowIso(),id:'LIM '+CH[c].n,act:'mise à jour des limites métier',ch:{ti:[o.ti??'',P.ti],ts:[o.ts??'',P.ts],obj:[o.obj??'',P.obj]}})}
+
+// ---------------------------------------------------------------- B. Jours avec valeurs SPC manquantes
+const gcs=incl=>IDS.filter(c=>gof(c)!=='i'||(incl&&CH[c].s==='r'));
+const dayCnt=c=>M('dc'+c,()=>{const m={},seen=new Set();raw(c).forEach(o=>{if(seen.has(o.r))return;seen.add(o.r);m[o.d]=(m[o.d]||0)+1});return m});
+function gapData(nd,incl){return M(`gp${nd}${incl}`,()=>{
+ const end=last(),beg=addDays(end,-(nd-1)),hb=addDays(end,-179),cs=gcs(incl),any={},ch={};
+ cs.forEach(c=>{const m=dayCnt(c);for(const d in m)if(d>=hb&&d<=end)any[d]=1});
+ let wk=0,wkd=0;for(let d=hb;d<=end;d=addDays(d,1)){const w=wd(d);if(w>0&&w<6){wk++;if(any[d])wkd++}}
+ const rate=wk?wkd/wk:0,na=Object.keys(any).length;
+ cs.forEach(c=>{const m=dayCnt(c),ds=Object.keys(m).filter(d=>d>=hb&&d<=end),nz=ds.map(d=>m[d]).sort((a,b)=>a-b);ch[c]={typ:nz.length?q(nz,.5):0,freq:na?ds.length/na:0}});
+ const days=[];
+ for(let d=beg;d<=end;d=addDays(d,1)){const w=wd(d),note=GN()[d]||{},closed=!!note.closed,has=!!any[d],exp=!closed&&(has||(w>0&&w<6&&rate>=.4)),cells={};let nm=0,nl=0;const miss=[],low=[];
+  cs.forEach(c=>{const n=dayCnt(c)[d]||0,q0=+(DB.lim[c]?.fq)||0;let s='na';
+   if(exp&&q0>0){if(n===0){s='miss';nm++;miss.push(c)}else if(n<q0){s='low';nl++;low.push(c)}else s='ok'}else if(n>0)s='ok';
+   cells[c]=s});
+  days.push({d,w,exp,closed,has,cells,nm,nl,miss,low,note})}
+ const stale=[];cs.forEach(c=>{const k=ch[c];if(k.freq>=.7||k.freq<.05||(+DB.lim[c]?.fq||0)>0)return;const ds=Object.keys(dayCnt(c)).filter(d=>d>=hb&&d<=end).sort(),gp=ds.slice(1).map((d,i)=>dBetween(ds[i],d)).sort((x,y)=>x-y);if(!gp.length)return;const md=q(gp,.5),since=dBetween(ds.at(-1),end);if(since>Math.max(4,2.5*md))stale.push({c,since,last:ds.at(-1),md})});
+ return{days,cs,rate,end,stale}})}
+function gapMap(G){const n=G.days.length,L=190,W=960,cw=Math.max(3,Math.min(18,(W-L-10)/n)),rh=16,H=G.cs.length*rh+54,col={ok:'#cfe3d6',miss:'#b3261e',low:'#e0a030',na:'#eceeed'},lb={ok:'relevé(s) présent(s)',miss:'MANQUANT',low:'moins que le minimum',na:'non attendu'};let g='';
+ G.cs.forEach((c,i)=>{g+=`<text x="${L-6}" y="${28+i*rh+11}" font-size="11" text-anchor="end" fill="#2f4a57">${esc(CH[c].n)}</text>`;
+  G.days.forEach((D,j)=>{g+=`<rect x="${L+j*cw}" y="${28+i*rh}" width="${cw-1}" height="${rh-1}" fill="${col[D.cells[c]]}"><title>${fd(D.d)} — ${esc(CH[c].n)} : ${lb[D.cells[c]]} (${dayCnt(c)[D.d]||0} relevé(s), minimum ${DB.lim[c].fq||0})</title></rect>`})});
+ const st=Math.max(1,Math.ceil(n/14));G.days.forEach((D,j)=>{if(j%st===0)g+=`<text x="${L+j*cw}" y="20" font-size="10" fill="#667177">${fd(D.d).slice(0,5)}</text>`;if(D.w===1&&j)g+=`<line x1="${L+j*cw-.5}" x2="${L+j*cw-.5}" y1="24" y2="${28+G.cs.length*rh}" stroke="#fff" stroke-width="1"/>`});
+ [['miss','Valeur manquante'],['low','Incomplet (sous le minimum du jour)'],['ok','Relevé présent'],['na','Non attendu / jour non travaillé']].forEach(([k,t],i)=>{g+=`<rect x="${L+i*190}" y="${H-18}" width="11" height="11" fill="${col[k]}"/><text x="${L+i*190+16}" y="${H-8}" font-size="11" fill="#2f4a57">${t}</text>`});
+ return`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
+function gapSection(rep){const nd=+S.mp,incl=rep?+S.ri:+S.mi,G=gapData(nd,incl),exp=G.days.filter(x=>x.exp),inc=exp.filter(x=>x.nm||x.nl),none=exp.filter(x=>!x.has),comp=exp.length?100*(exp.length-inc.length)/exp.length:null,late=dBetween(G.end,today());
+ const bar=`<div class="bar">Période <select data-s="mp">${optv([[30,'30 jours'],[60,'60 jours'],[90,'90 jours'],[180,'180 jours']],S.mp)}</select>${rep?'':` <select data-s="mi">${optv([[0,'Pilotage + moule HWS'],[1,'+ suivis indicatifs']],S.mi)}</select>`}</div>`;
+ const kp=(t,v,s)=>`<div>${t}<b>${v}</b>${s||''}</div>`;
+ const tb=inc.length?table(['Jour','Statut','Valeurs manquantes','Relevés incomplets','Motif / commentaire','Jour non travaillé'],[...inc].reverse().slice(0,rep?40:80).map(x=>[`${WD[x.w]} ${fd(x.d)}`,x.has?stc('incomplet','prog'):stc('aucun relevé','todo'),x.miss.map(c=>esc(CH[c].n)+(DB.lim[c].fq>1?' (0/'+DB.lim[c].fq+')':'')).join(', ')||'–',x.low.map(c=>esc(CH[c].n)+' ('+(dayCnt(c)[x.d]||0)+'/'+DB.lim[c].fq+')').join(', ')||'–',`<input data-gpn="${x.d}" value="${esc(x.note.why||'')}" placeholder="Motif (panne, arrêt, oubli…)" style="min-width:200px">`,`<input type="checkbox" data-gpc="${x.d}"${x.closed?' checked':''}>`])):'<p class="ok">Aucune valeur manquante sur la période.</p>';
+ return sec(`Jours avec valeurs SPC manquantes — ${nd} derniers jours (jusqu’au ${fd(G.end)})`,bar
+  +(late>2?`<p class="note">Dernier relevé le <b>${fd(G.end)}</b> : aucun relevé depuis <b>${late} jours</b>.</p>`:'')
+  +`<div class="kp">${kp('Jours attendus',exp.length)}${kp('Jours complets',exp.length-inc.length)}${kp('Jours incomplets',inc.length-none.length,'valeur(s) absente(s)')}${kp('Jours sans aucun relevé',none.length)}${kp('Complétude',comp==null?'–':f(comp)+' %')}</div>`
+  +(G.stale.length?`<p class="note"><b>Mesures périodiques en retard</b> (non relevées tous les jours, rythme habituel dépassé) : ${G.stale.map(x=>`${esc(CH[x.c].n)} — dernier relevé le ${fd(x.last)} (${x.since} j, rythme habituel ≈ ${f(x.md)} j)`).join(' ; ')}.</p>`:'')+gapMap(G)+tb+`<p class="small mute">Règle : un jour est « attendu » s’il comporte au moins un relevé, ou si c’est un jour ouvré où des relevés sont habituellement faits (≥ 40 % des jours ouvrés sur 180 jours). Pour chaque caractéristique, le nombre minimal de mesures par jour se règle dans l’onglet Limites (colonne « Mesures mini / jour ») : par défaut 4 pour le sable de circuit à vert, 1 pour le MOULE et 1 pour chaque caractéristique du noyautage Sable 1 et Sable 2 ; 0 = non exigé. « Manquant » = aucune mesure ce jour ; « incomplet » = moins que le minimum. Les mesures périodiques non exigées chaque jour sont signalées si leur rythme habituel est dépassé. Cochez « jour non travaillé » (week-end travaillé, arrêt, congés) pour exclure un jour ; les motifs sont enregistrés avec les données.</p>`)}
+
+// ---------------------------------------------------------------- D. Aide N3
+const CA={
+Compression:{hi:[['Surdosage en argile active','Apport de bentonite par broyée, doseur, argile % en hausse','Réduire l’apport d’argile (5–10 %), suivre l’argile à chaque relevé'],['Sable trop sec ou sur-malaxé','Eau %, AS, temps / énergie de malaxage','Rétablir l’eau cible ; contrôler temps et outils du malaxeur'],['Éprouvette mal compactée','Pilon (3 coups), hauteur et poids d’éprouvette, opérateur','Refaire 2 éprouvettes ; vérifier la machine et le mode opératoire']],
+ lo:[['Manque d’argile active (argile morte, pertes en poussières)','Argile %, perte au feu, rapport sable/métal, apport de sable neuf','Apporter de l’argile neuve ; augmenter sable neuf / régénération'],['Eau hors optimum','Eau %, AS, sonde d’humidité du malaxeur','Corriger l’eau vers la cible ; recaler la sonde'],['Sable chaud, mal refroidi','T° sable, refroidisseur (eau, ventilation, colmatage)','Nettoyer / réparer le refroidisseur ; réduire la cadence si besoin'],['Malaxage insuffisant','Temps de cycle, usure des outils','Allonger le malaxage ; contrôler l’usure']],
+ var:[['Dosages irréguliers (argile, eau, sable neuf)','Régularité des doseurs et des broyées','Étalonner les doseurs ; stabiliser le programme de broyée'],['Variabilité de la mesure','MSA : répétabilité des éprouvettes, opérateur / machine','Standardiser le mode opératoire ; former les opérateurs']]},
+Cisaillement:{hi:[['Surdosage en argile ou sable trop sec','Argile %, eau %, AS','Réduire l’apport d’argile ; rétablir l’eau'],['Éprouvette mal compactée','Poids d’éprouvette, pilon, opérateur','Refaire la mesure ; vérifier la machine']],
+ lo:[['Manque d’argile active','Argile %, perte au feu, apport de sable neuf','Apporter de l’argile neuve ; purger / régénérer'],['Excès d’eau ou sable chaud','Eau %, AS, T° sable','Corriger l’eau ; contrôler le refroidisseur'],['Malaxage insuffisant','Temps de cycle, usure des outils','Allonger le malaxage']],
+ var:[['Irrégularité des dosages ou de la mesure','Doseurs, broyées, MSA des essais','Étalonner ; standardiser les essais']]},
+Argile:{hi:[['Surdosage / doseur déréglé','Doseur bentonite, quantité par broyée, historique','Étalonner le doseur ; réduire l’apport'],['Dérive de la mesure (bleu de méthylène)','Réactif, mode opératoire, comparatif labo','Refaire le dosage ; renouveler le réactif']],
+ lo:[['Sous-dosage ou doseur bouché / vide','Doseur, niveau de silo, quantité par broyée','Débloquer / étalonner ; rattraper la dose'],['Pertes en poussières excessives','Aspiration, dépoussiérage, poussières récupérées','Régler l’aspiration ; réinjecter des fines si possible'],['Argile brûlée (métal chaud, sable/métal faible)','Perte au feu, rapport sable/métal, taux de régénération','Augmenter l’apport de sable neuf et d’argile'],['Dérive de la mesure','Réactif, mode opératoire, comparatif labo','Refaire le dosage']],
+ var:[['Irrégularité de l’apport','Doseurs, broyées successives','Lisser les apports ; programme de broyée stable']]},
+AS:{hi:[['Excès d’eau','Eau %, sonde d’humidité, vanne d’eau','Réduire l’eau ; recaler la sonde'],['Excès d’argile ou de fines','Argile %, % fines, dépoussiérage','Réduire l’argile ; purger les fines']],
+ lo:[['Sable trop sec','Eau %, évaporation (sable chaud)','Remonter l’eau ; contrôler T° sable et refroidisseur'],['Argile insuffisante','Argile %, compression','Rééquilibrer argile / eau']],
+ var:[['Eau et argile irrégulières','Sonde d’humidité, doseurs, retour de sable','Stabiliser l’eau et les apports']]},
+Eau:{hi:[['Sonde d’humidité déréglée','Comparatif étuve / sonde','Recaler la sonde'],['Vanne ou buse d’eau qui fuit ; ajout manuel','Vanne, circuit d’eau','Réparer ; interdire l’ajout manuel non tracé'],['Retour de sable humide (condensation, refroidisseur)','Humidité du retour, refroidisseur','Régler le refroidisseur ; adapter l’eau ajoutée']],
+ lo:[['Évaporation (sable chaud)','T° sable avant / après refroidisseur','Corriger le refroidissement ; compenser en eau'],['Sonde ou buse bouchée, pression d’eau faible','Sonde, buses, pression','Nettoyer / recaler'],['Refroidisseur sur-ventilé','Réglage de ventilation','Réduire la ventilation']],
+ var:[['Régulation d’eau instable','Sonde, boucle de régulation, retour de sable','Réviser la régulation ; stabiliser le retour']]},
+Perméabilité:{hi:[['Manque de fines / sable trop grossier','% fines, AFS, apport de sable neuf','Ajuster la granulométrie du sable neuf ; limiter les pertes de fines'],['Perte de fines (dépoussiérage excessif)','Aspiration','Régler l’aspiration'],['Compactage trop faible','Serrage, AS, poids d’éprouvette','Corriger le serrage']],
+ lo:[['Excès de fines / poussières','% fines, < 20 µm, dépoussiérage','Purger / dépoussiérer ; sable neuf plus grossier'],['Excès d’argile ou d’eau','Argile %, eau %','Réduire l’argile ou l’eau ; risque de soufflures'],['Compactage excessif','Serrage, poids d’éprouvette','Corriger le serrage']],
+ var:[['Granulométrie ou apports irréguliers','Granulométrie, sable neuf, retour','Stabiliser les apports de sable neuf']]},
+'T° sable':{hi:[['Refroidisseur insuffisant ou colmaté','Débit d’eau / d’air, encrassement','Nettoyer, réparer ; réduire la cadence'],['Retour de sable trop chaud','Temps de stockage, cadence de coulée','Allonger le temps de repos / refroidissement']],lo:[['Écart de mesure ou sur-refroidissement','Sonde, ventilation','Recaler la sonde']],var:[['Cadence ou refroidissement irréguliers','Cadence, refroidisseur','Stabiliser']]},
+Densité:{hi:[['Compactage / humidité / granulométrie','Eau %, serrage','Corriger l’eau et le serrage']],lo:[['Sable sec ou trop ouvert','Eau %, fines','Corriger']],var:[['Mesure ou apports irréguliers','Mode opératoire','Standardiser']]},
+MOULE:{hi:[['Serrage trop fort sur la machine HWS','Pression / vitesse / temps de serrage','Réduire et revalider le serrage'],['Sable de moule différent du sable de circuit','Écart circuit ↔ moule (eau, T°, ségrégation en trémie)','Vérifier le stockage en trémie et le point de prélèvement']],
+ lo:[['Serrage insuffisant ou alimentation en sable irrégulière','Remplissage, trémie, goulotte, AS du sable','Régler le remplissage ; corriger l’AS'],['Sable de moule appauvri (eau, argile)','Comparer sable de circuit et sable de moule','Rechercher la perte entre malaxeur et machine']],
+ var:[['Écart entre éprouvettes A et B','Mode opératoire, opérateur, prélèvement','Standardiser le prélèvement ; refaire 2 éprouvettes']]},
+GRANULO:{hi:[['Excès de fines (dépoussiérage insuffisant, argile)','Aspiration, argile %, purge','Dépoussiérer ; purger'],['Dérive du sable neuf','Fiche granulométrique fournisseur','Réclamer au fournisseur']],lo:[['Perte de fines','Aspiration','Régler l’aspiration']],var:[['Apports irréguliers','Sable neuf, retour','Stabiliser']]},
+DEF:{hi:[['Cause à identifier (5M)','Matière, Méthode, Machine, Main-d’œuvre, Milieu','Ishikawa 5M + 5 pourquoi']],lo:[['Cause à identifier (5M)','Matière, Méthode, Machine, Main-d’œuvre, Milieu','Ishikawa 5M + 5 pourquoi']],var:[['Variabilité à expliquer','MSA, régularité des apports','AMDEC procédé']]}};
+const cakey=c=>{const n=CH[c].n;return n.startsWith('SPC MOULE')?'MOULE':/granulo/.test(n)?'GRANULO':CA[n]?n:'DEF'};
+const COMBOS=[
+ [[['Eau','hi'],['AS','hi']],'Excès d’eau au malaxeur : vérifier la sonde d’humidité et la vanne d’eau ; risque de soufflures et d’adhérence.'],
+ [[['Eau','lo'],['AS','lo']],'Sable trop sec (évaporation, sable chaud, sonde) : vérifier T° sable et refroidisseur ; risque d’inclusions de sable et d’éboulements.'],
+ [[['Argile','lo'],['Compression','lo']],'Manque d’argile active : contrôler le doseur de bentonite, les pertes en poussières, l’argile brûlée ; apport d’argile neuve.'],
+ [[['Argile','lo'],['Cisaillement','lo']],'Manque d’argile active : contrôler le doseur de bentonite et les pertes en poussières ; apport d’argile neuve.'],
+ [[['Compression','lo'],['Cisaillement','lo']],'Perte de liant sur l’ensemble du sable : argile active, eau et malaxage à contrôler en priorité.'],
+ [[['Compression','hi'],['Cisaillement','hi']],'Sable trop liant : surdosage d’argile ou sable trop sec ; réduire l’apport et vérifier l’eau.'],
+ [[['Argile','hi'],['Perméabilité','lo']],'Excès d’argile / fines : perméabilité en baisse, risque de soufflures ; dépoussiérer, purger le sable.'],
+ [[['Perméabilité','lo'],['Eau','hi']],'Perméabilité basse + eau haute : risque élevé de soufflures ; corriger l’eau et contrôler la ventilation des moules.'],
+ [[['Perméabilité','hi'],['Compression','lo']],'Sable ouvert et peu lié : risque de pénétration et d’inclusions ; vérifier fines et argile.'],
+ [[['T° sable','hi'],['Eau','lo']],'Sable chaud qui s’assèche : refroidisseur insuffisant ; corriger le refroidissement avant l’eau.']];
+const dirOf=(a,v,L)=>['ucl','tolh','up'].includes(a.t)?'hi':['lcl','toll','dn'].includes(a.t)?'lo':a.t==='mr'?'var':(v>(L.cl??v)?'hi':'lo');
+const DIRT={hi:'trop haute',lo:'trop basse',var:'instable (variabilité)'};
+const STEPS=[
+ ['0. Confirmer (≤ 1 h)','Refaire la mesure (2e éprouvette, autre opérateur) ; vérifier étalonnage et mode opératoire. Si la valeur est confirmée → étapes suivantes.','Opérateur sablerie'],
+ ['1. Sécuriser et contenir (dans le poste)','Identifier les moules et pièces coulés depuis le dernier point conforme ; décider : poursuite sous surveillance renforcée, tri, ou blocage. Prévenir production, qualité et responsable technique ; arrêter si risque produit.','Conducteur + Qualité'],
+ ['2. Corriger le circuit de sable','Appliquer les actions correctives ci-dessous dans l’ordre des causes les plus probables, UNE à la fois ; noter l’heure et la valeur avant / après.','Technicien process'],
+ ['3. Vérifier l’effet (3 à 8 h)','Refaire des mesures après chaque action ; viser 3 relevés consécutifs sans alerte.','Opérateur / labo'],
+ ['4. Analyser les causes (≤ 24 h)','Ishikawa 5M + 5 pourquoi, en comparant avec les autres alertes simultanées et l’historique ; ouvrir un 8D (modèle pré-rempli ci-dessous).','Resp. technique + groupe de travail'],
+ ['5. Évaluer l’impact client','Des pièces coulées pendant la dérive ont-elles été expédiées ? Si oui : évaluer le risque et informer le client si nécessaire (IATF 16949 §8.7).','Qualité'],
+ ['6. Standardiser et clôturer (≤ 30 jours)','Mettre à jour consignes, limites, plan de surveillance et AMDEC ; contrôler l’efficacité (Cpk, rebut sur 4 semaines) ; clôturer le 8D.','Resp. technique']];
+function n3Ctx(key,lab){const p=String(key).split('|');
+ if(/^\d+$/.test(p[0])&&/^\d{4}-\d\d-\d\d$/.test(p[1]||''))return{k:'alert',key,c:+p[0],d:p[1],h:p[2]||'',r:p[3],lab};
+ if(p[0]==='cap')return{k:'cap',key,c:+p[1],m:p[2],lab};
+ if(p[0]==='reb')return{k:'reb',key,df:p[1],w:p[2],lab};
+ return{k:'gen',key,lab}}
+function n3Model(x){const M3={x,sit:[],win:null,causes:[],combos:[],scrap:null,plan:'',title:x.lab||'Alerte N3',steps:STEPS};
+ const addC=(c,dir)=>{(CA[cakey(c)]?.[dir]||CA.DEF[dir]||[]).forEach(r=>M3.causes.push(r))};
+ if(x.k==='alert'){const c=x.c,s=series(c),L=DB.lim[c]||{},i=s.findIndex(o=>o.d===x.d&&String(o.h)===String(x.h)),pt=s[i]||s.find(o=>o.d===x.d),a=pt?.al.find(z=>z.r===x.r)||pt?.al[0];
+  if(pt&&a){const dir=dirOf(a,pt.v,L),k=s.indexOf(pt);let j=k-1;while(j>=0&&s[j].al.length)j--;const ok=s[j],n=s.slice(Math.max(0,k-DB.cfg.win+1),k+1).filter(o=>o.al.length).length;
+   M3.dir=dir;M3.title=`${CH[c].n} — ${a.r} (${fd(pt.d)} ${pt.h})`;
+   M3.sit=[['Caractéristique',CH[c].n],['Valeur',f(pt.v)],['Règle',a.r],['Direction',DIRT[dir]],['Limites',`LCL ${f(L.lcl)} · UCL ${f(L.ucl)}${L.ti!=null?` · TI ${f(L.ti)} · TS ${f(L.ts)}`:''}`],['Alertes sur les '+DB.cfg.win+' derniers relevés',n],['Niveau',pt.lv?'N'+pt.lv:'–']];
+   M3.win=ok?{from:ok.d,fromH:ok.h,to:last(),n:k-j}:null;M3.plan=actText(c,a,3);addC(c,dir);
+   const dm={};allAlerts(addDays(pt.d,-6),last(),IDS).forEach(({c:cc,o,a:aa})=>{dm[CH[cc].n]??=dirOf(aa,o.v,DB.lim[cc]||{})});dm[CH[c].n]=dir;
+   COMBOS.forEach(([cond,t])=>{if(cond.every(([n,dd])=>dm[n]===dd))M3.combos.push(t)});M3.dm=dm;
+   const P=propLim(c,'tot',0);if(P&&P.conf&&P.conf!=='faible')M3.scrap=P}}
+ else if(x.k==='cap'){const c=x.c,o=capab(c),L=DB.lim[c]||{};M3.title=`Capabilité ${CH[c].n} (${x.m})`;
+  if(o){M3.sit=[['Caractéristique',CH[c].n],['Cpk',f(o.cpk)],['Cp',f(o.cp)],['Cible Cpk',f(DB.cfg.cpk)],['Moyenne',f(o.m)],['σ court terme',f(o.sw)],['Diagnostic',capCause(o)==='centrage'?'décentré':capCause(o)==='dispersion'?'dispersion trop grande':'dispersion et centrage']];M3.plan=capText(3,o);
+   if(capCause(o)!=='dispersion'){const R=reco(c,S.df,+S.lag);M3.causes.push(['Moyenne décentrée par rapport à la cible',`Moyenne ${f(o.m)} ; zone capable ${o.lo!=null?f(o.lo)+' – '+f(o.hi):'–'}`,R?`Recentrer vers ${f(R.t)} (onglet Capabilité & pilotage)`:'Recentrer sur le milieu de tolérance'])}
+   addC(c,'var');const P=propLim(c,'tot',0);if(P&&P.conf&&P.conf!=='faible')M3.scrap=P}}
+ else if(x.k==='reb'){const dn=x.df==='inc'?'Inclusion':x.df==='sou'?'Soufflure':'Rebut';M3.title=`Rebut ${dn.toLowerCase()} — semaine du ${x.w?fd(x.w):''}`;const p=pchart(x.df);
+  if(p)M3.sit=[['Défaut',dn],['Taux moyen (52 sem.)',pc(p.p)],['Semaines hors limite (6 dernières)',p.pts.slice(-6).filter(o=>o.out).length],['Hausse continue 6 sem.',p.up?'oui':'non']];
+  M3.plan=DB.gen[x.df==='inc'?'rebI':'rebS']?.[2]||'';
+  if(x.df==='sou')[['Perméabilité du sable trop basse','Perméabilité, fines, argile, eau','Rétablir la perméabilité ; réduire eau / fines'],['Excès d’eau ou AS haute','Eau %, AS','Réduire l’eau'],['Évents / noyaux : dégazage insuffisant','Évents, séchage des noyaux, colle','Contrôler évents et noyaux'],['Sable chaud ou condensé','T° sable','Corriger le refroidissement']].forEach(r=>M3.causes.push(r));
+  else[['Sable : éboulement, compression / cisaillement faibles','Compression, cisaillement, argile','Rétablir la résistance du sable'],['Poussières / fines et propreté du moule','Soufflage des moules, propreté','Renforcer le nettoyage avant fermeture'],['Poteyage ou noyaux : tenue de surface','Poteyage, noyaux','Contrôler le poteyage']].forEach(r=>M3.causes.push(r));
+  const nm=x.df==='sou'?'Soufflure':x.df==='inc'?'Inclusion':'Inclusion + soufflure',cd=[x.df];
+  if(CIR!=='vert')M3.causes=x.df==='sou'?[['Excès de résine / durcisseur : dégagement gazeux du noyau','Dosages résine et durcisseur, poids de liant par cycle','Réduire le dosage à la cible ; contrôler pompes et débitmètres'],['Noyaux humides ou mal durcis','T° résine / durcisseur, temps de prise, stockage des noyaux','Stabiliser les températures ; respecter le temps de prise avant coulée'],['Évacuation des gaz insuffisante (évents, portées)','Évents de noyau, portées, poteyage trop épais','Ouvrir / nettoyer les évents ; revoir le poteyage'],['Sable de silice trop fin ou humide','Silice, humidité du sable neuf','Contrôler le lot de sable neuf']]:[['Noyau friable (flexion faible, sous-dosage de liant)','Flexion, résine, durcisseur','Rétablir les dosages ; contrôler la flexion avant utilisation'],['Durcissement incomplet (températures basses, temps de prise court)','T° résine / durcisseur, temps de prise','Corriger températures et temps de prise'],['Sable détaché à la manipulation','Soufflage et contrôle visuel des noyaux avant moulage','Renforcer le soufflage et le contrôle visuel'],['Oxyde de fer ou additif mal dosé (surface du noyau)','Oxyde de fer, additifs','Vérifier les dosages']];
+  M3.cor=IDS.filter(c=>gof(c)!=='i').map(c=>({c,co:corr(c,x.df,0)})).filter(o=>o.co.p!=null&&o.co.p<.05).sort((a,b)=>Math.abs(b.co.r)-Math.abs(a.co.r)).slice(0,3)}
+ else{M3.sit=[['Élément',x.lab||'–']];M3.causes=[...CA.DEF.var]}
+ const sit=M3.sit.map(([a,b])=>`${a} : ${b}`).join(' ; '),W=M3.win;
+ M3.t8=[`8D — ${M3.title}`,`Date d’ouverture : ${fd(today())}`,'','D1  ÉQUIPE','  Pilote : responsable technique — à compléter : qualité, production / sablerie, maintenance, labo','','D2  DESCRIPTION DU PROBLÈME (QQOQCCP)','  Quoi : '+M3.title,'  Où : sablerie à vert, Castmetal Colombier','  Quand : '+(x.d?`${fd(x.d)} ${x.h}`:fd(last())),'  Combien : '+sit,'  Comment détecté : suivi SPC automatique, niveau N3','  Impact potentiel : inclusions / soufflures, pièces non conformes, retards','','D3  CONFINEMENT (actions immédiates)',W?`  Pièces / moules coulés depuis le dernier point conforme : ${fd(W.from)} ${W.fromH||''} jusqu’à ce jour (${W.n} relevé(s)).`:'  Définir la fenêtre de confinement (dernier point conforme).','  ☐ Mesure confirmée   ☐ Contrôle renforcé / tri   ☐ Blocage des lots suspects   ☐ Information production / qualité   ☐ Évaluation expédiés','',
+  'D4  CAUSES RACINES (pistes à vérifier — à confirmer par les faits)',...M3.causes.map((r,i)=>`  ${i+1}. ${r[0]} — vérifier : ${r[1]}`),...M3.combos.map(t=>'  Corrélation d’alertes : '+t),'  5 pourquoi : à compléter','','D5  ACTIONS CORRECTIVES CHOISIES',...M3.causes.map(r=>`  ☐ ${r[2]}`),M3.plan?'  Plan de réaction N3 (votre plan) :\n'+M3.plan.split('\n').map(l=>'    '+l).join('\n'):'','','D6  MISE EN ŒUVRE ET VÉRIFICATION D’EFFICACITÉ','  ☐ 3 relevés consécutifs sans alerte   ☐ Cpk ≥ cible sur 4 semaines   ☐ Taux de rebut revenu sous la limite de la carte p','','D7  PRÉVENTION DE LA RÉCURRENCE','  ☐ Plan de réaction   ☐ Limites SPC   ☐ AMDEC procédé   ☐ Consignes de poste   ☐ Formation','','D8  CLÔTURE','  Date : ____   Visa responsable technique : ____   Visa qualité : ____'].join('\n');
+ return M3}
+function n3Html(M3,compact){const x=M3.x,W=M3.win,kp=(t,v)=>`<div>${t}<b style="font-size:15px">${esc(v)}</b></div>`;
+ let h=`<div class="n3">`;
+ h+=`<h3>1. Situation</h3><div class="kp">${M3.sit.map(([a,b])=>kp(a,b)).join('')}</div>`;
+ if(M3.dir==='hi'||M3.dir==='lo')h+=`<p>La valeur est <b>${DIRT[M3.dir]}</b> : voir les causes dans cette direction ci-dessous.</p>`;
+ if(W)h+=`<div class="note"><b>Fenêtre de confinement :</b> dernier point conforme le <b>${fd(W.from)}</b> ${esc(W.fromH||'')}. Tout ce qui a été sablé / coulé depuis (${W.n} relevé(s) en alerte ou suspects) est à considérer comme suspect jusqu’à preuve du contraire.</div>`;
+ if(M3.combos.length)h+=`<h3>2. Alertes simultanées — lecture croisée</h3><ul>${M3.combos.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+ else if(M3.dm&&Object.keys(M3.dm).length>1)h+=`<h3>2. Alertes simultanées</h3><p>Autres caractéristiques en alerte sur les 7 derniers jours : ${Object.entries(M3.dm).map(([n,d])=>`<b>${esc(n)}</b> (${DIRT[d]})`).join(', ')}.</p>`;
+ h+=`<h3>${M3.combos.length||M3.dm?'3':'2'}. Marche à suivre N3</h3><ol>${M3.steps.map(([t,d,w])=>`<li><b>${t}</b> — ${esc(d)} <span class="small mute">(${esc(w)})</span></li>`).join('')}</ol>`;
+ if(M3.causes.length)h+=`<h3>Causes probables et actions <span class="small mute">(pistes à vérifier, à confirmer par les faits)</span></h3>`+table(['Cause probable','À vérifier','Action corrective'],M3.causes.map(r=>r.map(esc)));
+ if(M3.cor?.length)h+=`<h3>Paramètres du sable les plus liés à ce rebut</h3><ul>${M3.cor.map(o=>`<li><b>${CH[o.c].n}</b> : r = ${f3(o.co.r)} (p ${fp(o.co.p)}, ${o.co.n} sem.)</li>`).join('')}</ul>`;
+ if(M3.scrap){const P=M3.scrap,L=DB.lim[x.c]||{};h+=`<h3>Cible associée au rebut le plus bas</h3><p>Rebut minimal observé quand ${CH[x.c].n} est entre <b>${f(P.ti)}</b> et <b>${f(P.ts)}</b> (cible <b>${f(P.obj)}</b>), confiance ${P.conf}. Ramener la valeur dans cette zone est l’objectif de la correction.</p>`}
+ if(M3.plan)h+=`<h3>Votre plan de réaction N3</h3>${pre(M3.plan)}`;
+ if(!compact)h+=`<h3>Modèle de 8D pré-rempli</h3><textarea id="n3t" readonly style="width:100%;height:220px;font:12px/1.4 ui-monospace,monospace">${esc(M3.t8)}</textarea>`;
+ return h+'</div>'}
+const dlg3=document.createElement('dialog');dlg3.id='dlg3';dlg3.className='w';document.body.appendChild(dlg3);let N3=null;
+function openN3(key,lab,tx){N3=n3Model(n3Ctx(key,lab));N3.react={k:key,lab,tx:tx||N3.plan};dlg3.innerHTML=`<h2>Aide N3 — ${esc(N3.title)}</h2><p class="small mute">Suggestions générées à partir de vos données et de votre plan de réaction. Elles aident la décision ; elles ne la remplacent pas.</p>${n3Html(N3)}<p class="bar" style="margin:14px 0 0"><button class="pri" data-a="n3react">Enregistrer une réaction</button><button data-a="n3copy">Copier le 8D</button><button data-a="n3dl">Télécharger le 8D (.txt)</button><button data-a="n3close">Fermer</button></p>`;dlg3.showModal()}
+function n3Static(){const rows=[];IDS.filter(c=>gof(c)!=='i').forEach(c=>{const k=cakey(c);['hi','lo','var'].forEach(d=>{(CA[k]?.[d]||[]).forEach((r,i)=>{if(k==='MOULE'&&c!==IDS.find(z=>cakey(z)==='MOULE'))return;rows.push([i?'':`<b>${k==='MOULE'?'Moule HWS (toutes mesures)':CH[c].n}</b>`,i?'':{hi:'Trop haute',lo:'Trop basse',var:'Instable'}[d],...r.map(esc)])})})});
+ return sec('Aide au niveau N3 — que faire ?',`<p>Un N3 signifie une dérive installée (récurrence ou Cpk &lt; 1) : le risque produit est réel. Le bouton <b>« Aide N3 »</b> apparaît sur chaque alerte de niveau 3 (tableau de bord, SPC) et ouvre une fiche personnalisée : fenêtre de confinement, causes probables selon le sens de la dérive, lecture des alertes simultanées, cible rebut et modèle de 8D pré-rempli.</p>`
+ +'<h3>Marche à suivre</h3><ol>'+STEPS.map(([t,d,w])=>`<li><b>${t}</b> — ${esc(d)} <span class="small mute">(${esc(w)})</span></li>`).join('')+'</ol>'
+ +'<h3>Lecture croisée des alertes simultanées</h3><ul>'+COMBOS.map(([c,t])=>`<li><b>${c.map(([n,d])=>n+' '+({hi:'↑',lo:'↓'})[d]).join(' + ')}</b> : ${esc(t)}</li>`).join('')+'</ul>'
+ +'<h3>Causes probables par caractéristique</h3><p class="small mute">Pistes à vérifier : à adapter à votre installation et à confirmer par les faits.</p>'+table(['Caractéristique','Dérive','Cause probable','À vérifier','Action corrective'],rows))}
+
+// ---------------------------------------------------------------- C. Rapport détaillé
+function spcBlock(c,first){const N=+S.rn,s=series(c).slice(-N),L=DB.lim[c]||{},o=capab(c),lab=LAB(s),cur=s.at(-1),kp=(t,v)=>`<div>${t}<b>${v}</b></div>`,grp=GRP.find(g=>g[0]===gof(c))?.[1]||'';
+ if(!cur)return`<div class="pg brk"><h3>${esc(CH[c].n)}</h3><p>Aucun relevé.</p></div>`;
+ const na=s.filter(x=>x.al.length).length,pct=L.ti!=null&&L.ts!=null?100*s.filter(x=>x.v>=L.ti&&x.v<=L.ts).length/s.length:null,G=gapData(Math.min(+S.mp,90),+S.ri),mis=G.days.filter(x=>x.cells[c]==='miss'||x.cells[c]==='low');
+ const P=gof(c)!=='i'?propLim(c,S.df,+S.lag):null,al=s.flatMap(x=>x.al.map(a=>({x,a}))).slice(-8).reverse();
+ return`<div class="pg brk"><h3>${esc(CH[c].n)} <span class="small mute">— ${esc(grp)}</span></h3>`
+ +`<div class="kp">${kp('Dernière valeur',f(cur.v)+'<span class="small mute"> · '+fd(cur.d)+'</span>')}${kp('Points affichés',s.length)}${kp('Alertes',na+' pt(s)')}${kp('% en tolérance',pct==null?'–':f(pct)+' %')}${o?kp('Moyenne · σ court terme',f(o.m)+' · '+f(o.sw)):''}${o&&o.cpk!=null?kp('Cpk (cible '+f(DB.cfg.cpk)+')',`<span class="${capLv(o)?'bad':'ok'}">${f(o.cpk)}</span>`):''}${o&&o.ppk!=null?kp('Ppk',f(o.ppk)):''}</div>`
+ +`<p class="small">Limites : TI ${f(L.ti)} · Obj. ${f(L.obj)} · TS ${f(L.ts)} — LCL ${f(L.lcl)} · Moy. ${f(L.cl)} · UCL ${f(L.ucl)} — UCLmr ${f(L.uclmr)}</p>`
+ +chart(s.map(x=>x.v),[[L.ucl,'UCL','#b3261e'],[L.cl,'Moy.','#2e6b47'],[L.lcl,'LCL','#b3261e'],[L.ts,'TS','#c4700a'],[L.ti,'TI','#c4700a'],[L.obj,'Obj.','#7a5d9a']],s.map(x=>x.tol?2:x.al.length?1:0),lab)
+ +chart(s.map(x=>x.mr??0),[[L.uclmr,'UCLmr','#b3261e'],[L.mrb,'MR moy.','#2e6b47']],s.map(x=>x.al.some(a=>a.t==='mr')?1:0),lab)
+ +(o?hist(clean(period(c).map(x=>x.v)),L,o):'')
+ +(al.length?table(['Date','Valeur','Règle','Niveau'],al.map(({x,a})=>[fd(x.d)+' '+esc(x.h),f(x.v),a.r,lvChip(x.lv)])):'<p class="ok">Aucune alerte sur les points affichés.</p>')
+ +`<p class="small">${mis.length?`<b>Jours sans relevé ou incomplets</b> (${Math.min(+S.mp,90)} derniers jours) : ${mis.length} — ${mis.slice(-12).map(x=>fd(x.d).slice(0,5)).join(', ')}${mis.length>12?'…':''}`:`Aucun jour manquant sur les ${Math.min(+S.mp,90)} derniers jours.`}</p>`
+ +(P&&P.ti!=null&&P.conf!=='faible'?`<p class="small"><b>Limites métier proposées (rebut le plus bas) :</b> ${f(P.ti)} – ${f(P.ts)}, cible ${f(P.obj)} — confiance ${P.conf}.</p>`:'')+'</div>'}
+V._rep=()=>{const ids=IDS.filter(c=>gof(c)!=='i'||+S.ri),d=last(),from=addDays(d,-(S.win-1)),first=DB.rows[0]?.[0],G3=groups(from,d).filter(g=>g.lv===3);
+ const bar=`<div class="bar">Points par graphique <select data-s="rn">${optv([[60,'60'],[120,'120'],[250,'250']],S.rn)}</select><select data-s="ri">${optv([[0,'Pilotage + moule HWS'],[1,'+ suivis indicatifs']],S.ri)}</select><select data-s="mp">${optv([[30,'30 j'],[60,'60 j'],[90,'90 j'],[180,'180 j']],S.mp)}</select><button class="pri" data-a="print">Imprimer / enregistrer en PDF</button></div>`;
+ const caps=ids.filter(c=>DB.lim[c].cap);
+ return''
+ +`<div class="brk"><h2 class="rh">1. Tableau de bord</h2>`+V['Tableau de bord']()+'</div>'
+ +`<div class="brk"><h2 class="rh">2. Capabilité</h2>`+(caps.length?capBars(caps.map(c=>({n:CH[c].n,v:capab(c)?.cpk??0})))+table(['Caractéristique','Moyenne','σ court terme','Cp','Cpk','Ppk','Verdict'],caps.map(c=>{const o=capab(c);if(!o||o.cpk==null)return[CH[c].n,'','','','','','TI / TS ou données manquantes'];const lv=capLv(o);return[`<b>${CH[c].n}</b>`,f(o.m),f(o.sw),f(o.cp),`<b class="${lv?'bad':'ok'}">${f(o.cpk)}</b>`,f(o.ppk),lvChip(lv)+' '+(lv===0?'Capable':{centrage:'Décentré',dispersion:'Dispersion trop grande'}[capCause(o)]||'Dispersion et centrage')]})):'<p>Aucune caractéristique avec TI/TS.</p>')+'</div>'
+ +`<div class="brk"><h2 class="rh">3. Limites métier proposées</h2>`+propSection()+'</div>'
+ +`<div class="brk"><h2 class="rh">4. Jours avec valeurs SPC manquantes</h2>`+gapSection(true)+'</div>'
+ +`<h2 class="rh brk">5. SPC — un graphique par élément suivi</h2>`+ids.map((c,i)=>spcBlock(c,!i)).join('')
+ +`<div class="brk"><h2 class="rh">6. Situations N3 en cours (${S.win} derniers jours)</h2>`+(G3.length?G3.map(g=>{const k=n3Ctx(g.key,`${CH[g.c].n} — ${g.a.r}`),m=n3Model(k);return`<div class="pg"><h3>${esc(m.title)}</h3>${n3Html(m,true)}</div>`}).join(''):'<p class="ok">Aucune alerte de niveau N3 sur la période.</p>')+'</div>'};
+
+// ---------------------------------------------------------------- branchements
+const cap0=V['Capabilité & pilotage'];V['Capabilité & pilotage']=()=>cap0()+propSection();
+const spc0=V.SPC;V.SPC=()=>{const h=spc0();if(+S.p<0)return h+gapSection(false);
+ const c=+S.p,G=gapData(+S.mp,0),mis=G.days.filter(x=>x.cells[c]==='miss'||x.cells[c]==='low');
+ return h+sec('Jours sans relevé — '+CH[c].n,mis.length?`<p>${mis.length} jour(s) sur les ${S.mp} derniers : ${mis.map(x=>fd(x.d).slice(0,5)+(x.cells[c]==='low'?' (incomplet)':'')).join(', ')}.</p><p class="small mute">Vue d’ensemble du SPC : carte de chaleur et motifs.</p>`:`<p class="ok">Aucun jour manquant sur les ${S.mp} derniers jours.</p>`)};
+const pl0=V['Plan de réaction'];V['Plan de réaction']=()=>pl0()+n3Static();
+const sig0=signals;signals=function(){const R=sig0(),G=gapData(14,0),inc=G.days.filter(x=>x.exp&&(x.nm||x.nl));
+ if(inc.length)R.push({lv:1,lab:`<b>${inc.length} jour(s)</b> avec valeurs SPC manquantes ou incomplètes sur les 14 derniers jours (${inc.slice(-4).map(x=>fd(x.d).slice(0,5)).join(', ')}${inc.length>4?'…':''})`,go:'SPC|-1'});
+ const np=IDS.filter(c=>gof(c)!=='i').filter(c=>{const P=propLim(c,S.df,+S.lag);return P.conf&&P.conf!=='faible'&&diffLim(P,DB.lim[c]||{})}).length;
+ if(np)R.push({lv:1,lab:`<b>${np} caractéristique(s)</b> : limites métier à mettre à jour d’après les semaines à rebut le plus bas`,go:'Capabilité & pilotage'});
+ return R.sort((a,b)=>b.lv-a.lv)};
+const ck=document.onclick;document.onclick=e=>{const b=e.target.closest('button');if(b){const a=b.dataset.a,d=b.dataset;
+  if(a==='n3'){openN3(d.k,d.lab,d.tx);return}
+  if(a==='n3close'){dlg3.close();return}
+  if(a==='n3copy'){const t=$('#n3t');t.select();try{document.execCommand('copy');b.textContent='Copié ✓'}catch(_){}navigator.clipboard?.writeText(N3.t8).then(()=>b.textContent='Copié ✓').catch(()=>{});return}
+  if(a==='n3dl'){dl('8D_'+today()+'.txt','\ufeff'+N3.t8);return}
+  if(a==='n3react'){const r=N3.react;dlg3.close();dlg.dataset.k=r.k;$('#rt').textContent='Réaction à une alerte N3';$('#rl').textContent=r.lab;const o=DB.react[r.k]||{};$('#r_by').value=o.by||'';$('#r_lv').value=3;$('#r_st').value=o.st||'En cours';$('#r_act').value=o.act??r.tx;$('#r_ref').value=o.ref||'';dlg.dataset.lab=r.lab;dlg.showModal();return}
+  if(a==='plim'){const c=+d.c,P=propLim(c,S.df,+S.lag);if(P.ti!=null&&confirm(`Appliquer pour ${CH[c].n} : TI ${f(P.ti)}, TS ${f(P.ts)}, cible ${f(P.obj)} ?\nAncienne plage : ${f(DB.lim[c].ti)} – ${f(DB.lim[c].ts)}. L’opération est inscrite au journal.`)){applyProp(c,P);save();draw()}return}
+  if(a==='plimall'){const l=IDS.filter(c=>gof(c)!=='i').filter(c=>{const P=propLim(c,S.df,+S.lag);return P.conf&&P.conf!=='faible'&&diffLim(P,DB.lim[c]||{})});if(l.length&&confirm(`Appliquer les limites métier proposées à ${l.length} caractéristique(s) : ${l.map(c=>CH[c].n).join(', ')} ?\nChaque modification est inscrite au journal.`)){l.forEach(c=>applyProp(c,propLim(c,S.df,+S.lag)));save();draw()}return}}
+ ck(e)};
+const cg=document.onchange;document.onchange=e=>{const t=e.target,d=t.dataset;
+ if(d.gpn){const o=GN()[d.gpn]??={};DB.audit.push({ts:nowIso(),id:'JOUR '+d.gpn,act:'motif d’absence de valeurs SPC',ch:{motif:[o.why||'',t.value]}});o.why=t.value;save();return}
+ if(d.gpc){const o=GN()[d.gpc]??={};DB.audit.push({ts:nowIso(),id:'JOUR '+d.gpc,act:t.checked?'jour non travaillé':'jour travaillé',ch:{closed:[!!o.closed,t.checked]}});o.closed=t.checked;save();draw();return}
+ cg(e)};
+window.V5={gapData,propLim,n3Ctx,n3Model,n3Html,openN3,applyProp,diffLim,spcBlock,CA,COMBOS};
+})();
+
+{V['Rapport détaillé']=()=>{const keep=CIR,parts=[],sum=[];NOREB=1;
+ const bar=`<div class="bar">Points par graphique <select data-s="rn">${optv([[60,'60'],[120,'120'],[250,'250']],S.rn)}</select><select data-s="ri">${optv([[0,'Pilotage + moule HWS'],[1,'+ suivis indicatifs']],S.ri)}</select><select data-s="mp">${optv([[30,'30 j'],[60,'60 j'],[90,'90 j'],[180,'180 j']],S.mp)}</select><button class="pri" data-a="print">Imprimer / enregistrer en PDF</button></div>`;
+ for(const id of CIRN){useC(id,1);const d=last(),G={};IDS.filter(c=>gof(c)!=='i'&&DB.lim[c].fq>0).forEach(c=>(G[DB.lim[c].fq]??=[]).push(CH[c].n));
+  sum.push([`<b>${CNAME[id]}</b>`,DB.rows.length?fd(DB.rows[0][0])+' → '+fd(d):'–',DB.rows.length,id==='vert'?DB.hws.length:'–',Object.entries(G).sort((x,y)=>y[0]-x[0]).map(([q,n])=>`${q}/jour : ${n.join(', ')}`).join('<br>')||'–']);
+  parts.push(`<div data-circ="${id}" class="cir brk"><h1 class="ch">${CNAME[id]}</h1>${V._rep()}</div>`)}
+ NOREB=0;useC(keep,1);
+ return`<div class="rep">`+bar+`<section class="cover"><h1>Rapport détaillé — Suivi sablerie et noyautage</h1><p>Castmetal Colombier · édité le <b>${fd(today())}</b></p>`+table(['Circuit','Période des données','Relevés','Relevés HWS (MOULE)','Mesures minimales exigées par jour'],sum)+`<p>Contenu, pour chaque circuit : 1. Tableau de bord · 2. Capabilité · 3. Limites métier proposées · 4. Jours SPC manquants · 5. SPC de chaque élément · 6. Situations N3.</p></section>`+rebGlobal()+parts.join('')+'</div>'}}
+{const s0=V['Saisie et import'];V['Saisie et import']=()=>{let h=s0();if(CIR!=='vert')h=h.split('</section>').filter(x=>!/<h2>(Serrage du sable en moule|Granulométrie du sable de circuit)/.test(x)).join('</section>');if(!EX.length)h=h.replace(/<details>.*?<\/details>/s,'');return h.replace('Suivi_Sablerie',CIRCS[CIR].sheet)}}
+{const c0=document.onclick;document.onclick=e=>{const s=e.target.closest('[data-cs]');if(s){useC(s.dataset.cs);draw();scrollTo(0,0);return}const z=e.target.closest('[data-circ]');if(z&&z.dataset.circ!==CIR)useC(z.dataset.circ,1);c0(e)}}
+{const g0=document.onchange;document.onchange=e=>{const z=e.target.closest('[data-circ]');if(z&&z.dataset.circ!==CIR)useC(z.dataset.circ,1);g0(e)}}
+// ===== v6 : rebuts communs à tous les circuits, navigation cohérente, mode saisie opérateur avec réaction obligatoire =====
+function rebGlobal(){const kpi=(t,v,s)=>`<div>${t}<b>${v}</b>${s||''}</div>`,sg=signals().filter(s=>s.go==='Rebuts & corrélation'||s.go==='Sauvegarde');
+ return sec('Rebuts et sauvegarde — communs à tous les circuits',`<p class="small mute">Production et rebuts sont saisis une seule fois (par date de fabrication) et analysés avec les mesures de chaque circuit : onglet « Rebuts & corrélation », circuit au choix.</p><div class="kp">${rebKpis(kpi)}</div>`)
+ +rebDash()+(sg.length?sec('Signaux rebuts et sauvegarde',sg.map(s=>`<div class="sig">${lvChip(s.lv)}<div>${s.lab}${s.tx?pre(s.tx):''}</div><div style="flex:none">${go(s.go,'Ouvrir')} ${s.key?reactCell(s.key,s.klab,s.lv,s.tx):''}</div></div>`).join('')):'')}
+(()=>{
+const sg0=signals;signals=function(){let R=sg0();if(NOREB)R=R.filter(s=>s.go!=='Rebuts & corrélation'&&s.go!=='Sauvegarde');return R};
+// ---- causes et lectures croisées propres au noyautage (pistes à vérifier)
+const T=(a,b,c)=>[a,b,c];
+Object.assign(V5.CA,{
+ 'Résine':{hi:[T('Surdosage (pompe / débitmètre dérivé)','Débit de pompe, quantité par cycle, historique','Étalonner la pompe ; ramener à la cible'),T('Dérive de la mesure','Balance / méthode de mesure','Comparer avec un 2e moyen')],lo:[T('Sous-dosage ou circuit bouché','Pompe, filtre, niveau de fût','Débloquer, remplir, ré-étalonner ; risque de noyaux friables'),T('Résine vieillie ou trop froide (viscosité)','T° résine, date de livraison du lot','Réchauffer ou remplacer le lot')],var:[T('Pompe ou débitmètre instable','Pulsations, air dans le circuit','Purger le circuit ; maintenance de la pompe')]},
+ 'Durcisseur':{hi:[T('Excès de durcisseur : prise trop rapide','Débit, T° durcisseur, temps de prise','Réduire le dosage ; vérifier la pompe')],lo:[T('Sous-dosage : prise lente, noyaux mous','Débit, filtre, niveau de fût','Rétablir le dosage ; contrôler la flexion')],var:[T('Dosage irrégulier','Pompe, circuit','Purger ; maintenance')]},
+ 'Oxyde de fer':{hi:[T('Surdosage / doseur déréglé : surface de noyau fragile','Doseur, poids par cycle','Étalonner le doseur')],lo:[T('Sous-dosage : risque de gerçures (veining) sur la pièce','Doseur, poids par cycle','Rétablir le dosage')],var:[T('Dosage irrégulier','Doseur, alimentation','Régulariser')]},
+ 'Silice':{hi:[T('Sable trop fin ou humide / lot différent','Fiche granulométrique, humidité du sable neuf','Contrôler le lot ; adapter les dosages')],lo:[T('Sable trop grossier ou lot différent','Fiche granulométrique','Contrôler le lot')],var:[T('Lots de sable hétérogènes','Réception, stockage','Stabiliser l’approvisionnement')]},
+ 'Flexion':{hi:[T('Surdosage de liant ou durcissement très poussé : noyaux durs, dégazage et décochage difficiles','Résine, durcisseur, temps de prise','Ramener les dosages à la cible')],lo:[T('Sous-dosage de liant ou durcissement incomplet','Résine, durcisseur, T°, temps de prise','Rétablir les dosages et les températures ; risque d’inclusions'),T('Sable humide ou noyaux trop vieux','Humidité du sable, délai avant essai','Sécher le sable ; essayer à délai constant')],var:[T('Essai non répétable','Éprouvettes, délai, opérateur (MSA)','Standardiser l’essai')]},
+ 'Stargel':{hi:[T('Surdosage de l’additif','Doseur, poids par cycle','Étalonner le doseur')],lo:[T('Sous-dosage de l’additif','Doseur, poids par cycle','Rétablir le dosage')],var:[T('Dosage irrégulier','Doseur','Régulariser')]},
+ 'T° résine':{hi:[T('Stockage ou chauffage trop chaud, atelier chaud','Thermostat, ambiance atelier','Corriger : prise trop rapide, noyaux fragiles')],lo:[T('Atelier ou stockage froid : viscosité élevée, prise lente','Chauffage, stockage','Réchauffer le fût / le circuit')],var:[T('Régulation thermique instable','Thermostat, ambiance','Stabiliser')]},
+ 'T° durcisseur':{hi:[T('Stockage ou chauffage trop chaud','Thermostat, ambiance atelier','Corriger la température')],lo:[T('Atelier ou stockage froid : prise lente','Chauffage, stockage','Réchauffer')],var:[T('Régulation thermique instable','Thermostat','Stabiliser')]},
+ 'T° oxyde de fer':{hi:[T('Stockage trop chaud','Ambiance atelier','Corriger la température')],lo:[T('Stockage froid','Ambiance atelier','Réchauffer')],var:[T('Variations d’ambiance','Atelier','Stabiliser')]}});
+V5.COMBOS.push(
+ [[['Résine','lo'],['Flexion','lo']],'Sous-dosage de liant : noyaux friables, risque d’inclusions de sable ; contrôler la pompe et le débit de résine.'],
+ [[['Résine','hi'],['Durcisseur','hi']],'Excès de liant : dégagement gazeux important, risque de soufflures ; revoir les dosages.'],
+ [[['Durcisseur','lo'],['Flexion','lo']],'Durcissement incomplet : noyaux mous ; vérifier le dosage du durcisseur et les températures.'],
+ [[['T° résine','lo'],['Flexion','lo']],'Prise lente à froid : stabiliser les températures avant de toucher aux dosages.'],
+ [[['T° durcisseur','lo'],['Flexion','lo']],'Prise lente à froid : stabiliser les températures avant de toucher aux dosages.']);
+
+// ---- état du mode opérateur
+const LS='sables-op';let OPS={name:''};try{OPS=JSON.parse(localStorage.getItem(LS))||OPS}catch(e){}
+const saveOps=()=>{try{localStorage.setItem(LS,JSON.stringify(OPS))}catch(e){}};
+let OPM=false;try{OPM=sessionStorage.getItem('sables-opm')==='1'||location.hash==='#operateur'}catch(e){OPM=location.hash==='#operateur'}
+const setOPM=v=>{OPM=v;try{sessionStorage.setItem('sables-opm',v?'1':'0')}catch(e){}};
+const tl=()=>new Date().toLocaleDateString('sv'),hh=()=>{const t=new Date();return t.getHours()+'h'+(t.getMinutes()?String(t.getMinutes()).padStart(2,'0'):'')};
+const hs=s=>{let h=5381;for(const c of String(s))h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
+let OPMSG='',LASTOP=null,CUR=[];
+const stc=(t,c)=>`<span class="st ${c}">${t}</span>`;
+const ops=()=>ALL.ops??=[];
+
+// ---- aperçu de la dérive pendant la frappe (mêmes règles que la carte de contrôle)
+function prevAl(c,v){const L=DB.lim[c]||{},s=series(c),n=L.n,r=[],prev=s.at(-1)?.v;
+ if(L.ucl!=null&&v>L.ucl)r.push('X > UCLx');if(L.lcl!=null&&v<L.lcl)r.push('X < LCLx');
+ if(L.ts!=null&&v>L.ts)r.push('X > TS (hors tolérance)');if(L.ti!=null&&v<L.ti)r.push('X < TI (hors tolérance)');
+ if(prev!=null&&L.uclmr&&Math.abs(v-prev)>L.uclmr)r.push('mr > UCLmr');
+ if(n>1){const t=s.slice(-(n-1)).map(o=>o.v).concat(v);if(t.length===n){if(t.every((x,i)=>!i||x>t[i-1]))r.push(n+' points en montée');if(t.every((x,i)=>!i||x<t[i-1]))r.push(n+' points en descente')}}
+ const tol=r.some(x=>/tolérance/.test(x)),k=s.slice(-(DB.cfg.win-1)).filter(o=>o.al.length).length+1,lv=r.length?Math.min(Math.max(lv3(k),tol?2:1),gof(c)==='i'?2:3):0;return{r,lv}}
+const prevHtml=(c,v)=>{if(v==null)return'';const p=prevAl(c,v);return p.r.length?`<b class="bad">⚠ N${p.lv} — ${p.r.map(esc).join(' ; ')}</b>`:'<b class="ok">✔ conforme</b>'};
+
+// ---- réactions en attente (alertes SPC de pilotage / moule des 3 derniers jours sans réaction tracée)
+function pendingOp(id){const keep=CIR;if(id!==CIR)useC(id,1);const from=addDays(tl(),-3),r=allAlerts(from,'9999-12-31',IDS.filter(c=>gof(c)!=='i')).filter(x=>!DB.react[akey(x.c,x.o,x.a)]);if(keep!==id)useC(keep,1);return r}
+const pendAll=()=>CIRN.map(id=>[id,pendingOp(id).length]);
+
+// ---- écran de saisie
+V['Saisie opérateur']=()=>{
+ const rr=IDS.filter(c=>CH[c].s==='r'),pil=rr.filter(c=>gof(c)==='p'),ind=rr.filter(c=>gof(c)==='i'),hw=IDS.filter(c=>CH[c].s==='h'),pend=pendingOp(CIR),other=pendAll().filter(([i,n])=>i!==CIR&&n);
+ const fld=c=>{const L=DB.lim[c]||{};return`<label class="opf"><span class="nm">${CH[c].n}</span><input type="text" inputmode="decimal" autocomplete="off" data-op="${c}" id="op${c}"><small>${L.ti!=null?`Tolérance ${f(L.ti)} – ${f(L.ts)}`:'Tolérance non définie'}${L.obj!=null?` · objectif ${f(L.obj)}`:''}</small><span class="ops" id="ops${c}"></span></label>`};
+ const hwf=c=>{const L=DB.lim[c]||{};return`<div class="opf"><span class="nm">${CH[c].n}</span><div class="bar" style="margin:4px 0"><input type="text" inputmode="decimal" autocomplete="off" data-oph="${c}" id="oph${c}A" placeholder="Éprouvette A"><input type="text" inputmode="decimal" autocomplete="off" data-oph="${c}" id="oph${c}B" placeholder="Éprouvette B"></div><small>${L.ti!=null?`Tolérance ${f(L.ti)} – ${f(L.ts)}`:''}</small><span class="ops" id="ophs${c}"></span></div>`};
+ const al=new Set();pil.forEach(c=>series(c).slice(-8*3).forEach(o=>{if(o.al.length)al.add(c+'|'+o.d+'|'+o.h)}));
+ const lastRows=DB.rows.slice(-8).reverse().map(r=>[fd(r[0]),esc(r[1]),esc(r[2]),...pil.map(c=>{const v=r[CH[c].i];return v==null?'–':al.has(c+'|'+r[0]+'|'+r[1])?`<b class="bad">${f(v)}</b>`:f(v)})]);
+ const notes=OPMSG?`<div class="note" style="font-size:16px">${OPMSG}</div>`:'';OPMSG='';
+ const blocked=pend.length?`<div class="opblock"><b>⚠ ${pend.length} réaction(s) à valider</b> avant toute nouvelle saisie sur ce circuit : ${[...new Set(pend.map(x=>CH[x.c].n+' ('+x.a.r+')'))].slice(0,4).join(' ; ')}${pend.length>4?'…':''} <button class="pri" data-a="op-pend">Traiter maintenant</button></div>`:'';
+ const oth=other.length?`<div class="note">Réactions en attente sur d’autres circuits : ${other.map(([i,n])=>`${CNAME[i]} (${n})`).join(', ')}.</div>`:'';
+ const kiosk=OPM,sup=kiosk?'':supPanel();
+ return`<div class="op">${kiosk?'<div class="bar"><b style="font-size:18px">Mode opérateur</b><button data-a="op-exit">Quitter le mode opérateur</button></div>':`<p class="small mute">Écran de saisie simplifié pour les opérateurs : à l’enregistrement, toute dérive du process ouvre le plan de réaction, que l’opérateur doit valider. <button data-a="op-enter">Passer en mode opérateur (écran verrouillé)</button></p>`}`
+ +notes+blocked+oth
+ +sec('Saisie d’un relevé',`<div class="bar cs"><b>Circuit :</b> ${CIRN.map(i=>`<button data-cs="${i}" class="${i===CIR?'on':''}">${CNAME[i]}</button>`).join('')}</div>
+  <div class="opg"><label class="opf"><span class="nm">Opérateur</span><input id="op_name" list="op_names" value="${esc(OPS.name||'')}" placeholder="Nom ou initiales" autocomplete="off"><datalist id="op_names">${ops().map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>
+  <label class="opf"><span class="nm">Date</span><input type="date" id="op_d" value="${tl()}"></label><label class="opf"><span class="nm">Heure</span><input id="op_h" value="${hh()}" placeholder="ex. 14h30"></label></div>
+  <h3>Mesures de pilotage</h3><div class="opg">${pil.map(fld).join('')}</div>
+  ${hw.length?`<h3>Serrage du sable en moule (HWS) — 2 éprouvettes</h3><div class="opg">${hw.map(hwf).join('')}</div>`:''}
+  ${ind.length?`<details><summary>Autres relevés (suivis indicatifs)</summary><div class="opg" style="margin-top:8px">${ind.map(fld).join('')}</div></details>`:''}
+  <label class="opf"><span class="nm">Commentaire</span><input id="op_com" placeholder="Facultatif" autocomplete="off"></label>
+  <p class="bar"><button class="pri opbig" data-a="op-save"${pend.length?' disabled':''}>Enregistrer le relevé</button></p>`)
+ +sec('Derniers relevés — '+CNAME[CIR],lastRows.length?table(['Date','Heure','Op.',...pil.map(c=>CH[c].n)],lastRows):'<p class="mute">Aucun relevé.</p>')
+ +sup+'</div>'};
+function supPanel(){const open=Object.entries(DB.react).filter(([k,r])=>r.op&&r.st!=='Clôturée').sort((a,b)=>(b[1].ts||'').localeCompare(a[1].ts||''));
+ return sec('Espace responsable (hors mode opérateur)',`<details open><summary>Réactions validées par les opérateurs, à clôturer (${open.length}) — ${CNAME[CIR]}</summary>${open.length?table(['Date','Élément','Niveau','Statut','Par','Réaction'],open.slice(0,40).map(([k,r])=>[fd((r.ts||'').slice(0,10))+' '+(r.ts||'').slice(11,16),esc(r.lab),lvChip(+r.lv),stChip(r),esc(r.by),reactCell(k,r.lab,r.lv,r.act)])):'<p class="mute">Aucune.</p>'}</details>
+ <details><summary>Réglages</summary><p>Liste des opérateurs (un nom par ligne ; proposée à la saisie) :</p><textarea id="op_list" style="width:100%;height:90px">${esc(ops().join('\n'))}</textarea><p>Code pour quitter le mode opérateur (facultatif) : <input id="op_pin" type="password" placeholder="${ALL.pin?'défini — saisir pour changer':'aucun'}" style="width:160px"> <button data-a="op-cfg">Enregistrer les réglages</button> ${ALL.pin?'<button data-a="op-nopin">Supprimer le code</button>':''}</p>
+ <p class="small mute">Pour ouvrir directement l’écran opérateur sur un poste : ajoutez <b>#operateur</b> à la fin de l’adresse du fichier. Le mode opérateur masque les autres onglets ; ce verrouillage est une aide d’organisation, pas une protection informatique.</p></details>`)}
+
+// ---- enregistrement d’un relevé
+const rowNew=(d,h,n)=>{const r=[d,h,n,...Array(8).fill(null),''];while(r.length<12+EX.length)r.push(null);return r};
+function opSave(){const name=($('#op_name').value||'').trim(),d=$('#op_d').value,h=($('#op_h').value||'').trim();
+ if(!name)return alert('Indiquez votre nom ou vos initiales.');if(!d||!h)return alert('La date et l’heure sont obligatoires.');
+ if(pendingOp(CIR).length)return alert('Des réactions sont à valider avant une nouvelle saisie.');
+ const vals={},hv={},bad=[];let any=false;
+ IDS.filter(c=>CH[c].s==='r').forEach(c=>{const el=$('#op'+c);if(!el||el.value.trim()==='')return;const v=num(el.value);if(v==null)bad.push(CH[c].n);else{vals[c]=v;any=true}});
+ IDS.filter(c=>CH[c].s==='h').forEach(c=>['A','B'].forEach(k=>{const el=$('#oph'+c+k);if(!el||el.value.trim()==='')return;const v=num(el.value);if(v==null)bad.push(CH[c].n+' '+k);else{hv[c+k]=v;any=true}}));
+ if(bad.length)return alert('Valeur non numérique : '+bad.join(', '));if(!any)return alert('Saisissez au moins une valeur.');
+ const odd=[...Object.entries(vals).map(([c,v])=>[+c,v]),...Object.entries(hv).map(([k,v])=>[+k.slice(0,-1),v])].filter(([c,v])=>{const L=DB.lim[c]||{};return L.ucl!=null&&L.lcl!=null&&Math.abs(v-(L.cl??v))>3*(L.ucl-L.lcl)}).map(([c,v])=>CH[c].n+' = '+v);
+ if(odd.length&&!confirm('Valeur très éloignée de d’habitude : '+odd.join(', ')+'.\nConfirmer la saisie ?'))return;
+ const i=DB.rows.findIndex(x=>x[0]===d&&x[1]===h),old=i<0?null:[...DB.rows[i]],r=old?[...old]:rowNew(d,h,name);if(!r[2])r[2]=name;
+ Object.entries(vals).forEach(([c,v])=>r[CH[c].i]=v);const com=($('#op_com').value||'').trim();if(com)r[11]=(r[11]?r[11]+' / ':'')+com;
+ let j=-1,oldh=null;
+ if(Object.keys(hv).length){j=DB.hws.findIndex(x=>x[0]===d&&x[1]===h);oldh=j<0?null:[...DB.hws[j]];const hr=oldh?[...oldh]:[d,h,name,null,null,null,null,null,null,null,null,''];if(!hr[2])hr[2]=name;
+  Object.entries(hv).forEach(([k,v])=>{const c=+k.slice(0,-1);hr[CH[c].i['AB'.indexOf(k.slice(-1))]]=v});if(com)hr[11]=(hr[11]?hr[11]+' / ':'')+com;j<0?DB.hws.push(hr):DB.hws[j]=hr}
+ i<0?DB.rows.push(r):DB.rows[i]=r;
+ OPS.name=name;saveOps();if(!ops().includes(name)&&ops().length)ops().push(name);
+ [DB.rows,DB.hws].forEach(a=>a.sort((x,y)=>x[0].localeCompare(y[0])));save();
+ LASTOP={circ:CIR,d,h,name,hadRow:i>=0,old,hadH:j>=0,oldh,hasH:Object.keys(hv).length>0};
+ const chars=[...Object.keys(vals).map(Number),...new Set(Object.keys(hv).map(k=>+k.slice(0,-1)))],A=[];
+ chars.forEach(c=>series(c).filter(o=>o.d===d&&(CH[c].s==='h'?String(o.h).startsWith(h+' '):String(o.h)===h)&&o.al.length).forEach(o=>o.al.forEach(a=>A.push({c,o,a,lv:o.lv,key:akey(c,o,a)}))));
+ const req=A.filter(x=>gof(x.c)!=='i'),inf=A.filter(x=>gof(x.c)==='i');
+ if(inf.length)OPMSG=`ℹ Suivi indicatif hors limite (information, pas de validation requise) : ${[...new Set(inf.map(x=>CH[x.c].n+' ('+x.a.r+')'))].join(' ; ')}. `;
+ if(req.length)openRe(req,'Relevé du '+fd(d)+' à '+h);else{OPMSG='✔ Relevé enregistré — aucune dérive du process. '+OPMSG;draw()}}
+
+// ---- fenêtre de réaction obligatoire
+const dlgOp=document.createElement('dialog');dlgOp.id='dlgop';dlgOp.className='w';document.body.appendChild(dlgOp);dlgOp.addEventListener('cancel',e=>e.preventDefault());
+const grp=list=>{const m=new Map();list.forEach(a=>{const k=a.c+'|'+a.o.d+'|'+a.o.h;if(!m.has(k))m.set(k,{c:a.c,o:a.o,rules:[],lv:0});const g=m.get(k);g.rules.push(a);g.lv=Math.max(g.lv,a.lv)});return[...m.values()]};
+function openRe(list,ctx,fromPend){const G=grp(list);CUR=G;const nm=OPS.name||'';
+ const steps=a=>{const t=actText(a.c,a.a,a.lv).split('\n').map(x=>x.trim()).filter(Boolean);return t.length?t:['Appliquer le plan de réaction du niveau N'+a.lv+' (aucun texte défini : à compléter dans l’onglet Plan de réaction).']};
+ dlgOp.innerHTML=`<h2 class="bad">⚠ Dérive du process — réaction obligatoire</h2><p>${esc(ctx)} · ${esc(CNAME[CIR])}. Appliquez le plan de réaction puis cochez chaque action réalisée. La fenêtre ne se ferme qu’une fois la réaction validée.</p>`
+ +G.map((g,i)=>{const L=DB.lim[g.c]||{},S0=[...new Set(g.rules.flatMap(steps))],top=g.rules.find(a=>a.lv===g.lv),lab=`${CH[g.c].n} — ${top.a.r} (${fd(g.o.d)} ${g.o.h})`;
+  return`<div class="opa opl${g.lv}" data-i="${i}"><h3>${esc(CH[g.c].n)} = <b>${f(g.o.v)}</b> ${lvChip(g.lv)}</h3><p><b class="bad">${g.rules.map(a=>esc(a.a.r)).join(' · ')}</b></p><p class="small mute">LCL ${f(L.lcl)} · UCL ${f(L.ucl)}${L.ti!=null?` · TI ${f(L.ti)} · TS ${f(L.ts)}`:''}</p>
+   <ol class="opsteps">${S0.map(t=>`<li><label><input type="checkbox" data-opck="${i}"> ${esc(t)}</label></li>`).join('')}</ol>
+   ${g.lv>=2?`<label>Personne prévenue (${g.lv===3?'responsable technique et maintenance':'technicien process / qualité'}) *<input data-opwarn="${i}" placeholder="Nom"></label>`:''}
+   <label>Nouvelle mesure après action (facultatif)<input data-opre="${i}" inputmode="decimal"></label><label>Observations<textarea data-opobs="${i}" style="height:54px"></textarea></label>
+   ${g.lv===3?`<details><summary>Aide N3 : causes probables et marche à suivre</summary>${V5.n3Html(V5.n3Model(V5.n3Ctx(top.key,lab)),true)}</details>`:''}</div>`}).join('')
+ +`<label>Réalisé par *<input id="op_by" value="${esc(nm)}"></label><p class="bar" style="margin-top:12px"><button class="pri opbig" id="op_ok" data-a="op-valid" disabled>Valider la réaction</button>${fromPend?'':'<button data-a="op-undo">Annuler ma saisie (erreur de frappe)</button>'}</p><p class="small mute" id="op_hint">Cochez toutes les actions et renseignez les champs marqués *.</p>`;
+ if(!dlgOp.open)dlgOp.showModal();opCheck()}
+function opCheck(){const all=[...dlgOp.querySelectorAll('[data-opck]')].every(x=>x.checked),w=[...dlgOp.querySelectorAll('[data-opwarn]')].every(x=>x.value.trim()),by=($('#op_by')?.value||'').trim(),ok=all&&w&&by;const b=$('#op_ok');if(b)b.disabled=!ok;const h=$('#op_hint');if(h)h.textContent=ok?'Prêt : vous pouvez valider.':'Cochez toutes les actions et renseignez les champs marqués *.'}
+function opValid(){const by=($('#op_by').value||'').trim(),ts=nowIso();
+ CUR.forEach((g,i)=>{const box=dlgOp.querySelector(`[data-i="${i}"]`),S0=[...box.querySelectorAll('[data-opck]')].map(x=>x.parentElement.textContent.trim()),warn=box.querySelector('[data-opwarn]')?.value.trim(),re=box.querySelector('[data-opre]').value.trim(),obs=box.querySelector('[data-opobs]').value.trim();
+  const act=S0.map(s=>'☑ '+s).join('\n')+(warn?'\nPersonne prévenue : '+warn:'')+(re?'\nNouvelle mesure après action : '+re:'')+(obs?'\nObservations : '+obs:'')+'\n[Plan de réaction validé par l’opérateur '+by+']';
+  g.rules.forEach(a=>{DB.react[a.key]={lab:`${CH[a.c].n} — ${a.a.r} (${fd(a.o.d)} ${a.o.h})`,by,lv:g.lv,st:g.lv>=2?'Contenue':'Clôturée',act,ref:'',ts,op:1};
+   DB.audit.push({ts,id:'REACTION '+CNAME[CIR]+' '+CH[a.c].n,act:'plan de réaction validé par l’opérateur',ch:{niveau:['','N'+g.lv],règle:['',a.a.r],opérateur:['',by]}})})});
+ OPS.name=by;saveOps();const n=CUR.length,hi=Math.max(...CUR.map(g=>g.lv));CUR=[];LASTOP=null;dlgOp.close();save();
+ OPMSG=`✔ Réaction validée (${n} caractéristique${n>1?'s':''}). ${hi>=2?'Le responsable doit maintenant clôturer la réaction (statut « Contenue »). ':''}`+OPMSG;draw()}
+function opUndo(){const L=LASTOP;if(!L||!confirm('Annuler le relevé qui vient d’être saisi ?'))return;
+ const i=DB.rows.findIndex(x=>x[0]===L.d&&x[1]===L.h);if(i>=0){if(L.hadRow)DB.rows[i]=L.old;else DB.rows.splice(i,1)}
+ if(L.hasH){const j=DB.hws.findIndex(x=>x[0]===L.d&&x[1]===L.h);if(j>=0){if(L.hadH)DB.hws[j]=L.oldh;else DB.hws.splice(j,1)}}
+ DB.audit.push({ts:nowIso(),id:'RELEVE '+CNAME[CIR]+' '+L.d+' '+L.h,act:'saisie annulée par l’opérateur (avant validation)',ch:{opérateur:['',L.name]}});CUR=[];LASTOP=null;dlgOp.close();save();OPMSG='Saisie annulée.';draw()}
+
+// ---- mode verrouillé, branchements
+const dr0=draw;draw=function(){if(OPM){cur='Saisie opérateur';$('nav').innerHTML='';$('main').innerHTML=V['Saisie opérateur']()}else dr0()};
+const ck=document.onclick;document.onclick=e=>{const b=e.target.closest('button');if(b){const a=b.dataset.a;
+  if(a==='op-save'){opSave();return}if(a==='op-valid'){opValid();return}if(a==='op-undo'){opUndo();return}
+  if(a==='op-pend'){const l=pendingOp(CIR).map(x=>({...x,lv:x.o.lv,key:akey(x.c,x.o,x.a)}));if(l.length)openRe(l,'Réactions en attente',true);return}
+  if(a==='op-enter'){setOPM(true);draw();return}
+  if(a==='op-exit'){if(ALL.pin){const p=prompt('Code pour quitter le mode opérateur :');if(!p||hs(p)!==ALL.pin){alert('Code incorrect.');return}}else if(!confirm('Quitter le mode opérateur ?'))return;setOPM(false);try{history.replaceState(null,'',location.pathname)}catch(_){}cur='Tableau de bord';draw();return}
+  if(a==='op-cfg'){ALL.ops=($('#op_list').value||'').split('\n').map(x=>x.trim()).filter(Boolean);const p=$('#op_pin').value;if(p)ALL.pin=hs(p);save();draw();return}
+  if(a==='op-nopin'){delete ALL.pin;save();draw();return}}
+ ck(e)};
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.op!=null){const c=+d.op,v=num(t.value);const o=$('#ops'+c);if(o)o.innerHTML=t.value.trim()===''?'':v==null?'<b class="bad">Valeur non numérique</b>':prevHtml(c,v)}
+ else if(d.oph!=null){const c=+d.oph,o=$('#ophs'+c),a=num($('#oph'+c+'A').value),b=num($('#oph'+c+'B').value);if(o)o.innerHTML=[['A',a],['B',b]].filter(x=>x[1]!=null).map(([k,v])=>k+' : '+prevHtml(c,v)).join(' &nbsp; ')}
+ else if(t.id==='op_name'){OPS.name=t.value;saveOps()}
+ if(dlgOp.open&&dlgOp.contains(t))opCheck()});
+dlgOp.addEventListener('change',opCheck);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.op!=null){e.preventDefault();const all=[...document.querySelectorAll('input[data-op],input[data-oph]')],i=all.indexOf(e.target);(all[i+1]||document.querySelector('[data-a="op-save"]'))?.focus()}});
+window.V6={prevAl,pendingOp,opSave,openRe,opValid,opUndo,isOPM:()=>OPM};
+})();
+
+draw();
+window.__exp=()=>({ALL:JSON.parse(JSON.stringify(ALL)),OPS:(typeof OPS!=='undefined'?OPS:JSON.parse(localStorage.getItem('sables-op')||'null'))});
+</script></html>

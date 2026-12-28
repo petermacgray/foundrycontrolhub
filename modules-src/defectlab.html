@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DefectLab — Défauts de fonderie · acier moulé sable à vert</title>
+<style>
+  :root{font-family:Inter,system-ui,Segoe UI,sans-serif;color:#0f172a;background:#f1f5f9}
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px;max-width:1180px;margin:0 auto}
+  header{background:#0f172a;color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:14px}
+  h1{margin:0;font-size:22px;letter-spacing:.3px}
+  header p{margin:6px 0 10px;color:#cbd5e1;font-size:13px}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:none;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;background:#334155;color:#e2e8f0}
+  .btn:hover{background:#475569}
+  .btn-dark{background:#ea580c;color:#fff}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  h2{margin:0 0 10px;font-size:16px}
+  h3{margin:8px 0 4px;font-size:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:600}
+  .f-retrait{background:#fee2e2;color:#b91c1c}
+  .f-gaz{background:#e0f2fe;color:#0369a1}
+  .f-sable{background:#fef3c7;color:#b45309}
+  .f-incl{background:#ede9fe;color:#6d28d9}
+  .f-rempl{background:#dcfce7;color:#15803d}
+  .f-dim{background:#f1f5f9;color:#475569}
+  .g1{background:#dcfce7;color:#15803d}.g2{background:#fef3c7;color:#b45309}.g3{background:#fee2e2;color:#b91c1c}
+  .muted{color:#64748b;font-size:12.5px}
+  ul{margin:4px 0;padding-left:18px}
+  li{margin:3px 0;font-size:13px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{border:1px solid #e2e8f0;padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#f8fafc;font-size:12px}
+  .ok{color:#15803d;font-weight:600}.warn{color:#b45309;font-weight:600}.ko{color:#b91c1c;font-weight:600}
+  .obs{display:flex;align-items:flex-start;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer}
+  .obs input{margin-top:2px}
+  .obs.on{background:#ffedd5;border-color:#fb923c}
+  .scorebar{height:10px;background:#f1f5f9;border-radius:5px;overflow:hidden;margin:4px 0 8px}
+  .scorebar>div{height:100%;background:#ea580c;border-radius:5px}
+  .footer{color:#94a3b8;font-size:11.5px;text-align:center;margin:14px 0 4px}
+  .topinput{width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;margin-bottom:10px}
+  input[type=number]{width:110px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px}
+  .role{font-weight:700;color:#0f172a}
+  .defcard{display:grid;grid-template-columns:140px 1fr;gap:12px}
+  @media(max-width:640px){.defcard{grid-template-columns:1fr}}
+  .illus{width:100%;max-width:150px;height:auto}
+  .illus svg{width:100%;height:auto;display:block}
+  .accept{font-size:12.5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin-top:8px}
+  .accept b{color:#0f172a}
+</style>
+</head>
+<body>
+<header>
+  <h1>DefectLab · Défauts de fonderie</h1>
+  <p>Acier moulé au sable à vert — catalogue illustré, diagnostic assisté, paramètres sable, prévention &amp; critères d'acceptation (SCRATA / magnétoscopie) — techniciens, mouleurs, fondeurs &amp; ingénieurs méthode</p>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<div class="footer">DefectLab — outil d'aide au diagnostic des défauts de fonderie d'acier moulé au sable à vert. Rappels métier généraux : toujours confirmer par observation (brute de fonderie, coupe, micro) et par les conditions réelles de coulée et de sable. Les critères d'acceptation sont indicatifs : le niveau applicable est toujours celui convenu avec le client / spécifié sur le plan.</div>
+<script>
+"use strict";
+
+// ================= DÉFAUTS (acier moulé, sable à vert) =================
+// familles : Retrait & massifs / Gaz & soufflures / Sable & surface / Inclusions & propreté / Remplissage & coulée / Dimensionnel
+const DEFAUTS = [
+  {id:"retassure", nom:"Retassure (cavité de retrait)", famille:"Retrait & massifs", gravite:3, etape:"Méthode / coulée",
+   sym:"Cavité interne ramifiée ou affaissement de surface dans un massif, souvent sous l'emprise ; révélée par coupe ou radiographie.",
+   causes:["Masselottage insuffisant ou mal placé (massif non couvert)","Excentreur/passage d'alimentation sous-dimensionné","T° de coulée trop haute (retrait liquide accru)","Refroidissement local ralenti (sable trop chaud, massif isolé)","Nuance à fort retrait (haut carbone, ex. G28Mn6) mal compensée"],
+   actions:[["Méthode","Revoir le calcul de masselottage (module, temps de coulée) ; appliquer un excentreur sur les massifs critiques ; viser chaque massif alimenté en dernier."],
+            ["Fondeur","Baisser la T° de coulée au minimum compatible avec le remplissage ; utiliser une attente/linger pour un remplissage calme."],
+            ["Contrôle","Contrôler par coupe systématique sur les pièces à risque ; tracabilité coulée/empreinte."]],
+   params:["tcoulee","module","masselottage"],
+   scrata:"C (porosité) / non gradué si interne",
+   ndt:"Radiographie (ASTM E446) ou coupe — interne, invisible en MT sauf débouchant",
+   accept:"Retassure débouchante apparente : généralement non acceptable sans réparation convenue (soudure qualifiée). Retassure interne : niveau E446 convenu (ex. niveau 2–3 selon pièce critique)."},
+  {id:"soufflureRetrait", nom:"Soufflures de retrait / piqûres à l'interface", famille:"Retrait & massifs", gravite:2, etape:"Méthode / coulée",
+   sym:"Petites cavités groupées juste sous la peau, souvent sur faces horizontales au contact du sable ; apparaissent à l'usinage.",
+   causes:["Réaction métal/sable en zone de retrait localisé","Contact prolongé métal chaud / sable humide (reprise H₂)","Sable de face mal compacté, surface de moule poreuse"],
+   actions:[["Mouleur","Améliorer la compacité de face ; utiliser facing / sable de face plus fin et propre."],
+            ["Méthode","Augmenter le gradient d'alimentation ; éviter les zones stagnantes chaudes."],
+            ["Fondeur","Réduire le délai de démoulage sur les zones épaisses ; limiter la surchauffe."]],
+   params:["humidite","compacite","tcoulee"],
+   scrata:"C (porosité gazeuse)",
+   ndt:"Visuel après grenaillage + MT (EN 1369) si débouche ; UT/RX si sous-peau",
+   accept:"Plaques SCRATA catégorie C : niveau 1–2 pour surfaces fonctionnelles usinées, 3–4 accepté sur faces brutes non critiques selon accord."},
+  {id:"criques", nom:"Criques / déchirures à chaud", famille:"Retrait & massifs", gravite:3, etape:"Refroidissement",
+   sym:"Fissure dentelée, oxydée, visible sur la brute, souvent dans les angles ou les variations brusques d'épaisseur.",
+   causes:["Contraintes de retrait gêné pendant la solidification (géométrie bridée)","Refroidissement trop rapide et hétérogène","Angles vifs, raccordements insuffisants entre épaisseurs","Résistance du sable trop élevée (le sable ne cède pas au retrait)"],
+   actions:[["Méthode","Adoucir les transitions d'épaisseur, augmenter les rayons ; prévoir des zones de rupture de sable (copeaux creux) pour libérer le retrait."],
+            ["Mouleur","Réduire la résistance à chaud du sable sur les zones bridantes ; vérifier l'homogénéité de compactage."],
+            ["Atelier","Maîtriser le délai de décantage : ne pas décocher trop tôt les pièces à fortes contraintes."]],
+   params:["resistanceChaud","compacite","decantage"],
+   scrata:"Hot tears — non gradué dans A802 : acceptabilité à convenir explicitement",
+   ndt:"MT (EN 1369 / ASTM E125 type I) — indication linéaire très réactive",
+   accept:"Non acceptable en l'état sur pièces sous charge. Réparation par meulage contrôlé (profondeur limite) ou soudure qualifiée + MT de contrôle après réparation ; sinon rebut."},
+  {id:"souffluresGaz", nom:"Soufflures gazeuses (blowholes)", famille:"Gaz & soufflures", gravite:3, etape:"Moulage / coulée",
+   sym:"Cavités lisses, arrondies, à paroi oxydée, de taille variable dans l'épaisseur ; souvent groupées côté sable de face.",
+   causes:["Humidité du sable trop élevée (vapeur en masse)","Sable mal aéré : perméabilité insuffisante","Argile morte / poussières fines en excès (gaz de combustion)","Coulée trop rapide : gaz non évacués","Noyaux mal étuvés ou liant gazeux (résines)"],
+   actions:[["Mouleur","Rétablir humidité et perméabilité cibles ; aérer/sablier le sable, vérifier l'extraction de poussières au malaxage."],
+            ["Noyautage","Contrôler étuvage et stockage des noyaux ; vérifier évents de noyaux (mèches, ports d'aération)."],
+            ["Fondeur","Coulée plus lente et régulière ; vérifier les évents du moule (dégazage en tête)."]],
+   params:["humidite","permeabilite","fines","vitesseCoulee"],
+   scrata:"C (porosité gazeuse)",
+   ndt:"RX (ASTM E446) si internes ; MT si débouchantes",
+   accept:"Sur faces usinées : à éliminer par sur-usinage si la profondeur reste dans la surépaisseur, sinon réparation convenue. Faces brutes : SCRATA C niveau 2–3 typique (niveau 1 pour zones critiques)."},
+  {id:"piquage", nom:"Piqûres / piquage (pinholes hydrogène)", famille:"Gaz & soufflures", gravite:2, etape:"Moulage / coulée",
+   sym:"Micro-trous dispersés en sous-peau (0,5–3 mm), souvent sur faces supérieures ; apparaissent après grenaillage ou à l'usinage.",
+   causes:["Humidité excessive + acier : réaction Al/H₂O ou H₂ dissous","Sable de face humide, ferrailles humides en charge","Atmosphère du four humide, additions/lançage humides, laitier fluide","Moule rebouché trop longtemps avant coulée (reprise d'humidité)"],
+   actions:[["Fondeur","Contrôler H de fonte/acier (bain), carbonyle/laitier ; assurer la calcination ; utiliser Al de calming contrôlé et additions sèches."],
+            ["Mouleur","Réduire l'humidité du sable ; couler sans délai excessif après moulage ; vérifier le stockage couvert du sable et des grains de face."],
+            ["Contrôle","Contrôler le piquage à l'usinage de surface (comparateur visuel) ; corréler avec le sable du jour."]],
+   params:["humidite","permeabilite","delaiMoulage"],
+   scrata:"C (porosité gazeuse)",
+   ndt:"Visuel + MT (indications groupées arrondies, faible intensité)",
+   accept:"Éliminable par grenaillage/meulage léger si sous-cote : acceptable après retouche convenue. SCRATA C niveau 2–3 sur faces non usinées ; zone d'étanchéité : niveau 1 exigé."},
+  {id:"pocheGaz", nom:"Poche de gaz (bulle d'air enfermée)", famille:"Gaz & soufflures", gravite:2, etape:"Coulée",
+   sym:"Soufflure unique de grande taille, à paroi lisse, souvent en position haute ; parfois traversante.",
+   causes:["Turbulence : de l'air est entraîné au remplissage","Coulée interrompue/reprise : deux fronts piègent l'air","Attache du chenal mal éventée (chambre d'air)","Manque d'évents en partie haute de l'emprise"],
+   actions:[["Méthode","Coulée continue sans reprise ; vérifier la hauteur de coulée et le puits ; ajouter des évents hauts sur les grandes surfaces supérieures."],
+            ["Mouleur","Vérifier l'étanchéité du moule (chaque repère de position) et l'éventation du sable en profondeur."],
+            ["Fondeur","Maintenir un jet de coulée constant, au contact du puits d'attente (au point le plus bas, jamais à gorgée sur la bouche)."]],
+   params:["vitesseCoulee","vents"],
+   scrata:"C (porosité gazeuse)",
+   ndt:"RX ou coupe ; MT si débouchante",
+   accept:"Grand défaut débouchant : réparation par soudure qualifiée avec accord client, sinon rebut. Jamais accepté sur faces d'étanchéité ou sous pression."},
+  {id:"penetration", nom:"Pénétration métal / sable", famille:"Sable & surface", gravite:2, etape:"Coulée",
+   sym:"Grains de sable encastrés dans la surface métallique, relief rugueux ; métal logé entre les grains (pén. mécanique) ou réaction (pén. réactionnelle).",
+   causes:["Compacité de moule insuffisante / sable trop grossier","Pression ferrostatique élevée (hauteur de métal importante, pièce haute)","T° de coulée trop haute, maintien long face au massif","Fines insuffisantes pour colmater les interstices"],
+   actions:[["Mouleur","Augmenter la compacité du sable en profondeur et en surface ; utiliser un sable de face plus fin (AFS plus élevé) sur les zones à fortes pressions."],
+            ["Méthode","Réduire la hauteur de pression ferrostatique (coulée en position, attache basse) ; éviter les surfaces chaudes face aux massifs."],
+            ["Fondeur","Réduire la surchauffe et le temps de coulée ; ne pas laisser stagner le métal en pression sur une paroi mince de moule."]],
+   params:["compacite","fines","tcoulee","hauteurMetal"],
+   scrata:"B (inclusions superficielles) / A (rugosité)",
+   ndt:"Visuel + tactile après grenaillage",
+   accept:"Accepté si éliminable par grenaillage + finition sans entamer la surépaisseur d'usinage. Rugueux résiduel : SCRATA A/B niveau 3–4 max sur faces brutes, 1–2 sur faces usinées."},
+  {id:"veines", nom:"Veines / excroissances (silice)", famille:"Sable & surface", gravite:2, etape:"Sable / moulage",
+   sym:"Filaments ou excroissances fines de métal en relief sur la surface, souvent dans les angles ou sur les faces du noyau.",
+   causes:["Expansion de la silice au point de quartz (α→β, ~573 °C) : le sable se déforme, le métal remplit les fissures","Sable de face trop riche en silice sans additif d'obturation","Sable régénéré trop chaud ou trop pur (sans réserves de déformation)","Compacité excessive et homogène (pas de relaxation)"],
+   actions:[["Sable","Introduire des obturateurs/anti-veinage (sable de chrome, olivine, ou additifs à point de fusion local) ; équilibrer le rapport silice/ragréage."],
+            ["Mouleur","Réduire la compacité à chaud des zones critiques ; vérifier le refroidissement du sable régénéré avant réutilisation."],
+            ["Méthode","Orienter les surfaces critiques face à des zones de moule moins chauffées ; éviter les angles fermés face au sable pur silice."]],
+   params:["compacite","tempSable","obturateurs"],
+   scrata:"E (scabs / irrégularités en relief)",
+   ndt:"Visuel ; ébavurage contrôlé",
+   accept:"Retirable à l'ébavurage si fine : acceptable. Veines épaisses ou en zone fonctionnelle : élimination obligatoire + contrôle dimensionnel ; SCRATA E niveau 2–3 selon accord."},
+  {id:"collage", nom:"Collage / sable brûlé (burn-on)", famille:"Sable & surface", gravite:2, etape:"Sable / coulée",
+   sym:"Croûte de sable vitrifiée / agglomérée, très adhérente, exigeant un grenaillage ou meulage agressif ; profondeur parfois > 1 mm.",
+   causes:["T° de coulée élevée (acier ~1550–1620 °C) face au sable silice","Oxydes de fer (FeO) réagissant avec la silice : abaissement du point de fusion","Sable de face usé : argile morte, fines inertes","Sable régénéré trop chaud ou trop pur (sans réserves)"],
+   actions:[["Sable","Utiliser facing de coulée (enduit réfractaire, poudre de coulée) sur les faces du moule et des noyaux ; surveiller l'argile active et le ratio sable régénéré/sable neuf."],
+            ["Fondeur","Limiter la surchauffe ; calmer la fonte, réduire les oxydes (désoxydation propre : Al, SiMn avec discipline d'ordre d'ajout)."],
+            ["Contrôle","Mesurer la profondeur brûlée par coupe ; si récurrent : revoir le facing et l'enduit."]],
+   params:["tcoulee","argileActive","fines","facing"],
+   scrata:"B (inclusions superficielles) / E (scabs)",
+   ndt:"Visuel ; profondeur par coupe locale",
+   accept:"Toute zone brûlée doit être éliminée avant usinage ou acceptation ; profondeur résiduelle dans la surépaisseur d'usinage sinon réparation convenue. SCRATA B/E niveau 2–3 sur faces non usinées."},
+  {id:"croutes", nom:"Croûtes / larmes / ratés de surface (scabs)", famille:"Sable & surface", gravite:2, etape:"Moulage / coulée",
+   sym:"Croûtes de sable inclues dans le métal, décollements de la surface du moule ; ou plis de sable larmoyants (rat tails) sur les faces plates.",
+   causes:["Expansion de silice + couche de surface du moule détachée par les gaz","Choc mécanique du moule avant coulée (manutention, retouches)","Sable trop sec en surface / décapage excessif du moule (érosion locale)","Coulée trop rapide face à la face du moule (surcharge thermique)"],
+   actions:[["Mouleur","Soigner la finition du moule : ne jamais décapiter la surface ; vérifier le serrage du moule et la manutention avant coulée."],
+            ["Sable","Augmenter légèrement l'humidité de face ; équilibrer les gaz de façon homogène (pas de couche de face sèche sur fond humide)."],
+            ["Méthode","Réduire la vitesse locale du métal sur les grandes faces plates (chenal dimensionné, attache évasée)."]],
+   params:["humidite","vitesseCoulee","compacite"],
+   scrata:"E (scabs)",
+   ndt:"Visuel après grenaillage ; MT de la zone décolée (risque de crique sous-jacente)",
+   accept:"Élimination par meulage ; vérifier que la profondeur reste dans la tolérance de finition. SCRATA E : niveau 2 typique sur faces fonctionnelles, 3 toléré ailleurs selon accord."},
+  {id:"erosion", nom:"Érosion du sable (courant de métal)", famille:"Sable & surface", gravite:2, etape:"Coulée",
+   sym:"Cavités, rainures ou manque de matière le long du courant de métal ; sable emporté se retrouve en inclusion en aval.",
+   causes:["Vitesse de métal trop élevée (chenal/attache sous-dimensionnés)","Angles d'attaque du métal trop vifs sur la face du moule","Sable de face de faible résistance à chaud / compacité hétérogène","Coulée directe dans le moule (sans chenal / puits)"],
+   actions:[["Méthode","Redimensionner le système de coulée pour limiter la vitesse locale (bas-de-chaussée, filtre céramique pour casser le jet)."],
+            ["Mouleur","Renforcer la compacité le long des chenaux et aux attache ; utiliser un sable de face plus résistant sur les zones d'impact."],
+            ["Fondeur","Coulée régulière, éviter les à-coups (jet intermittent) qui repartent en érosion."]],
+   params:["vitesseCoulee","resistanceChaud","compacite"],
+   scrata:"B (inclusions superficielles)",
+   ndt:"Visuel + MT sur les zones creusées",
+   accept:"Rainures d'érosion : retouche meulage ou soudure convenue si hors surépaisseur d'usinage. Contrôler systématiquement les inclusions associées en aval (catégorie B SCRATA)."},
+  {id:"baves", nom:"Baves / barbes au plan de joint", famille:"Sable & surface", gravite:1, etape:"Moulage / serrage",
+   sym:"Bavures fines de métal au plan de joint, entre châssis, ou aux abords des noyaux ; parfois déburrage conséquent.",
+   causes:["Plan de joint abîmé ou mal jointé (sable, impuretés, usure châssis)","Serrage du moule insuffisant face à la pression ferrostatique","Noyau mal calé : mouvement pendant la coulée","Sur-coulée : métal remonte au plan de joint"],
+   actions:[["Mouleur","Souffler/nettoyer le plan de joint avant assemblage ; vérifier l'état des châssis et l'appui des frettes de serrage."],
+            ["Méthode","Augmenter la force de bridage ou utiliser des brides/patins de serrage adaptés à la hauteur de métal."],
+            ["Atelier","Ne pas sur-couler : arrêter au repère de coulée ; contrôler le niveau au dauphin (pointeau)."]],
+   params:["serrage","hauteurMetal"],
+   scrata:"— (finition / ébavurage)",
+   ndt:"Visuel + contrôle dimensionnel après ébavurage",
+   accept:"Toujours éliminées à l'ébavurage ; pas de bavure résiduelle admise sur faces d'appui ou filetages. Vérifier cote et état de surface après retouche."},
+  {id:"inclusionsSable", nom:"Inclusions de sable (en masse)", famille:"Inclusions & propreté", gravite:2, etape:"Moulage / coulée",
+   sym:"Sable ou sable aggloméré en inclusion à la coupe, souvent sous la surface, en aval des zones d'érosion ou de décollement.",
+   causes:["Sable décollé du moule/noyau emporté par le métal","Nettoyage insuffisant du moule avant coulée (sable volant, retombées d'ébarbage)","Érosion des chenaux, fragments de noyau non retenus (pas de filtre)","Coulée turbulente qui aspire les débris"],
+   actions:[["Mouleur","Souffler soigneusement les empreintes avant assemblage ; contrôler l'état des noyaux (arêtes non abîmées)."],
+            ["Méthode","Placer un filtre céramique dans le bas de chenal ; prévoir des encoches de rétention des inclusions (couteaux d'écume)."],
+            ["Fondeur","Coulée propre et calme : jamais de retour du jet sur les parois du moule."]],
+   params:["vents","vitesseCoulee","facing"],
+   scrata:"B (inclusions superficielles)",
+   ndt:"RX (ASTM E446) / coupe / MT si débouchantes",
+   accept:"SCRATA B niveau 1–2 pour surfaces fonctionnelles ; niveau 3 possible sur faces brutes selon accord. Inclusions en masse exposées à l'usinage : réparer par soudure qualifiée ou rebut."},
+  {id:"inclusionsLaitier", nom:"Inclusions laitier / scories", famille:"Inclusions & propreté", gravite:2, etape:"Fusion / coulée",
+   sym:"Inclusions non métalliques (laitier, oxydes, ferro-manganèse mal dissous) à la coupe ou en radiographie ; souvent groupées près de la surface supérieure.",
+   causes:["Laitier/pochette non retenu au bocard ou au trou de coulée","Désoxydation incomplète ou mal séquencée (Al, SiMn)","Tuyère / poche mal encrassée : débris relâchés pendant la coulée","Trop-plein du four, battage de laitier en poche"],
+   actions:[["Fondeur","Soigner la désoxydation (ordre et dosage : SiMn puis Al, jamais l'inverse) ; propre le trou de coulée et l'attaque de la poche ; ne jamais couler avec du laitier flottant."],
+            ["Contrôle","Analyse des inclusions à la coupe ; corréler avec la sequence de désoxydation du bain."],
+            ["Méthode","Prévoir des crasses d'écume en bas-de-chaussée et un filtre ; éviter les faces critiques en position haute."]],
+   params:["deoxydation","poche","filtre"],
+   scrata:"B (inclusions superficielles)",
+   ndt:"RX (ASTM E446) / UT ; MT si débouchantes",
+   accept:"Surfaces fonctionnelles : SCRATA B niveau 1–2. En masse sur pièce critique : niveau E446 1–2 ; réparation par soudure qualifiée soumise à accord client."},
+  {id:"manque", nom:"Manque de matière (coulée incomplète)", famille:"Remplissage & coulée", gravite:3, etape:"Coulée",
+   sym:"Pièce incomplète : extrémités, zones minces ou hautes non remplies ; arêtes arrondies, métal figé en bout de course.",
+   causes:["T° de coulée trop basse / attente excessive (métal figé)","Système de coulée sous-dimensionné (vitesse/section)","Sable trop froid / moule très humide (choc thermique local)","Épaisseurs trop minces face au rayon thermique de la nuance"],
+   actions:[["Fondeur","Augmenter la T° de coulée de 20–40 °C ; couler dès que le métal est prêt (pas d'attente en poche)."],
+            ["Méthode","Recalculer le système de coulée (section, vitesse) pour les zones minces ; envisager des attentes masselottées sur les arêtes fines."],
+            ["Mouleur","Vérifier qu'aucun évent bouché ne crée de contre-pression d'air en fin de remplissage."]],
+   params:["tcoulee","vitesseCoulee","humidite"],
+   scrata:"D (laps & cold shuts) si fronts partiellement soudés / manque = rebut",
+   ndt:"Visuel évident + contrôle dimensionnel",
+   accept:"Manque de matière = rebut (pas d'acceptation possible sauf reprise par apport de métal convenue et rare). Cold shut associé : catégorie D SCRATA, niveau 1–2 sur pièces critiques, jamais sur zones sous pression."},
+  {id:"repliFroid", nom:"Repli froid / soudure incomplète", famille:"Remplissage & coulée", gravite:2, etape:"Coulée",
+   sym:"Ligne ou pli visible où deux fronts de métal se sont rencontrés sans se souder ; souvent oxydé, en zone mince ou en fin de remplissage.",
+   causes:["Deux fronts de métal froids se rejoignent (contournement d'un noyau)","T° insuffisante / vitesse de coulée trop lente","Géométrie : fronts contraints par des passages minces","Délai entre fronts trop long (coulée hésitante)"],
+   actions:[["Méthode","Revoir le remplissage pour réunir les fronts tôt et chauds ; éventuellement couler par le bas (bain) pour éviter les fronts séparés."],
+            ["Fondeur","Coulée rapide et continue dès le début ; T° suffisante pour maintenir les fronts liquides jusqu'à la jonction."],
+            ["Contrôle","Marquer les zones de repli et corréler avec la carte de remplissage ; ajuster la position de coulée (angle d'attaque)."]],
+   params:["tcoulee","vitesseCoulee"],
+   scrata:"D (laps & cold shuts)",
+   ndt:"Visuel ; MT très adapté (indication linéaire nette) ; RX",
+   accept:"Cold shut traversant ou en zone fonctionnelle : non acceptable. SCRATA D niveau 1–2 pour pièces critiques ; replis superficiels retouchables admis niveau 3 sur faces brutes selon accord."},
+  {id:"gouttes", nom:"Gouttes / projections métalliques", famille:"Remplissage & coulée", gravite:1, etape:"Coulée",
+   sym:"Gouttelettes ou projections de métal figées sur la surface de la pièce ou sur le sable de face ; parfois détachées en inclusion.",
+   causes:["Turbulence au remplissage (jet libre, retombée sur les parois)","Coulée intermittente : le métal projeté se fige avant d'être recouvert","Passage d'attache trop rapide (vitesse locale excessive)","Coulée au jet (sans puits/bain d'attente)"],
+   actions:[["Méthode","Dimensionner puits et bains pour absorber le jet ; réduire la vitesse d'attaque sur les grandes surfaces."],
+            ["Fondeur","Coulée régulière, sans à-coups ; garder le jet dans le puits, jamais en jet libre sur le sable."],
+            ["Atelier","Retenir au grenaillage ; vérifier les zones sous-jacentes (goutte parfois creuse en dessous)."]],
+   params:["vitesseCoulee","poche"],
+   scrata:"E (scabs / irrégularités en relief)",
+   ndt:"Visuel ; MT sous les gouttes retirées",
+   accept:"Élimination au grenaillage/meulage systématique ; vérifier absence de soufflure sous-jacente par MT sur zones critiques."},
+  {id:"voilement", nom:"Voilement / déformation au démoulage", famille:"Dimensionnel", gravite:1, etape:"Décantage / finition",
+   sym:"Pièce hors tolérances géométriques (flèche, banane, ovalisation) après décantage ; visible au contrôle ou à l'assemblage.",
+   causes:["Décantage trop précoce sur pièces à contraintes","Supportage inadapté au refroidissement (poids sur zones chaudes)","Géométrie dissymétrique / contraintes résiduelles de coulée","Retouches thermiques ou rectifications tardives"],
+   actions:[["Atelier","Respecter le délai de décantage selon module et nuance ; laisser refroidir sur support adapté (sable, chevrons)."],
+            ["Méthode","Prévoir des sur-cotes de retouche sur les zones à risque ; redresser à chaud si nécessaire (jamais à froid sur acier)."],
+            ["Contrôle","Mesurer systématiquement les cotes critiques au contrôle final ; corriger la méthode si récurrent."]],
+   params:["decantage","supportage"],
+   scrata:"— (dimensionnel, hors SCRATA)",
+   ndt:"Contrôle dimensionnel / métrologie (hors CND)",
+   accept:"Selon tolérances de fusion normées (ISO 8062 / CT général) et tolérances géométriques du plan. Redressage à chaud autorisé puis contrôle CND des zones bridées."}
+];
+
+const FAMILLES = ["Retrait & massifs","Gaz & soufflures","Sable & surface","Inclusions & propreté","Remplissage & coulée","Dimensionnel"];
+
+// ================= ILLUSTRATIONS SVG PAR DÉFAUT =================
+const ST = '#8d99ae'; // acier
+const DF = '#dc2626'; // défaut
+function pic(inner){
+  return `<svg class="illus" viewBox="0 0 150 110" xmlns="http://www.w3.org/2000/svg" role="img">
+    <rect width="150" height="110" fill="#f8fafc"/>
+    ${inner}
+  </svg>`;
+}
+const ILLUS = {};
+// légende commune : rouge = défaut, beige = sable
+ILLUS.retaure = ILLUS.retassure = pic(`
+  <rect x="55" y="30" width="70" height="60" rx="4" fill="${ST}"/>
+  <rect x="20" y="30" width="35" height="35" rx="4" fill="${ST}"/>
+  <rect x="10" y="10" width="25" height="25" fill="#e0cda5" stroke="#b0916a"/>
+  <path d="M75 45 l12 10 l-8 8 l14 10 M85 50 l10 4" stroke="${DF}" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M95 60 q6 6 12 2" stroke="${DF}" stroke-width="3" fill="none"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Massif sans masselotte → cavité ramifiée</text>`);
+ILLUS.soufflureRetrait = pic(`
+  <rect x="15" y="30" width="120" height="50" rx="4" fill="${ST}"/>
+  <rect x="15" y="24" width="120" height="8" fill="#e0cda5" stroke="#b0916a"/>
+  ${[30,50,70,90,110].map(x=>`<circle cx="${x}" cy="38" r="4.5" fill="${DF}"/>`).join("")}
+  ${[40,60,80,100].map(x=>`<circle cx="${x}" cy="48" r="3" fill="${DF}" opacity=".7"/>`).join("")}
+  <text x="8" y="105" font-size="9" fill="#64748b">Cavités groupées juste sous la peau (face au sable)</text>`);
+ILLUS.criques = pic(`
+  <path d="M20 20 h60 v30 h50 v40 h-110 z" fill="${ST}" stroke="#64748b"/>
+  <path d="M80 50 l-8 -8 l6 -6 l-10 -5 l4 -6" stroke="${DF}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M30 85 l10 -6 l-6 -8 l12 -4" stroke="${DF}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Fissures dentelées aux angles / variations d'épaisseur</text>`);
+ILLUS.souffluresGaz = pic(`
+  <rect x="15" y="30" width="120" height="55" rx="4" fill="${ST}"/>
+  <circle cx="55" cy="55" r="9" fill="#fff" stroke="${DF}" stroke-width="2.5"/>
+  <circle cx="80" cy="65" r="7" fill="#fff" stroke="${DF}" stroke-width="2.5"/>
+  <circle cx="95" cy="45" r="6" fill="#fff" stroke="${DF}" stroke-width="2.5"/>
+  <circle cx="40" cy="70" r="5" fill="#fff" stroke="${DF}" stroke-width="2.5"/>
+  <circle cx="110" cy="62" r="4" fill="#fff" stroke="${DF}" stroke-width="2.5"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Cavités lisses arrondies, paroi oxydée</text>`);
+ILLUS.piquage = pic(`
+  <rect x="15" y="40" width="120" height="40" rx="4" fill="${ST}"/>
+  ${Array.from({length:14},(_,i)=>`<circle cx="${25+i*8}" cy="46" r="2" fill="${DF}"/>`).join("")}
+  ${Array.from({length:7},(_,i)=>`<circle cx="${30+i*13}" cy="53" r="1.6" fill="${DF}" opacity=".7"/>`).join("")}
+  <text x="8" y="105" font-size="9" fill="#64748b">Micro-trous 0,5–3 mm dispersés en sous-peau</text>`);
+ILLUS.pocheGaz = pic(`
+  <path d="M15 45 h120 v35 h-120 z" fill="${ST}"/>
+  <path d="M15 45 q30 -22 120 0 z" fill="${ST}"/>
+  <circle cx="75" cy="35" r="13" fill="#fff" stroke="${DF}" stroke-width="3"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Soufflure unique de grande taille, en position haute</text>`);
+ILLUS.penetration = pic(`
+  <rect x="15" y="25" width="120" height="55" fill="${ST}"/>
+  <rect x="15" y="80" width="120" height="10" fill="#e0cda5" stroke="#b0916a"/>
+  ${Array.from({length:11},(_,i)=>`<circle cx="${22+i*11}" cy="80" r="2.5" fill="#b0916a"/>`).join("")}
+  <path d="M25 80 l4 8 M60 80 l3 9 M100 80 l4 7" stroke="${DF}" stroke-width="2.5"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Grains de sable encastrés dans la peau métallique</text>`);
+ILLUS.veines = pic(`
+  <rect x="15" y="55" width="120" height="30" fill="${ST}"/>
+  <path d="M20 55 l10 -8 M45 55 l8 -12 M70 55 l10 -7 M100 55 l7 -10 M120 55 l8 -6" stroke="${DF}" stroke-width="2.5" fill="none"/>
+  <path d="M15 55 h120" stroke="#64748b" stroke-width="2"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Excroissances fines de métal (angles, faces de noyau)</text>`);
+ILLUS.collage = pic(`
+  <rect x="15" y="50" width="120" height="35" fill="${ST}"/>
+  <path d="M15 50 h120 v-8 l-15 -5 l-30 6 l-25 -8 l-30 5 l-20 -3 z" fill="#e0cda5" stroke="${DF}" stroke-width="2"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Croûte de sable brûlé / vitrifiée adhérente</text>`);
+ILLUS.croutes = pic(`
+  <rect x="15" y="55" width="120" height="30" fill="${ST}"/>
+  <path d="M30 55 l12 -7 l10 7 z" fill="#e0cda5" stroke="${DF}" stroke-width="2"/>
+  <path d="M70 52 q15 4 30 0 M80 58 q10 3 18 0" stroke="${DF}" stroke-width="2.5" fill="none"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Scab détaché + larmes de sable (rat tails) sur face plate</text>`);
+ILLUS.erosion = pic(`
+  <path d="M15 25 h120 v30 h-120 z" fill="${ST}"/>
+  <path d="M25 55 q10 -10 20 0 q10 -14 22 0 q12 -9 20 0 l0 -0 v5 h-62 z" fill="#f1f5f9" stroke="${DF}" stroke-width="2.5" fill="none"/>
+  <path d="M25 55 q10 -10 20 0 q10 -14 22 0 q12 -9 20 0" stroke="${DF}" stroke-width="3" fill="none"/>
+  <path d="M15 15 h120" stroke="#0369a1" stroke-width="3" marker-end="url(#ar)"/>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#0369a1"/></marker></defs>
+  <text x="8" y="105" font-size="9" fill="#64748b">Rainures creusées le long du courant de métal</text>`);
+ILLUS.baves = pic(`
+  <rect x="15" y="45" width="60" height="45" fill="${ST}"/>
+  <rect x="75" y="45" width="60" height="45" fill="${ST}"/>
+  <rect x="70" y="47" width="12" height="4" fill="${DF}"/>
+  <rect x="72" y="88" width="8" height="5" fill="${DF}"/>
+  <path d="M15 45 h135" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Bavures fines au plan de joint (châssis / noyaux)</text>`);
+ILLUS.inclusionsSable = pic(`
+  <rect x="15" y="30" width="120" height="55" rx="4" fill="${ST}"/>
+  <path d="M50 55 l8 -6 l6 7 l5 -5 l4 6 z" fill="#e0cda5" stroke="${DF}" stroke-width="2"/>
+  <circle cx="95" cy="65" r="6" fill="#e0cda5" stroke="${DF}" stroke-width="2"/>
+  <circle cx="70" cy="70" r="4" fill="#e0cda5" stroke="${DF}" stroke-width="1.5"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Amas de sable en inclusion dans la masse (coupe)</text>`);
+ILLUS.inclusionsLaitier = pic(`
+  <path d="M15 35 h120 v40 h-120 z" fill="${ST}"/>
+  <path d="M15 35 q60 -18 120 0 z" fill="${ST}"/>
+  ${[[50,42],[70,38],[90,41],[110,45],[60,50]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="3.5" fill="#fff" stroke="${DF}" stroke-width="2"/>`).join("")}
+  <text x="8" y="105" font-size="9" fill="#64748b">Inclusions laitier/scories groupées près de la face supérieure</text>`);
+ILLUS.manque = pic(`
+  <path d="M15 40 h120 v45 h-120 z" fill="${ST}"/>
+  <path d="M135 40 l-14 8 q10 12 -6 20 l20 3 z" fill="#f8fafc" stroke="${DF}" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Extrémité / zone mince non remplie (profil attendu en pointillé)</text>`);
+ILLUS.repliFroid = pic(`
+  <rect x="15" y="35" width="120" height="45" fill="${ST}"/>
+  <rect x="60" y="50" width="25" height="18" fill="#e0cda5" stroke="#b0916a"/>
+  <path d="M25 40 q18 20 35 22 M135 40 q-15 18 -32 20" stroke="#0369a1" stroke-width="2" fill="none"/>
+  <path d="M60 42 q10 15 12 33" stroke="${DF}" stroke-width="3" fill="none" stroke-dasharray="5 3"/>
+  <text x="8" y="105" font-size="9" fill="#64748b">Deux fronts froids se rencontrent sans se souder (ligne oxydée)</text>`);
+ILLUS.gouttes = pic(`
+  <rect x="15" y="55" width="120" height="30" fill="${ST}"/>
+  ${[[35,52],[55,50],[80,52],[105,49],[120,53]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${DF}"/>`).join("")}
+  ${[[45,48],[90,46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="${DF}" opacity=".7"/>`).join("")}
+  <text x="8" y="105" font-size="9" fill="#64748b">Gouttelettes / projections figées sur la surface</text>`);
+ILLUS.voilement = pic(`
+  <path d="M20 70 q40 -28 110 -22" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M20 62 q40 -26 110 -18 l-2 8 q-65 -8 -105 15 z" fill="${ST}" stroke="${DF}" stroke-width="2"/>
+  <path d="M128 45 l16 -2" stroke="${DF}" stroke-width="2" marker-end="url(#ar2)"/>
+  <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="${DF}"/></marker></defs>
+  <text x="8" y="105" font-size="9" fill="#64748b">Flèche / déformation vs géométrie nominale (pointillé)</text>`);
+
+function illus(id){
+  const s = ILLUS[id];
+  return s ? `<div class="illus">${s}</div><p class="muted" style="margin:4px 0 0;font-size:10.5px">Schéma indicatif — <span style="color:${DF}">rouge</span> = défaut, beige = sable</p>` : "";
+}
+
+// ================= OBSERVATIONS (moteur de diagnostic) =================
+const OBS = [
+  {id:"caviteMassif", t:"Cavité ou affaissement dans un massif / sous l'emprise", p:{"retassure":5,"soufflureRetrait":2}},
+  {id:"piquresSousPeau", t:"Petits trous groupés juste sous la peau (à l'usinage)", p:{"piquage":5,"soufflureRetrait":3}},
+  {id:"trousArrondis", t:"Trous lisses et arrondis dans l'épaisseur (gaz)", p:{"souffluresGaz":5,"pocheGaz":2,"piquage":2}},
+  {id:"bulleUnique", t:"Soufflure unique de grande taille en position haute", p:{"pocheGaz":5,"souffluresGaz":2}},
+  {id:"grainsIncrustes", t:"Grains de sable incrustés dans la surface", p:{"penetration":5,"collage":3,"inclusionsSable":2}},
+  {id:"excroissancesFines", t:"Excroissances / filaments fins de métal en relief", p:{"veines":5,"baves":2}},
+  {id:"crouteAdherente", t:"Croûte de sable très adhérente, vitrifiée", p:{"collage":5,"croutes":2}},
+  {id:"plisSable", t:"Décollements / larmes de sable sur faces plates", p:{"croutes":5,"inclusionsSable":2}},
+  {id:"rainuresErosion", t:"Rainures / cavités le long du courant de métal", p:{"erosion":5,"inclusionsSable":2}},
+  {id:"sableEnCoupe", t:"Sable en inclusion dans la masse (à la coupe)", p:{"inclusionsSable":5,"erosion":3}},
+  {id:"inclusionsBlanches", t:"Inclusions non métalliques type laitier/scorie", p:{"inclusionsLaitier":5}},
+  {id:"bavureJoint", t:"Bavure fine au plan de joint / autour des noyaux", p:{"baves":5}},
+  {id:"extremitesVides", t:"Extrémités ou zones minces non remplies", p:{"manque":5,"repliFroid":2}},
+  {id:"ligneNonSoudure", t:"Ligne de jonction visible, deux fronts non soudés", p:{"repliFroid":5,"manque":2}},
+  {id:"projections", t:"Gouttelettes / projections de métal figées", p:{"gouttes":5}},
+  {id:"fissureDentelee", t:"Fissure dentelée, oxydée, visible sur la brute", p:{"criques":5}},
+  {id:"pieceDeformee", t:"Pièce déformée / hors tolérances après décantage", p:{"voilement":5}}
+];
+
+// ================= PARAMÈTRES SABLE À VERT (acier) =================
+const PARAMS = [
+  {id:"humidite", label:"Humidité", unit:"%", min:2.5, max:4.0, note:"Acier : sable à vert plus sec que fonte. Trop bas : croûtes ; trop haut : soufflures & piquage."},
+  {id:"compacite", label:"Compacité", unit:"%", min:35, max:45, note:"Mesurée au contrôle densité ; faible = pénétration, excès = veines/criques."},
+  {id:"permeabilite", label:"Perméabilité", unit:"AFS", min:80, max:150, note:"Acier gaz beaucoup (H₂O + réactions) : viser haut. Bas = soufflures."},
+  {id:"argileActive", label:"Argile active (bentonite)", unit:"%", min:6, max:10, note:"Sous = sable mort, érosion ; sur = gaz, coût. Reactivation Na/K selon l'eau."},
+  {id:"fines", label:"Poussières fines (<200 µm inertes)", unit:"%", min:8, max:12, note:"Sur = gaz, pénétration de gaz ; sous = surface rugueuse, pénétration métal."},
+  {id:"sableNeuf", label:"Apport sable neuf", unit:"%/jour", min:2, max:5, note:"Renouvellement pour équilibrer argile morte et expansions (point de quartz)."},
+  {id:"tempSable", label:"T° du sable au moulage", unit:"°C", min:20, max:40, note:"Chaud = humidité instable, veines ; mesurer en boucle et refroidir le régénéré."},
+  {id:"tcoulee", label:"T° de coulée acier", unit:"°C", min:1540, max:1620, note:"Selon nuance & module. Haut = retrait, pénétration, collage ; bas = manque, repli."},
+  {id:"vitesseCoulee", label:"Vitesse de remplissage (moyenne)", unit:"kg/s", min:2, max:8, note:"Règle par pièce (module, sections minces) ; excès = érosion & turbulence."},
+  {id:"delaiMoulage", label:"Délai moulage→coulée", unit:"min", min:0, max:60, note:"Long = reprise d'humidité et gaz ; le moule perd ses propriétés de face."}
+];
+
+// ================= ACCEPTABILITÉ — SCRATA (ASTM A802) =================
+const SCRATA = [
+  ["A","Rugosité de surface","Surface naturelle de la pièce après grenaillage.","penetration","1 = exigeant (faces usinées/étanchéité) · 2–3 = standard faces fonctionnelles · 4–5 = faces brutes non critiques"],
+  ["B","Inclusions superficielles","Matériau non métallique piégé à la surface (sable, laitier).","inclusionsSable","1–2 = faces fonctionnelles · 3 admis sur faces brutes selon accord"],
+  ["C","Porosité gazeuse","Indications de gaz à la surface de la pièce.","souffluresGaz","1 = critique · 2 = standard · 3–4 toléré hors zones d'étanchéité"],
+  ["D","Plis / cold shuts","Irrégularités de surface type aspect froissé (fronts non soudés).","repliFroid","1–2 = pièces critiques · jamais admis en zone sous pression"],
+  ["E","Scabs","Irrégularités de surface légèrement en relief (croûtes, veines).","croutes","1–2 = standard · 3 selon accord sur faces non usinées"],
+  ["F","Fers de chapelle","Traces de fers de chapelle / chills internes.","—","Selon accord ; traitement par meulage ou soudure convenue"],
+  ["G","Finition / dressage thermique","Surface après enlèvement oxycoupage / arc-air.","—","Qualité de dressage à spécifier ; MT obligatoire après dressage thermique"],
+  ["H","Finition / dressage mécanique","Surface après dressage mécanique (meulage, fraisage).","—","Meulage maîtrisé : pas d'entaille > tolérance de finition"],
+  ["J","Soudures","Traces de soudures réparatrices totalement ou partiellement dressées.","criques","Réparation par soudure à qualifier (mode op, MT/RX après soudure)"],
+  ["—","Hot tears (criques)","Non graduées dans A802 : acceptabilité toujours à convenir explicitement.","criques","Base : refus sur pièces sous charge ; réparation qualifiée possible"]
+];
+
+// ================= ACCEPTABILITÉ — MAGNÉTOSCOPIE (EN 1369 / ASTM E125-E709) =================
+const MT = [
+  ["Criques / déchirures à chaud (indications linéaires très ramifiées)","Type I (E125)","Non acceptable à quelque niveau que ce soit sur pièces sous charge. Réparation meulage contrôlé ou soudure qualifiée + MT de re-contrôle."],
+  ["Cold shuts / replis froids","Linéaire (E125)","Généralement non acceptable si traversants ou en zone fonctionnelle ; petits replis superficiels retouchables selon accord."],
+  ["Inclusions sable/laitier (linéaires ou groupées)","Types E125 (inclusions)","Limitées en longueur et densité selon niveau de qualité convenu (EN 1369 : classes par taille/densité)."],
+  ["Soufflures / porosités débouchantes","Type arrondi","Limites en nombre et diamètre selon classe convenue ; zones d'étanchéité : exigence renforcée (souvent zéro)."],
+  ["Bavures, veines, gouttes (après retouche)","Retouche de finition","Retouche systématique + MT de la zone retouchée pour vérifier l'absence d'indication cachée."],
+  ["Réparations par soudure","Zones soudées","MT obligatoire après soudure (et éventuellement RX) : aucune indication linéaire admise dans la réparation."]
+];
+
+// ================= UI =================
+let tab = 0, filtreFamille = "Tous", recherche = "", obsCochees = {}, mesures = {};
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function badgeFamille(f){const cls={"Retrait & massifs":"f-retrait","Gaz & soufflures":"f-gaz","Sable & surface":"f-sable","Inclusions & propreté":"f-incl","Remplissage & coulée":"f-rempl","Dimensionnel":"f-dim"}[f]||"f-dim";return `<span class="pill ${cls}">${f}</span>`;}
+function badgeGravite(g){return `<span class="pill g${g}">${g===1?"Mineur":g===2?"Sérieux":"Critique"}</span>`;}
+
+function statut(v,p){if(v==null||v==="")return null;const n=+v;if(n<p.min)return"bas";if(n>p.max)return"haut";return"ok";}
+
+function tabDiagnostic(){
+  let html = `<div class="card"><h2>Diagnostic assisté</h2>
+    <p class="muted">Cochez ce que vous observez sur la brute de fonderie (ou à la coupe / usinage). DefectLab classe les défauts les plus probables.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px">
+    ${OBS.map(o=>`<label class="obs ${obsCochees[o.id]?"on":""}"><input type="checkbox" ${obsCochees[o.id]?"checked":""} onchange="obsCochees['${o.id}']=this.checked;render()"><span>${esc(o.t)}</span></label>`).join("")}
+    </div>
+    <div style="margin-top:10px"><button class="btn" onclick="obsCochees={};render()">Réinitialiser</button></div></div>`;
+  const nb = Object.values(obsCochees).filter(Boolean).length;
+  if(!nb){
+    html += `<div class="card"><p class="muted">Aucune observation cochée — les résultats apparaîtront ici.</p></div>`;
+  } else {
+    const scores = {};
+    OBS.forEach(o=>{if(obsCochees[o.id])Object.entries(o.p).forEach(([d,w])=>scores[d]=(scores[d]||0)+w);});
+    const max = Math.max(...Object.values(scores));
+    const classe = Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    html += `<div class="card"><h2>Défauts les plus probables (${nb} observation${nb>1?"s":""})</h2>`;
+    classe.forEach(([id,s],i)=>{
+      const d = DEFAUTS.find(x=>x.id===id); if(!d)return;
+      html += `<div style="margin-bottom:10px;padding:10px;border:1px solid #e2e8f0;border-radius:8px" class="defcard">
+        <div>${illus(id)}</div>
+        <div>
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3 style="margin:0">${i+1}. ${d.nom}</h3><span>${badgeFamille(d.famille)} ${badgeGravite(d.gravite)}</span></div>
+        <div class="scorebar"><div style="width:${Math.round(100*s/max)}%"></div></div>
+        <p class="muted" style="margin:4px 0">${esc(d.sym)}</p>
+        <p class="muted" style="margin:0">→ Voir le Catalogue pour causes et remèdes, l'onglet Acceptabilité pour les critères SCRATA / MT.</p></div></div>`;
+    });
+    html += `</div>`;
+  }
+  return html;
+}
+
+function tabCatalogue(){
+  let html = `<div class="card"><h2>Catalogue illustré des défauts — acier moulé sable à vert</h2>
+    <input class="topinput" placeholder="Rechercher un défaut, une cause, un remède…" value="${esc(recherche)}" oninput="recherche=this.value;render()">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+    ${["Tous",...FAMILLES].map(f=>`<button class="btn ${filtreFamille===f?"btn-dark":""}" style="${filtreFamille===f?"":"background:#fff;color:#334155;border:1px solid #cbd5e1"}" onclick="filtreFamille='${f}';render()">${f}</button>`).join("")}
+    </div></div>`;
+  const q = recherche.toLowerCase();
+  DEFAUTS.filter(d => (filtreFamille==="Tous"||d.famille===filtreFamille) &&
+    (!q || (d.nom+" "+d.sym+" "+d.causes.join(" ")+" "+d.actions.map(a=>a[1]).join(" ")).toLowerCase().includes(q)))
+  .forEach(d=>{
+    html += `<div class="card">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h2>${d.nom}</h2>
+        <span>${badgeFamille(d.famille)} ${badgeGravite(d.gravite)} <span class="pill f-dim">${d.etape}</span></span></div>
+      <div class="defcard" style="margin-top:8px">
+        <div>${illus(d.id)}</div>
+        <div>
+          <p class="muted" style="margin:0 0 6px"><b>Apparence :</b> ${esc(d.sym)}</p>
+          <div class="grid2">
+            <div><h3>Causes probables</h3><ul class="muted">${d.causes.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>
+            <div><h3>Remèdes par rôle</h3><ul class="muted">${d.actions.map(a=>`<li><span class="role">${a[0]} :</span> ${esc(a[1])}</li>`).join("")}</ul></div>
+          </div>
+          <p class="muted" style="margin:8px 0 0"><b>Paramètres à surveiller :</b> ${d.params.map(p=>{const pm=PARAMS.find(x=>x.id===p);return pm?esc(pm.label):esc(p);}).join(" · ")}</p>
+          <div class="accept"><b>Acceptabilité :</b> ${esc(d.accept)}<br>
+          <b>Référentiel :</b> SCRATA ${esc(d.scrata)} · CND : ${esc(d.ndt)}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  return html;
+}
+
+function tabAcceptabilite(){
+  let html = `<div class="card"><h2>Critères d'acceptation — vue d'ensemble</h2>
+    <p class="muted">Deux grands référentiels s'appliquent aux pièces en acier moulé : le <b>visuel par comparaison SCRATA (ASTM A802)</b> pour l'état de surface, et les <b>CND</b> — magnétoscopie (EN 1369 / ASTM E709, photos de référence E125), radiographie (ASTM E446), ressuage (EN 1371-1) — pour les indications internes ou débouchantes. <b>Le niveau applicable est toujours celui spécifié sur le plan ou convenu avec le client.</b> Les valeurs ci-dessous sont des pratiques courantes, indicatives.</p></div>`;
+
+  html += `<div class="card"><h2>SCRATA / ASTM A802 — catégories de comparaison visuelle</h2>
+    <p class="muted">Neuf catégories graduées de 1 (exigeant) à 5 (tolérant), plus des exemples non gradués (hot tears, dressage au burin) dont l'acceptabilité se négocie explicitement entre fonderie et client.</p>
+    <table><tr><th>Cat.</th><th>Désignation</th><th>Description</th><th>Niveaux usuels (indicatif)</th></tr>`;
+  SCRATA.forEach(([c,n,desc,def,acc])=>{
+    const d = DEFAUTS.find(x=>x.id===def);
+    html += `<tr><td><span class="pill f-dim">${c}</span></td><td><b>${esc(n)}</b>${d?`<br><span class="muted">→ défaut lié : ${esc(d.nom)}</span>`:""}</td><td>${esc(desc)}</td><td class="muted">${esc(acc)}</td></tr>`;
+  });
+  html += `</table>
+  <p class="muted" style="margin-top:8px">Méthode : la surface grenaillée de la pièce est comparée aux plaques SCRATA sous éclairage normalisé ; le niveau exigé est porté sur le plan (ex. « catégorie C niveau 2 sur toutes les faces usinées »).</p></div>`;
+
+  html += `<div class="card"><h2>Magnétoscopie (MT) — indications et acceptabilité</h2>
+    <p class="muted">Référentiels : <b>EN 1369</b> (fonderie — contrôle par particules magnétiques, niveaux de qualité convenus), <b>ASTM E709</b> (guide de mise en œuvre), <b>ASTM E125</b> (photos de référence des types d'indications sur pièces ferreuses), <b>ASTM A275</b> (acier moulé). Règle de base : toute indication linéaire suspecte doit être levée (réexamen, meulage contrôlé, ou CND complémentaire).</p>
+    <table><tr><th>Type d'indication</th><th>Référence</th><th>Acceptabilité usuelle</th></tr>`;
+  MT.forEach(([t,ref,acc])=>{
+    html += `<tr><td><b>${esc(t)}</b></td><td>${esc(ref)}</td><td class="muted">${esc(acc)}</td></tr>`;
+  });
+  html += `</table>
+    <p class="muted" style="margin-top:8px"><b>Après retouche ou soudure :</b> re-contrôle MT systématique de la zone réparable. Les indications arrondies isolées (porosité, inclusion) se limitent en nombre/taille ; les indications linéaires (criques, cold shuts) sont en pratique éliminatoires si elles restent après meulage superficiel.</p></div>`;
+
+  html += `<div class="card"><h2>Tableau de correspondance par défaut</h2>
+    <table><tr><th>Défaut DefectLab</th><th>Catégorie SCRATA</th><th>CND adapté</th><th>Acceptation indicative</th></tr>`;
+  DEFAUTS.forEach(d=>{
+    html += `<tr><td><b>${esc(d.nom)}</b></td><td>${esc(d.scrata)}</td><td class="muted">${esc(d.ndt)}</td><td class="muted">${esc(d.accept)}</td></tr>`;
+  });
+  html += `</table>
+  <p class="muted" style="margin-top:8px"><b>Autres CND utiles :</b> radiographie ASTM E446 (niveaux de sévérité 1–5, porosités/inclusions internes), ressuage EN 1371-1 (surface non ferromagnétique ou complément MT), ultrasons (ASTM A609 pour acier moulé) pour masses internes.</p></div>`;
+  return html;
+}
+
+function tabParametres(){
+  let html = `<div class="card"><h2>Paramètres clés — sable à vert pour acier</h2>
+    <p class="muted">Saisissez vos mesures du jour : chaque écart est signalé et les défauts associés sont rappelés. Complément du tableau de bord SandLab.</p>
+    <table><tr><th>Paramètre</th><th>Cible (indicatif)</th><th>Mesure</th><th>Avis</th></tr>`;
+  PARAMS.forEach(p=>{
+    const st = statut(mesures[p.id],p);
+    const cls = st==="ok"?"ok":st==="bas"?"warn":st==="haut"?"ko":"";
+    const avis = st==="ok"?"Dans la plage":st==="bas"?`Bas — attention : ${esc(p.note)}`:st==="haut"?`Haut — attention : ${esc(p.note)}`:"—";
+    html += `<tr><td><b>${p.label}</b><br><span class="muted">${esc(p.note)}</span></td>
+      <td>${p.min} – ${p.max} ${p.unit}</td>
+      <td><input type="number" step="any" value="${mesures[p.id]!=null?mesures[p.id]:""}" oninput="mesures['${p.id}']=this.value===''?null:+this.value;render()"></td>
+      <td class="${cls}">${avis}</td></tr>`;
+  });
+  html += `</table></div>`;
+  const ecarts = PARAMS.filter(p=>statut(mesures[p.id],p)&&statut(mesures[p.id],p)!=="ok");
+  if(ecarts.length){
+    html += `<div class="card"><h2>Risques de défauts liés à vos écarts</h2><ul>`;
+    ecarts.forEach(p=>{
+      const defs = DEFAUTS.filter(d=>d.params.includes(p.id));
+      html += `<li><b>${p.label}</b> hors plage → défauts associés : ${defs.map(d=>esc(d.nom)).join(" · ")||"(aucun lien direct dans ce catalogue)"}</li>`;
+    });
+    html += `</ul></div>`;
+  }
+  return html;
+}
+
+function tabPrevention(){
+  const etapes = [
+    ["Sable / malaxage","Contrôler humidité, argile active, fines, T° du sable à chaque poste ; refroidir le régénéré ; équilibrer apports de sable neuf et bentonite."],
+    ["Moulage","Compacité homogène (pas de sur-compacité en face) ; facing propre ; soufflage soigneux des empreintes ; moule coulé sans délai excessif."],
+    ["Noyautage","Étuvage complet des noyaux ; évents de noyaux dégagés ; manutention sans choc des arêtes ; enduits réfractaires sur surfaces chaudes."],
+    ["Méthode","Système de coulée dimensionné (vitesse locale) ; puits et bains ; masselottage par modules ; évents en tête ; filtre céramique si propreté critique."],
+    ["Fusion / coulée","Désoxydation séquencée ; T° de coulée au juste besoin ; coulée continue, jet dans le puits ; aucune coulée avec laitier flottant ; arrêt au repère."],
+    ["Décantage / finition","Délai de décantage selon module et nuance ; supportage adapté ; grenaillage puis contrôle des cotes critiques et des surfaces à risque."],
+    ["Acceptation","Spécifier le niveau SCRATA par zone sur le plan ; MT/RX sur zones critiques définies ; tracer chaque réparation (meulage, soudure qualifiée) avec re-contrôle."]
+  ];
+  return `<div class="card"><h2>Prévention par étape — checklist atelier</h2>
+    <p class="muted">Points de contrôle systématiques pour prévenir les défauts avant qu'ils n'apparaissent.</p>
+    ${etapes.map(e=>`<div style="padding:10px 0;border-bottom:1px solid #e2e8f0"><h3>${e[0]}</h3><p class="muted" style="margin:4px 0">${esc(e[1])}</p></div>`).join("")}
+    </div>
+    <div class="card"><h2>Règles d'or de l'acier en sable à vert</h2>
+    <ul class="muted">
+      <li>L'acier dégage beaucoup plus de gaz que la fonte : <b>perméabilité haute, humidité basse</b>.</li>
+      <li>La silice passe le point de quartz (~573 °C) : prévoir obturateurs/anti-veinage sur les zones critiques.</li>
+      <li>La pression ferrostatique de l'acier liquide est élevée : <b>compacité en profondeur</b> contre la pénétration.</li>
+      <li>Couler vite mais sans turbulence : le jet reste au puits, le remplissage est continu, les fronts chauds se soudent.</li>
+      <li>Un défaut de surface raconte toujours une histoire de face de moule ; un défaut interne une histoire de méthode ou de métal.</li>
+      <li>En acceptation : une indication linéaire ne se « tolère » jamais — on l'élimine et on la re-contrôle.</li>
+    </ul></div>`;
+}
+
+// Export / import JSON
+function exporter(){
+  const data = {version:2, date:new Date().toISOString(), observations:Object.keys(obsCochees).filter(k=>obsCochees[k]), mesures, filtreFamille};
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "defectlab-constat.json"; a.click(); URL.revokeObjectURL(a.href);
+}
+function importer(ev){
+  const f = ev.target.files[0]; if(!f)return;
+  const r = new FileReader();
+  r.onload = () => {try{
+    const d = JSON.parse(r.result);
+    obsCochees = {}; (d.observations||[]).forEach(o=>obsCochees[o]=true);
+    mesures = d.mesures||{};
+    render();
+  }catch(e){alert("Fichier invalide : "+e.message);}};
+  r.readAsText(f);
+}
+
+const TABS = ["Diagnostic","Catalogue","Acceptabilité","Paramètres sable","Prévention"];
+function render(){
+  document.getElementById("nav").innerHTML = TABS.map((t,i)=>`<button class="btn ${tab===i?"btn-dark":""}" onclick="tab=${i};render()">${t}</button>`).join("")
+    + `<button class="btn" style="background:#1e293b" onclick="exporter()">Export JSON</button>
+       <label class="btn" style="background:#334155">Import JSON<input type="file" accept=".json" style="display:none" onchange="importer(event)"></label>`;
+  const bodies = [tabDiagnostic,tabCatalogue,tabAcceptabilite,tabParametres,tabPrevention];
+  document.getElementById("app").innerHTML = bodies[tab]();
+}
+render();
+
+window.__exp=()=>({observations:Object.keys(obsCochees).filter(k=>obsCochees[k]),mesures,filtreFamille});
+window.__imp=d=>{obsCochees={};(d.observations||[]).forEach(o=>obsCochees[o]=true);mesures=d.mesures||{};if(d.filtreFamille!==undefined)filtreFamille=d.filtreFamille;render()};
+(function(){const R0=render;try{const s=localStorage.getItem('fch_defectlab_v1');if(s)window.__imp(JSON.parse(s))}catch(e){}
+render=function(){R0();try{localStorage.setItem('fch_defectlab_v1',JSON.stringify(window.__exp()))}catch(e){}}})();
+</script>
+</body>
+</html>

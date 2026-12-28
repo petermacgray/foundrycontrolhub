@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Suivi des Demandes de Prix — Safe Metal</title>
+<style>
+:root {
+  --navy: #0e2a47;
+  --navy-2: #16395f;
+  --steel: #5c6b7a;
+  --orange: #f39200;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #1c2733;
+  --ok: #2e9e5b;
+  --warn: #e6a817;
+  --late: #d64545;
+  --border: #dde3e9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+header.top { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; border-bottom: 4px solid var(--orange); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .logo { width: 42px; height: 42px; background: var(--orange); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #fff; letter-spacing: 1px; }
+.brand h1 { font-size: 19px; font-weight: 700; letter-spacing: .5px; }
+.brand small { display: block; font-size: 11px; color: #9db4cc; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; }
+nav.tabs { display: flex; gap: 6px; }
+nav.tabs button { background: rgba(255,255,255,.08); color: #dce6f0; border: 1px solid rgba(255,255,255,.15); padding: 9px 18px; border-radius: 6px; cursor: pointer; font-size: 13.5px; font-weight: 600; }
+nav.tabs button.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+main { padding: 22px 28px; max-width: 1400px; margin: 0 auto; }
+h2.section { font-size: 16px; color: var(--navy); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; border-left: 4px solid var(--orange); padding-left: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; border-top: 3px solid var(--steel); }
+.kpi .val { font-size: 28px; font-weight: 800; color: var(--navy); }
+.kpi .lbl { font-size: 12px; color: var(--steel); text-transform: uppercase; letter-spacing: .5px; margin-top: 2px; }
+.kpi.ok { border-top-color: var(--ok); } .kpi.ok .val { color: var(--ok); }
+.kpi.warn { border-top-color: var(--warn); } .kpi.warn .val { color: var(--warn); }
+.kpi.late { border-top-color: var(--late); } .kpi.late .val { color: var(--late); }
+.kpi.orange { border-top-color: var(--orange); } .kpi.orange .val { color: var(--orange); }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th { background: var(--navy); color: #fff; padding: 9px 8px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
+td { padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:hover td { background: #f0f4f8; }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11.5px; font-weight: 700; color: #fff; white-space: nowrap; }
+.badge.late { background: var(--late); } .badge.warn { background: var(--warn); }
+.badge.ok { background: var(--ok); } .badge.info { background: var(--steel); }
+.badge.orange { background: var(--orange); } .badge.done { background: var(--navy); }
+.btn { background: var(--orange); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 13px; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: var(--navy); } .btn.gray { background: var(--steel); }
+.btn.small { padding: 5px 10px; font-size: 12px; }
+.btn.danger { background: var(--late); }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+input, select, textarea { padding: 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 13.5px; font-family: inherit; background: #fff; color: var(--text); }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--orange); border-color: var(--orange); }
+label { font-size: 12px; font-weight: 700; color: var(--steel); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .3px; }
+.grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.full { grid-column: 1 / -1; }
+.timeline { position: relative; margin: 10px 0 4px; }
+.steps { display: flex; gap: 4px; }
+.step { flex: 1; height: 10px; border-radius: 3px; background: #e2e8ee; position: relative; }
+.step.done { background: var(--ok); } .step.current { background: var(--orange); } .step.late { background: var(--late); }
+.datesline { display: flex; gap: 4px; margin-top: 3px; }
+.datesline span { flex: 1; font-size: 9.5px; color: var(--steel); text-align: center; }
+.backdrop { display: none; position: fixed; inset: 0; background: rgba(14,42,71,.55); z-index: 50; }
+.backdrop.show { display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 30px 10px; }
+.modal { background: #fff; border-radius: 10px; width: min(860px, 100%); padding: 22px; border-top: 5px solid var(--orange); }
+.modal h3 { color: var(--navy); margin-bottom: 16px; font-size: 17px; }
+.modal .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.offre-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1.4fr auto; gap: 8px; align-items: end; margin-bottom: 8px; padding: 10px; background: #f6f8fa; border: 1px solid var(--border); border-radius: 6px; }
+.bar-wrap { background: #e2e8ee; border-radius: 5px; height: 12px; overflow: hidden; margin: 4px 0; }
+.bar { height: 100%; background: var(--navy); }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.chart-row { display: grid; grid-template-columns: 260px 1fr; gap: 22px; }
+@media (max-width: 800px) { .chart-row { grid-template-columns: 1fr; } }
+.legend { font-size: 12px; color: var(--steel); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.muted { color: var(--steel); font-size: 12px; }
+.help { background: #fdf3e3; border: 1px solid #f0d9a8; border-radius: 8px; padding: 12px 16px; font-size: 12.5px; color: #7a5b12; margin-bottom: 18px; }
+.tag-st { font-weight: 700; color: var(--navy); }
+.progressbar { width: 120px; }
+textarea { width: 100%; min-height: 60px; }
+.gantt { margin-top: 8px; }
+.gantt .g-row { display: grid; grid-template-columns: 200px 1fr; gap: 10px; align-items: center; margin-bottom: 6px; }
+.gantt .track { position: relative; height: 18px; background: #e2e8ee; border-radius: 4px; }
+.gantt .seg { position: absolute; top: 0; height: 100%; border-radius: 4px; }
+.gantt .dl { position: absolute; top: -4px; width: 2px; height: 26px; background: var(--late); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">SM</div>
+    <div>
+      <h1>Suivi des Demandes de Prix</h1>
+      <small>Safe Metal — Bureau des méthodes / Devis</small>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button id="tabDash" class="active" onclick="showTab('dash')">Tableau de bord</button>
+    <button id="tabList" onclick="showTab('list')">Demandes</button>
+    <button id="tabSettings" onclick="showTab('settings')">Paramètres / JSON</button>
+  </nav>
+</header>
+<main>
+  <!-- ============ TABLEAU DE BORD ============ -->
+  <section id="view-dash">
+    <div class="cards" id="kpis"></div>
+    <div class="panel">
+      <h2 class="section">Avancement des demandes en cours</h2>
+      <div id="dashProgress"></div>
+    </div>
+    <div class="panel">
+      <h2 class="section">Répartition par statut</h2>
+      <div class="chart-row">
+        <div>
+          <svg id="donut" width="220" height="220" viewBox="0 0 42 42"></svg>
+        </div>
+        <div id="donutLegend" class="legend"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 class="section">Planning — délais standard vs estimation</h2>
+      <p class="muted" style="margin-bottom:8px">Barre bleue : temps écoulé depuis la réception. Trait rouge : date limite standard (J+<span id="dlBrut"></span> brut / J+<span id="dlUsine"></span> usiné). Barre orange : délai estimé annoncé au client (J+<span id="dlEstBrut"></span> brut / J+<span id="dlEstUsine"></span> usiné).</p>
+      <div class="gantt" id="gantt"></div>
+    </div>
+  </section>
+
+  <!-- ============ LISTE DES DEMANDES ============ -->
+  <section id="view-list" style="display:none">
+    <div class="help">💡 Délais standard : <b>2 semaines (brut)</b> et <b>4 semaines (usiné)</b> à compter de la réception de la demande. Estimation : <b>1 semaine (brut)</b> et <b>2 semaines (usiné)</b>. Objectif : mesurer les écarts pour être plus rapides.</div>
+    <div class="toolbar">
+      <button class="btn" onclick="openForm()">+ Nouvelle demande</button>
+      <button class="btn ghost" onclick="exportJSON()">⬇ Exporter JSON</button>
+      <button class="btn gray" onclick="document.getElementById('importFile').click()">⬆ Importer JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSONFile(event)">
+      <span style="flex:1"></span>
+      <input type="search" id="search" placeholder="🔍 Client, référence…" oninput="renderList()" style="min-width:200px">
+      <select id="filterStatut" onchange="renderList()">
+        <option value="">Tous statuts</option>
+        <option value="encours">En cours</option>
+        <option value="warn">Délai proche</option>
+        <option value="late">En retard</option>
+        <option value="done">Offre remise au client</option>
+      </select>
+      <select id="filterType" onchange="renderList()">
+        <option value="">Brut &amp; usiné</option>
+        <option value="brut">Brut de fonderie</option>
+        <option value="usine">Usiné</option>
+      </select>
+    </div>
+    <table id="tbl"></table>
+  </section>
+
+  <!-- ============ PARAMÈTRES ============ -->
+  <section id="view-settings" style="display:none">
+    <div class="panel">
+      <h2 class="section">Délais de référence (en jours)</h2>
+      <div class="grid-form">
+        <div><label>Délai standard — Brut</label><input type="number" id="setBrut" min="1"></div>
+        <div><label>Délai standard — Usiné</label><input type="number" id="setUsine" min="1"></div>
+        <div><label>Délai estimation — Brut</label><input type="number" id="setEstBrut" min="1"></div>
+        <div><label>Délai estimation — Usiné</label><input type="number" id="setEstUsine" min="1"></div>
+      </div>
+      <div class="actions" style="margin-top:14px"><button class="btn" onclick="saveSettings()">Enregistrer les paramètres</button></div>
+    </div>
+    <div class="panel">
+      <h2 class="section">Données JSON</h2>
+      <p class="muted" style="margin-bottom:10px">Exportez pour sauvegarder ou transférer toutes les demandes et paramètres. Importez un fichier JSON exporté depuis cet outil pour restaurer les données. Les données sont aussi conservées localement dans le navigateur (localStorage).</p>
+      <div class="toolbar">
+        <button class="btn" onclick="exportJSON()">⬇ Exporter JSON</button>
+        <button class="btn gray" onclick="document.getElementById('importFile2').click()">⬆ Importer JSON</button>
+        <input type="file" id="importFile2" accept=".json,application/json" style="display:none" onchange="importJSONFile(event)">
+        <button class="btn gray" onclick="toggleJsonArea()" id="btnArea">Afficher / modifier le JSON</button>
+      </div>
+      <textarea id="jsonArea" style="display:none; min-height:220px; font-family:monospace; font-size:12px"></textarea>
+      <div class="toolbar" style="display:none" id="jsonActions">
+        <button class="btn" onclick="applyJsonArea()">✔ Charger ce JSON</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FORMULAIRE ============ -->
+<div class="backdrop" id="backdrop">
+  <div class="modal">
+    <h3 id="formTitle">Nouvelle demande de prix</h3>
+    <div class="grid-form">
+      <div><label>Référence interne *</label><input id="f_ref" placeholder="ex : DEV-2026-001"></div>
+      <div><label>Client *</label><input id="f_client" placeholder="Nom du client"></div>
+      <div><label>Type de pièce</label>
+        <select id="f_type"><option value="brut">Brut de fonderie</option><option value="usine">Usiné</option></select></div>
+      <div><label>Date réception demande client *</label><input type="date" id="f_dateReception"></div>
+      <div><label>Date réception documents / spécifications</label><input type="date" id="f_dateDocs"></div>
+      <div><label>Éléments doc./specs</label>
+        <select id="f_docStatut" onchange="updateDocHint()">
+          <option value="complet">✅ Tous les éléments reçus</option>
+          <option value="incomplet">⚠️ Éléments incomplets</option>
+          <option value="manquant">❌ Éléments manquants</option>
+          <option value="non">Pas encore réceptionnés</option>
+        </select></div>
+      <div><label>Sous-traitance</label><select id="f_st" onchange="toggleST()"><option value="non">Non</option><option value="oui">Oui</option></select></div>
+      <div><label>Date envoi en sous-traitance</label><input type="date" id="f_dateEnvoiST"></div>
+      <div><label>Date remise offre au commerce</label><input type="date" id="f_dateCommerce"></div>
+      <div><label>Date remise offre au client</label><input type="date" id="f_dateClient"></div>
+      <div><label>Estimation devis (€)</label><input type="number" id="f_estMontant" step="0.01" min="0" placeholder="ex : 12500.00"></div>
+      <div><label>Délai estimé annoncé (semaines)</label><input type="number" id="f_estDelai" min="1" step="0.5" placeholder="auto selon type"></div>
+      <div class="full"><label>Éléments manquants / à demander au client</label><textarea id="f_docManquants" placeholder="ex : plan coté GD&T, matière, quantity annuelle, norme de contrôle…" oninput="updateDocHint()"></textarea></div>
+      <div class="full"><label>Réserves / conditions (à mentionner sur le devis)</label><textarea id="f_reserves" placeholder="ex : hors traitement de surface, mini de série 50 pcs, validity 30 jours…"></textarea></div>
+      <div class="full"><label>Notes internes</label><textarea id="f_notes"></textarea></div>
+    </div>
+    <div id="stBlock" style="display:none; margin-top:14px">
+      <label style="margin-bottom:8px">Offres de sous-traitance reçues (généralement 3 minimum ; 1 ou 2 possible)</label>
+      <div id="offresContainer"></div>
+      <button class="btn small gray" onclick="addOffreRow()" style="margin-top:6px">+ Ajouter une offre ST</button>
+    </div>
+    <div class="actions">
+      <button class="btn danger" id="btnDelete" onclick="deleteCurrent()" style="display:none; margin-right:auto">Supprimer</button>
+      <button class="btn gray" onclick="closeForm()">Annuler</button>
+      <button class="btn" onclick="saveForm()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== ÉTAT ===================== */
+const DEFAULTS = { delaiBrut: 14, delaiUsine: 28, estBrut: 7, estUsine: 14 };
+let settings = Object.assign({}, DEFAULTS);
+let demandes = [];
+let currentId = null;
+
+function load() {
+  try {
+    const raw = localStorage.getItem("sm-devis");
+    if (raw) { const d = JSON.parse(raw); settings = Object.assign({}, DEFAULTS, d.settings || {}); demandes = d.demandes || []; }
+    else { demandes = demoData(); persist(); }
+  } catch (e) { demandes = demoData(); }
+}
+function persist() { localStorage.setItem("sm-devis", JSON.stringify({ settings, demandes })); }
+function uid() { return "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+function demoData() {
+  const t = new Date();
+  const iso = d => d.toISOString().slice(0, 10);
+  const ago = n => { const x = new Date(t); x.setDate(x.getDate() - n); return iso(x); };
+  return [
+    { id: uid(), ref: "DEV-2026-001", client: "Komatsu Europe", type: "brut", dateReception: ago(18), dateDocs: ago(16), docStatut: "complet", docManquants: "", sousTraitance: "oui", dateEnvoiST: ago(15),
+      offresST: [{ fournisseur: "Fonderie A", dateReception: ago(9), montant: 8450, remarque: "Meilleur prix" }, { fournisseur: "Fonderie B", dateReception: ago(8), montant: 9200, remarque: "" }],
+      dateCommerce: "", dateClient: "", estimation: { montant: 11200, delaiSemaines: 1 }, reserves: "Prix brut de fonderie, hors usinage. Validité 30 jours.", notes: "" },
+    { id: uid(), ref: "DEV-2026-002", client: "Alstom Transport", type: "usine", dateReception: ago(20), dateDocs: ago(19), docStatut: "complet", docManquants: "", sousTraitance: "non", dateEnvoiST: "", offresST: [],
+      dateCommerce: ago(3), dateClient: ago(1), estimation: { montant: 27400, delaiSemaines: 2 }, reserves: "Usinage inclus, contrôle dimensionnel CCQ.", notes: "Client urgent, possibilité de réduire le délai." },
+    { id: uid(), ref: "DEV-2026-003", client: "Volvo CE", type: "usine", dateReception: ago(8), dateDocs: ago(7), docStatut: "incomplet", docManquants: "Plan coté GD&T et quantity annuelle manquants.", sousTraitance: "oui", dateEnvoiST: ago(6),
+      offresST: [{ fournisseur: "Usineur X", dateReception: "", montant: "", remarque: "en attente" }],
+      dateCommerce: "", dateClient: "", estimation: { montant: "", delaiSemaines: 2 }, reserves: "", notes: "" }
+  ];
+}
+
+/* ===================== LOGIQUE DÉLAIS ===================== */
+function delaiStandard(d) { return d.type === "brut" ? settings.delaiBrut : settings.delaiUsine; }
+function delaiEstimation(d) { return d.type === "brut" ? settings.estBrut : settings.estUsine; }
+function dateLimite(d) { const x = new Date(d.dateReception); x.setDate(x.getDate() + delaiStandard(d)); return x; }
+function joursEcart(d) { return Math.floor((new Date(d.dateClient || todayISO()) - new Date(d.dateReception)) / 86400000); }
+function todayISO() { return new Date().toISOString().slice(0, 10); }
+function docsComplets(d) { return !!d.dateDocs && d.docStatut === "complet"; }
+function docsBadge(d) {
+  const map = {
+    complet:  ["ok", "Docs complets"],
+    incomplet: ["warn", "Docs incomplets"],
+    manquant: ["late", "Éléments manquants"],
+    non: ["info", "Docs non réceptionnés"]
+  };
+  const m = map[d.docStatut] || map.non;
+  return `<span class="badge ${m[0]}" title="${esc(d.docManquants || "")}">${m[1]}</span>`;
+}
+
+function progression(d) {
+  const steps = [
+    { lbl: "Récep. demande", ok: !!d.dateReception },
+    { lbl: "Doc./specs", ok: docsComplets(d) },
+    { lbl: "Envoi ST", ok: d.sousTraitance === "oui" ? !!d.dateEnvoiST : null },
+    { lbl: "Offres ST", ok: d.sousTraitance === "oui" ? d.offresST.filter(o => o.dateReception).length > 0 : null },
+    { lbl: "Offre commerce", ok: !!d.dateCommerce },
+    { lbl: "Offre client", ok: !!d.dateClient }
+  ];
+  const actifs = steps.filter(s => s.ok !== null);
+  const done = actifs.filter(s => s.ok).length;
+  return { steps, pct: actifs.length ? Math.round(done / actifs.length * 100) : 0 };
+}
+function statut(d) {
+  if (d.dateClient) return "done";
+  const dl = dateLimite(d);
+  const now = new Date(todayISO());
+  const reste = Math.ceil((dl - now) / 86400000);
+  if (reste < 0) return "late";
+  if (reste <= 5) return "warn";
+  return "encours";
+}
+function statutLabel(s) { return { late: "En retard", warn: "Délai proche", encours: "En cours", done: "Offre remise" }[s]; }
+function fmt(d) { return d ? d.split("-").reverse().join("/") : "—"; }
+
+/* ===================== ONGLETS ===================== */
+function showTab(t) {
+  ["dash", "list", "settings"].forEach(v => {
+    document.getElementById("view-" + v).style.display = v === t ? "" : "none";
+    document.getElementById("tab" + v[0].toUpperCase() + v.slice(1)).classList.toggle("active", v === t);
+  });
+  if (t === "dash") renderDash();
+  if (t === "list") renderList();
+  if (t === "settings") renderSettings();
+}
+
+/* ===================== TABLEAU DE BORD ===================== */
+function renderDash() {
+  document.getElementById("dlBrut").textContent = settings.delaiBrut;
+  document.getElementById("dlUsine").textContent = settings.delaiUsine;
+  document.getElementById("dlEstBrut").textContent = settings.estBrut;
+  document.getElementById("dlEstUsine").textContent = settings.estUsine;
+  const list = demandes;
+  const counts = { late: 0, warn: 0, encours: 0, done: 0 };
+  list.forEach(d => counts[statut(d)]++);
+  const avg = (() => {
+    const done = list.filter(d => d.dateClient);
+    if (!done.length) return "—";
+    const ms = done.reduce((s, d) => s + (new Date(d.dateClient) - new Date(d.dateReception)), 0) / done.length;
+    return (ms / 86400000).toFixed(1) + " j";
+  })();
+  const withEst = list.filter(d => d.estimation && d.estimation.montant);
+  const totalEst = withEst.reduce((s, d) => s + (+d.estimation.montant || 0), 0);
+  const docsKo = list.filter(d => d.docStatut === "incomplet" || d.docStatut === "manquant").length;
+  const docsOk = list.filter(d => d.docStatut === "complet").length;
+  document.getElementById("kpis").innerHTML = `
+    <div class="kpi"><div class="val">${list.length}</div><div class="lbl">Demandes totales</div></div>
+    <div class="kpi orange"><div class="val">${counts.encours + counts.warn}</div><div class="lbl">En cours de chiffrage</div></div>
+    <div class="kpi late"><div class="val">${counts.late}</div><div class="lbl">En retard</div></div>
+    <div class="kpi warn"><div class="val">${counts.warn}</div><div class="lbl">Échéance ≤ 5 jours</div></div>
+    <div class="kpi done"><div class="val">${counts.done}</div><div class="lbl">Offres remises au client</div></div>
+    <div class="kpi ok"><div class="val">${avg}</div><div class="lbl">Délai moyen réalisé</div></div>
+    <div class="kpi ok"><div class="val">${docsOk}</div><div class="lbl">Docs complets reçus</div></div>
+    <div class="kpi late"><div class="val">${docsKo}</div><div class="lbl">Docs incomplets / manquants</div></div>
+    <div class="kpi"><div class="val">${withEst.length ? totalEst.toLocaleString("fr-FR") + " €" : "—"}</div><div class="lbl">Estimations cumulées</div></div>`;
+
+  // avancement
+  const enc = list.filter(d => statut(d) !== "done");
+  document.getElementById("dashProgress").innerHTML = enc.length ? enc.map(d => {
+    const p = progression(d), s = statut(d);
+    return `<div style="margin-bottom:14px">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px">
+        <b style="color:var(--navy)">${esc(d.ref)} — ${esc(d.client)}</b>
+        <span class="muted">${d.type === "brut" ? "Brut" : "Usiné"} · limite ${fmt(dateLimite(d).toISOString().slice(0,10))} ·
+          <span class="badge ${s === 'late' ? 'late' : s === 'warn' ? 'warn' : 'info'}">${statutLabel(s)}</span></span>
+      </div>
+      <div class="steps">${p.steps.map(st =>
+        `<div class="step ${st.ok === null ? '' : st.ok ? 'done' : (s === 'late' ? 'late' : 'current')}" title="${st.lbl}"></div>`).join("")}</div>
+      <div class="datesline">${p.steps.map(st => `<span>${st.ok === null ? "N/A" : st.lbl}</span>`).join("")}</div>
+      <div class="bar-wrap"><div class="bar" style="width:${p.pct}%; background:${p.pct === 100 ? 'var(--ok)' : 'var(--orange)'}"></div></div>
+      <div class="muted">Avancement : ${p.pct}%</div>
+    </div>`;
+  }).join("") : '<p class="muted">Aucune demande en cours.</p>';
+
+  // donut
+  const svg = document.getElementById("donut");
+  const colors = { late: "#d64545", warn: "#e6a817", encours: "#5c6b7a", done: "#0e2a47" };
+  const total = list.length || 1;
+  let off = 25, segs = "";
+  Object.keys(counts).forEach(k => {
+    if (!counts[k]) return;
+    const len = counts[k] / total * 100;
+    segs += `<circle r="15.915" cx="21" cy="21" fill="transparent" stroke="${colors[k]}" stroke-width="7" stroke-dasharray="${len} ${100 - len}" stroke-dashoffset="${off}"></circle>`;
+    off -= len;
+  });
+  svg.innerHTML = segs + `<text x="21" y="20" text-anchor="middle" font-size="7" font-weight="700" fill="#0e2a47">${list.length}</text><text x="21" y="27" text-anchor="middle" font-size="3.5" fill="#5c6b7a">demandes</text>`;
+  document.getElementById("donutLegend").innerHTML = Object.keys(counts).map(k =>
+    `<div style="margin:6px 0"><span class="dot" style="background:${colors[k]}"></span>${statutLabel(k)} : <b>${counts[k]}</b></div>`).join("");
+
+  // gantt
+  const sorted = [...list].sort((a, b) => (a.dateReception < b.dateReception ? 1 : -1)).slice(0, 12);
+  const all = sorted.flatMap(d => [new Date(d.dateReception), dateLimite(d)]);
+  const min = new Date(Math.min(...all)), max = new Date(Math.max(...all));
+  const span = (max - min) / 86400000 || 1;
+  const pos = dt => Math.max(0, Math.min(100, (new Date(dt) - min) / (max - min) * 100));
+  document.getElementById("gantt").innerHTML = sorted.map(d => {
+    const p0 = pos(d.dateReception);
+    const dl = dateLimite(d);
+    const pDL = pos(dl);
+    const estEnd = new Date(d.dateReception); estEnd.setDate(estEnd.getDate() + (d.estimation && d.estimation.delaiSemaines ? d.estimation.delaiSemaines * 7 : delaiEstimation(d)));
+    const pEst = pos(estEnd);
+    const end = d.dateClient ? pos(d.dateClient) : Math.max(p0, pos(todayISO()));
+    const col = statut(d) === "done" ? "var(--ok)" : statut(d) === "late" ? "var(--late)" : "var(--navy)";
+    return `<div class="g-row"><div class="muted" title="${esc(d.client)}"><b style="color:var(--navy)">${esc(d.ref)}</b> · ${esc(d.client).slice(0, 18)}</div>
+      <div class="track">
+        <div class="seg" style="left:${p0}%; width:${Math.max(1, end - p0)}%; background:${col}" title="Écoulé : ${joursEcart(d)} j"></div>
+        <div class="seg" style="left:${p0}%; width:${Math.max(0.5, pEst - p0)}%; background:var(--orange); opacity:.55; top:4px; height:10px" title="Délai estimé"></div>
+        <div class="dl" style="left:${pDL}%" title="Limite standard ${fmt(dl.toISOString().slice(0,10))}"></div>
+      </div></div>`;
+  }).join("") || '<p class="muted">Aucune donnée.</p>';
+}
+
+/* ===================== LISTE ===================== */
+function renderList() {
+  const q = (document.getElementById("search").value || "").toLowerCase();
+  const fs = document.getElementById("filterStatut").value;
+  const ft = document.getElementById("filterType").value;
+  const list = demandes.filter(d => {
+    if (q && !(d.ref + " " + d.client).toLowerCase().includes(q)) return false;
+    if (fs && statut(d) !== fs) return false;
+    if (ft && d.type !== ft) return false;
+    return true;
+  });
+  const rows = list.map(d => {
+    const p = progression(d), s = statut(d);
+    const stOffres = d.sousTraitance === "oui"
+      ? `<span class="badge ${d.offresST.filter(o => o.dateReception).length >= 3 ? 'ok' : d.offresST.filter(o => o.dateReception).length > 0 ? 'warn' : 'late'}">${d.offresST.filter(o => o.dateReception).length}/${d.offresST.length} offres ST reçues</span>`
+      : '<span class="badge info">Sans ST</span>';
+    return `<tr>
+      <td><b style="color:var(--navy)">${esc(d.ref)}</b><br><span class="muted">${esc(d.client)}</span></td>
+      <td>${d.type === "brut" ? "Brut" : "Usiné"}</td>
+      <td>${fmt(d.dateReception)}<br>${docsBadge(d)}<br><span class="muted">Docs : ${fmt(d.dateDocs)}</span></td>
+      <td>${d.sousTraitance === "oui" ? "Envoi ST : " + fmt(d.dateEnvoiST) : "—"}<br>${stOffres}</td>
+      <td>${fmt(d.dateCommerce)}</td>
+      <td>${d.dateClient ? fmt(d.dateClient) + '<br><span class="badge done">Remise ' + joursEcart(d) + ' j</span>' : "—"}</td>
+      <td>${d.estimation && d.estimation.montant ? (+d.estimation.montant).toLocaleString("fr-FR") + " €<br>" : ""}<span class="muted">Délai est. : ${(d.estimation && d.estimation.delaiSemaines ? d.estimation.delaiSemaines : (delaiEstimation(d) / 7))} sem.</span>${d.reserves ? '<br><span class="muted" title="' + esc(d.reserves) + '">⚠ ' + esc(d.reserves.slice(0, 28)) + (d.reserves.length > 28 ? "…" : "") + "</span>" : ""}</td>
+      <td><span class="badge ${s === 'late' ? 'late' : s === 'warn' ? 'warn' : s === 'done' ? 'done' : 'info'}">${statutLabel(s)}</span><br>
+        <span class="muted">Limite : ${fmt(dateLimite(d).toISOString().slice(0, 10))}</span><br>
+        <div class="bar-wrap progressbar" style="margin-top:4px"><div class="bar" style="width:${p.pct}%; background:${p.pct === 100 ? 'var(--ok)' : 'var(--orange)'}"></div></div></td>
+      <td><button class="btn small ghost" onclick="openForm('${d.id}')">✏ Modifier</button></td>
+    </tr>`;
+  }).join("");
+  document.getElementById("tbl").innerHTML = `<thead><tr>
+    <th>Réf. / Client</th><th>Type</th><th>Récep. demande / Docs</th><th>Sous-traitance</th><th>Remise commerce</th><th>Remise client</th><th>Estimation devis</th><th>Statut / Avancement</th><th></th>
+  </tr></thead><tbody>${rows || '<tr><td colspan="9" style="text-align:center; padding:24px" class="muted">Aucune demande — cliquez sur « + Nouvelle demande ».</td></tr>'}</tbody>`;
+}
+
+/* ===================== FORMULAIRE ===================== */
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function updateDocHint() {
+  const st = document.getElementById("f_docStatut").value;
+  const ta = document.getElementById("f_docManquants");
+  const show = st === "incomplet" || st === "manquant";
+  ta.parentElement.style.display = show ? "" : "none";
+  if (!show) ta.value = "";
+}
+function openForm(id) {
+  currentId = id || null;
+  const d = id ? demandes.find(x => x.id === id) : null;
+  document.getElementById("formTitle").textContent = d ? "Modifier — " + d.ref : "Nouvelle demande de prix";
+  document.getElementById("f_ref").value = d ? d.ref : "";
+  document.getElementById("f_client").value = d ? d.client : "";
+  document.getElementById("f_type").value = d ? d.type : "brut";
+  document.getElementById("f_dateReception").value = d ? d.dateReception : todayISO();
+  document.getElementById("f_dateDocs").value = d ? d.dateDocs : "";
+  document.getElementById("f_docStatut").value = d ? (d.docStatut || "non") : "non";
+  document.getElementById("f_docManquants").value = d ? (d.docManquants || "") : "";
+  document.getElementById("f_st").value = d ? d.sousTraitance : "non";
+  document.getElementById("f_dateEnvoiST").value = d ? d.dateEnvoiST : "";
+  document.getElementById("f_dateCommerce").value = d ? d.dateCommerce : "";
+  document.getElementById("f_dateClient").value = d ? d.dateClient : "";
+  document.getElementById("f_estMontant").value = d && d.estimation ? d.estimation.montant : "";
+  document.getElementById("f_estDelai").value = d && d.estimation ? d.estimation.delaiSemaines : "";
+  document.getElementById("f_reserves").value = d ? d.reserves : "";
+  document.getElementById("f_notes").value = d ? d.notes : "";
+  document.getElementById("btnDelete").style.display = d ? "" : "none";
+  document.getElementById("offresContainer").innerHTML = "";
+  if (d && d.offresST) d.offresST.forEach(o => addOffreRow(o));
+  toggleST();
+  updateDocHint();
+  document.getElementById("backdrop").classList.add("show");
+}
+function closeForm() { document.getElementById("backdrop").classList.remove("show"); }
+function toggleST() {
+  const on = document.getElementById("f_st").value === "oui";
+  document.getElementById("stBlock").style.display = on ? "" : "none";
+  if (on && !document.getElementById("offresContainer").children.length) { addOffreRow(); addOffreRow(); addOffreRow(); }
+}
+function addOffreRow(o) {
+  o = o || { fournisseur: "", dateReception: "", montant: "", remarque: "" };
+  const div = document.createElement("div");
+  div.className = "offre-row";
+  div.innerHTML = `
+    <div><label>Fournisseur ST</label><input class="o-f" value="${esc(o.fournisseur)}"></div>
+    <div><label>Date réception offre</label><input type="date" class="o-d" value="${esc(o.dateReception)}"></div>
+    <div><label>Montant (€)</label><input type="number" step="0.01" class="o-m" value="${esc(o.montant)}"></div>
+    <div><label>Remarque</label><input class="o-r" value="${esc(o.remarque)}"></div>
+    <button class="btn small danger" onclick="this.parentElement.remove()">✕</button>`;
+  document.getElementById("offresContainer").appendChild(div);
+}
+function saveForm() {
+  const ref = document.getElementById("f_ref").value.trim();
+  const client = document.getElementById("f_client").value.trim();
+  if (!ref || !client || !document.getElementById("f_dateReception").value) { alert("Référence, client et date de réception sont obligatoires."); return; }
+  const offres = [...document.getElementById("offresContainer").children].map(r => ({
+    fournisseur: r.querySelector(".o-f").value.trim(),
+    dateReception: r.querySelector(".o-d").value,
+    montant: r.querySelector(".o-m").value,
+    remarque: r.querySelector(".o-r").value.trim()
+  })).filter(o => o.fournisseur || o.dateReception);
+  const data = {
+    ref, client,
+    type: document.getElementById("f_type").value,
+    dateReception: document.getElementById("f_dateReception").value,
+    dateDocs: document.getElementById("f_dateDocs").value,
+    docStatut: document.getElementById("f_docStatut").value,
+    docManquants: document.getElementById("f_docManquants").value.trim(),
+    sousTraitance: document.getElementById("f_st").value,
+    dateEnvoiST: document.getElementById("f_dateEnvoiST").value,
+    offresST: offres,
+    dateCommerce: document.getElementById("f_dateCommerce").value,
+    dateClient: document.getElementById("f_dateClient").value,
+    estimation: { montant: document.getElementById("f_estMontant").value, delaiSemaines: document.getElementById("f_estDelai").value },
+    reserves: document.getElementById("f_reserves").value.trim(),
+    notes: document.getElementById("f_notes").value.trim()
+  };
+  if (currentId) { Object.assign(demandes.find(x => x.id === currentId), data); }
+  else { demandes.push(Object.assign({ id: uid() }, data)); }
+  persist(); closeForm(); renderList(); renderDash();
+}
+function deleteCurrent() {
+  if (!confirm("Supprimer définitivement cette demande ?")) return;
+  demandes = demandes.filter(x => x.id !== currentId);
+  persist(); closeForm(); renderList(); renderDash();
+}
+
+/* ===================== PARAMÈTRES / JSON ===================== */
+function renderSettings() {
+  document.getElementById("setBrut").value = settings.delaiBrut;
+  document.getElementById("setUsine").value = settings.delaiUsine;
+  document.getElementById("setEstBrut").value = settings.estBrut;
+  document.getElementById("setEstUsine").value = settings.estUsine;
+}
+function saveSettings() {
+  settings.delaiBrut = +document.getElementById("setBrut").value || DEFAULTS.delaiBrut;
+  settings.delaiUsine = +document.getElementById("setUsine").value || DEFAULTS.delaiUsine;
+  settings.estBrut = +document.getElementById("setEstBrut").value || DEFAULTS.estBrut;
+  settings.estUsine = +document.getElementById("setEstUsine").value || DEFAULTS.estUsine;
+  persist(); renderDash(); renderList(); alert("Paramètres enregistrés.");
+}
+function fullJSON() { return JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), settings, demandes }, null, 2); }
+function exportJSON() {
+  const txt = fullJSON();
+  try {
+    const blob = new Blob([txt], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "suivi-demandes-prix-" + todayISO() + ".json";
+    a.click(); URL.revokeObjectURL(a.href);
+  } catch (e) {
+    toggleJsonArea(true); document.getElementById("jsonArea").value = txt;
+    alert("Téléchargement indisponible dans ce contexte : copiez le JSON affiché dans l'onglet Paramètres.");
+  }
+}
+function importJSONFile(ev) {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!Array.isArray(d.demandes)) throw new Error("format");
+      if (!confirm("Remplacer les données actuelles (" + demandes.length + " demande(s)) par l'import (" + d.demandes.length + ") ?")) return;
+      settings = Object.assign({}, DEFAULTS, d.settings || {});
+      demandes = d.demandes;
+      persist(); renderDash(); renderList(); renderSettings();
+      alert("Import réussi : " + demandes.length + " demande(s).");
+    } catch (e) { alert("Fichier JSON invalide."); }
+  };
+  r.readAsText(f); ev.target.value = "";
+}
+function toggleJsonArea(forceShow) {
+  const ta = document.getElementById("jsonArea"), act = document.getElementById("jsonActions");
+  const show = forceShow || ta.style.display === "none";
+  ta.style.display = show ? "" : "none"; act.style.display = show ? "flex" : "none";
+  if (show) ta.value = fullJSON();
+}
+function applyJsonArea() {
+  try {
+    const d = JSON.parse(document.getElementById("jsonArea").value);
+    if (!Array.isArray(d.demandes)) throw new Error("format");
+    settings = Object.assign({}, DEFAULTS, d.settings || {});
+    demandes = d.demandes;
+    persist(); renderDash(); renderList(); renderSettings();
+    alert("Données chargées : " + demandes.length + " demande(s).");
+  } catch (e) { alert("JSON invalide."); }
+}
+
+load(); renderDash(); renderList();
+</script>
+</body>
+</html>
