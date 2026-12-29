@@ -5,7 +5,8 @@
 window.SEC=(function(){
 const LSK='fch_sec_v1',LOGK='fch_sec_log';
 const _gi=Storage.prototype.getItem,_si=Storage.prototype.setItem,_ri=Storage.prototype.removeItem;
-const rd=k=>{try{return JSON.parse(_gi.call(localStorage,k)||'null')}catch(e){return null}};
+const dec=(k,o)=>window.FCHCODEC&&FCHCODEC[k]?FCHCODEC[k].unpack(o):o;
+const rd=k=>{try{return dec(k,JSON.parse(_gi.call(localStorage,k)||'null'))}catch(e){return null}};
 const wr=(k,v)=>{try{_si.call(localStorage,k,JSON.stringify(v));return true}catch(e){return false}};
 
 /* ===== SHA-256 / HMAC / PBKDF2 en JavaScript pur (fonctionne aussi hors contexte sécurisé : file://, iPad) ===== */
@@ -138,7 +139,7 @@ function frameReload(id){const f=document.getElementById('if_'+id);if(f){try{f.s
 function revert(key,km){const n=(rbCount[key]=(rbCount[key]||[]).filter(t=>Date.now()-t<4000));n.push(Date.now());if(n.length>3)return;
  setTimeout(()=>{BYPASS=true;try{if(km.frame)frameReload(km.frame);else{const old=rd(key);if(old!==null)MODS[km.mod].set(old)}}catch(e){}BYPASS=false;try{show(active)}catch(e){}},30)}
 let lastToast=0;const note=m=>{if(Date.now()-lastToast>1500){lastToast=Date.now();try{toast(m)}catch(e){}}};
-function guard(key,val){if(!SEC.user||BYPASS)return true;const km=KEYMAP[key];if(!km)return true;let nv;try{nv=JSON.parse(val)}catch(e){return true}
+function guard(key,val){if(!SEC.user||BYPASS)return true;const km=KEYMAP[key];if(!km)return true;let nv;try{nv=dec(key,JSON.parse(val))}catch(e){return true}
  const old=rd(key),ch=[];if(old===null){if(can(km.main,'C'))return true;ch.push(['c','(nouveau)'])}else diff(old,nv,'',ch);if(!ch.length)return true;
  const bad=[],role=SEC.user.role;
  for(const [t,p] of ch){const g=km.g(p),has=((S.matrix[role]||{})[g]||'')+(role==='admin'?'CUD':'');if(has.includes(t.toUpperCase()))continue;if(old!==null&&isOwn(key,p))continue;bad.push([t,p,g])}

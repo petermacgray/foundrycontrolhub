@@ -7,8 +7,8 @@
 import re,base64,glob,os,json
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(R)
-d={os.path.basename(f)[:-5]:base64.b64encode(open(f,'rb').read()).decode() for f in sorted(glob.glob('modules-src/*.html'))}
-open('js/05-modsrc.js','w').write('/* GÉNÉRÉ par tools/build.py depuis modules-src/ — ne pas éditer */\nconst MODSRC='+json.dumps(d)+';\n')
+d={os.path.basename(f)[:-5]:open(f,encoding='utf-8').read() for f in sorted(glob.glob('modules-src/*.html'))}
+open('js/05-modsrc.js','w',encoding='utf-8').write('/* GÉNÉRÉ par tools/build.py depuis modules-src/ — ne pas éditer */\nconst MODSRC='+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+';\n')
 import gzip
 pj={}
 for k,f in (('main','vendor/pdfjs/pdf.min.mjs'),('worker','vendor/pdfjs/pdf.worker.min.mjs')):
@@ -37,3 +37,19 @@ D=D.replace("<script>\n/* ---------- 99. Sécurité — cœur","<script>\n"+p+"\
 D=D.replace('<title>','<title>DÉMO — ',1)
 open('dist/FonderieControlHub_DEMO.html','w').write(D)
 print('OK demo',len(D)//1024,'Ko')
+
+# --- Compression : les fichiers livrés sont auto-décompressants (gzip + DecompressionStream) ; version « _brut » en secours
+def wrap(html):
+    csp=re.search(r'<meta http-equiv="Content-Security-Policy"[^>]*>',html);vp=re.search(r'<meta name="viewport"[^>]*>',html)
+    z=base64.b64encode(gzip.compress(html.encode('utf-8'),9)).decode()
+    return ('<!doctype html><html lang="fr"><head><meta charset="utf-8">'+(vp.group(0) if vp else '')+(csp.group(0) if csp else '')+'<title>Fonderie Control Hub</title></head>'
+     '<body style="background:#0f1419;color:#9fb0c0;font:15px system-ui,sans-serif;padding:24px">Chargement…<script>\n'
+     '(async()=>{try{const b=atob("'+z+'"),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);'
+     'const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();document.open();document.write(t);document.close()}'
+     'catch(e){document.body.textContent="Navigateur trop ancien pour ce fichier compressé : utilisez FonderieControlHub_brut.html ("+e.message+")"}})()\n'
+     '</script></body></html>')
+for n in ('FonderieControlHub','FonderieControlHub_DEMO'):
+    h=open('dist/%s.html'%n,encoding='utf-8').read()
+    open('dist/%s_brut.html'%n,'w',encoding='utf-8').write(h)
+    w=wrap(h);open('dist/%s.html'%n,'w',encoding='utf-8').write(w)
+    print('COMPRESSÉ',n,len(h)//1024,'Ko ->',len(w)//1024,'Ko')

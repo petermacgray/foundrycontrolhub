@@ -8,7 +8,7 @@
 <script>try{var t=localStorage.getItem("fch_theme")||"light",a=localStorage.getItem("fch_accent");document.documentElement.setAttribute("data-theme",t);if(a)document.documentElement.style.setProperty("--accent",a)}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <style>html:not([data-auth]) body>*:not(#seclock):not(#toast){display:none!important}</style>
 </head><body>
-<header><button id="burger" aria-label="Menu" aria-expanded="false" onclick="rwdNav()">☰</button><div class="brand"><div class="logo">FC</div><div><h1>Fonderie Control Hub</h1><small>V2 • build 28/12 11h • Qualité process • IATF 16949 • Core Tools • Atelier</small></div></div>
+<header><button id="burger" aria-label="Menu" aria-expanded="false" onclick="rwdNav()">☰</button><div class="brand"><div class="logo">FC</div><div><h1>Fonderie Control Hub</h1><small>V2 • build 28/12 22h • Qualité process • IATF 16949 • Core Tools • Atelier</small></div></div>
 <div class="actions"><button onclick="saveLocal()">💾 Enregistrer</button><button onclick="exportAll()">⬇ Export global JSON</button><label class="filebtn">⬆ Import JSON<input type="file" accept=".json,application/json" onchange="importAnyEv(event)"></label><button onclick="window.print()">🖨 Imprimer</button><button id="devsw" onclick="rwdCycle()" title="Forcer un affichage (Auto / iPhone / iPad mini / PC)">🖥 Auto</button></div></header><div id="scrim" onclick="rwdNav(false)"></div>
 <div class="shell"><aside><div class="navlabel">Navigation qualité</div><nav class="nav" id="nav"></nav><div style="margin:20px 10px;color:#72859b;font-size:11px">Stockage local automatique<br>JSON portable • hors ligne</div></aside>
 <main><div id="bkbar" class="bkbar hidden"></div><div id="dashboard"></div><div class="topline"><div><h2 id="viewtitle">Dashboard</h2><p id="viewdesc">Vue synthétique des documents qualité et données process.</p></div><span class="badge" id="countbadge">Données locales</span></div><section class="workspace"><div class="toolbar" id="toolbar"><input id="filter" class="search" placeholder="Rechercher dans les lignes…" oninput="clearTimeout(window._d);window._d=setTimeout(()=>{LP.page=0;renderRows()},200)"><button class="primary" onclick="addRow()">＋ Ajouter une ligne</button><button onclick="exportXlsx('active')">⬇ Excel</button><span class="hint">Cliquez une ligne pour l’ouvrir et la modifier</span></div><div class="tablewrap" id="tablewrap"></div></section><div id="drawer" class="drawer hidden"></div><div id="modview" class="hidden"></div><div id="modhost" class="hidden"></div><div class="foot">Les fréquences et critères sont des propositions à valider avec les exigences client, la PFMEA, les capabilités, MSA et les responsables process. Autosauvegarde dans ce navigateur.</div></main></div><div class="toast" id="toast"></div>
@@ -48,6 +48,7 @@
 <script src="js/97-prodfix.js"></script>
 <script src="js/97-vrs-registre.js"></script>
 <script src="js/97-essais-meca.js"></script>
+<script src="js/97-essais-liens.js"></script>
 <script src="js/98-aide.js"></script>
 <script src="js/99-donnees.js"></script>
 <script src="js/99-jsonbin.js"></script>

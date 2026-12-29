@@ -10,7 +10,7 @@ const EMDB={open(){return new Promise((res,rej)=>{try{const q=indexedDB.open('fc
  async set(v){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('s','readwrite');t.objectStore('s').put(v,'D');t.oncomplete=res;t.onerror=()=>rej(t.error)})}};
 const emPersist=()=>{_emS={};return EMDB.set({rows:EM.rows,upd:EM.upd}).catch(e=>alert('Enregistrement des essais impossible : '+(e&&e.message||e)))};
 let _emS={};
-EMDB.get().then(d=>{if(d&&Array.isArray(d.rows)){EM.rows=d.rows;EM.upd=d.upd||''}EM.ready=true;_emS={};try{if(active==='emec')emRender();else if(active==='dashboard')show('dashboard')}catch(e){}});
+EMDB.get().then(d=>{if(d&&Array.isArray(d.rows)){EM.rows=d.rows;EM.upd=d.upd||''}EM.ready=true;_emS={};try{if(active==='emec'||active==='tt')emRender();else if(active==='dashboard')show('dashboard')}catch(e){}});
 MODS.emec={n:'Essais mécaniques (essais, exigences, réglages)',get:()=>({cfg:EMC,rows:EM.rows,upd:EM.upd}),set:d=>{if(!d||typeof d!=='object')throw new Error('Format essais mécaniques invalide');EMC=Object.assign(EMDEF(),d.cfg||{});emSaveCfg();if(Array.isArray(d.rows)){EM.rows=d.rows;EM.upd=d.upd||'';EM.ready=true;emPersist()}},reset:()=>{EMC=EMDEF();emSaveCfg();EM.rows=[];EM.upd='';_emS={};EMDB.set({rows:[],upd:''}).catch(()=>{})}};
 NEWV.emec=['Essais mécaniques — bilan et SPC','Importez le classeur des essais (Rm, Re, A %, Z %, Kv) : bilan mensuel et annuel de conformité par nuance, client et état, cartes de contrôle (SPC) par nuance, liste des non-conformités.'];
 VIEWS.emec=()=>emRender();
@@ -43,10 +43,10 @@ async function emImpFile(inp){const f=inp.files[0];if(!f)return;inp.value='';con
  EM.rows.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);EM.upd=new Date().toISOString();await emPersist();
  alert(`Essais mécaniques importés : ${add} essai(s) ${rep?'(données remplacées)':'ajouté(s)'}${dup?', '+dup+' déjà présent(s)':''}.${P.st.fix?'\n⚠ '+P.st.fix+' date(s) à l’année erronée (ex. 2006) corrigée(s) en +20 ans.':''}${P.st.bad?'\n'+P.st.bad+' ligne(s) ignorée(s) (date invalide).':''}\nTotal : ${EM.rows.length} essais.`);emRender()}
 /* ---- état ---- */
-const EMT0=[['bil','📊 Bilan mensuel / annuel'],['spc','📈 SPC par nuance'],['liste','📋 Essais'],['imp','⬆ Import / export']];
+const EMT0=[['bil','📊 Bilan mensuel / annuel'],['spc','📈 SPC par nuance'],['chim','🧬 Chimie ↔ essais'],['tth','🔥 TTH et interactions'],['liste','📋 Essais'],['imp','⬆ Import / export']];
 let EMT='bil',EMPD={t:'m',m:todayS().slice(0,7),y:+todayS().slice(0,4)},EMS={ni:'',et:'',bp:'',tk:'',qad:'',prop:'rm',n:80},EMQ='';
-function emRender(){const mv=$$('modview');if(!mv)return;const body=!EM.ready?'<div class="empty">Chargement des essais…</div>':EMT==='spc'?emSpc():EMT==='liste'?emListe():EMT==='imp'?emImp():emBil();
- mv.innerHTML=`<div class="v2panel"><div class="xtabs toolbar noprint">${EMT0.map(([k,l])=>`<button class="${EMT===k?'on primary':''}" onclick="EMT='${k}';emRender()">${l}</button>`).join('')}</div>${body}</div>`}
+function emRender(){const mv=$$('modview');if(!mv)return;const body=!EM.ready?'<div class="empty">Chargement des essais…</div>':EMT==='spc'?emSpc():EMT==='chim'?emChimTab():EMT==='tth'?emTth():EMT==='liste'?emListe():EMT==='imp'?emImp():emBil();
+ mv.innerHTML=`<div class="v2panel">${active==='tt'?ttBar():''}<div class="xtabs toolbar noprint">${EMT0.map(([k,l])=>`<button class="${EMT===k?'on primary':''}" onclick="EMT='${k}';emRender()">${l}</button>`).join('')}</div>${body}</div>`}
 const emRowsP=()=>{const t=EMPD.t==='a'?String(EMPD.y):EMPD.m;return EM.rows.filter(r=>emIn(r,t))};
 function emGrp(L,f){const m={};L.forEach(r=>{const k=f(r)||'—';(m[k]=m[k]||[]).push(r)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)}
 const emAvg=(L,k)=>{const v=L.map(r=>r[k]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};

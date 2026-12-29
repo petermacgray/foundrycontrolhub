@@ -25,7 +25,7 @@ menu.push(['dashboard','Dashboard','▦'],['maj','Mises à jour (tous les import
  ['01_PROCESS_FLOW','Process Flow','⇢'],['02_CONTROL_PLAN','Control Plan','✓'],['ilfc','ILFC par produit','▣'],['03_PFMEA','PFMEA','⚠'],['relations','Relations dynamiques','↔'],['coh','Contrôle de cohérence','✔'],
  ['04_DEFECT_MATRIX','Defect Matrix','◈'],['05_REACTION_PLAN','Reaction Plan','↯'],
  ['fusion','Fusion / coulée','🔥'],['para','Suivi du parachèvement','🛠'],['ctlq','Suivi du contrôle qualité','🔬'],
- ['10_MSA_SPC','MSA / SPC','⌁'],['spc','SPC sablerie / noyautage','📈'],['fspc','SPC fusion (chimie, températures, charges)','📉'],['spth','SPC traitement thermique','🌡'],['tt','SPC caractéristiques mécaniques','⚙'],['emec','Essais mécaniques (import, bilan, SPC par nuance)','🧪'],['dim','SPC dimensionnel','📐'],['mtrep','SPC contrôle','🎯'],
+ ['10_MSA_SPC','MSA / SPC','⌁'],['spc','SPC sablerie / noyautage','📈'],['fspc','SPC fusion (chimie, températures, charges)','📉'],['spth','SPC traitement thermique','🌡'],['tt','SPC mécaniques (essais importés + séries)','⚙'],['emec','Essais mécaniques (import, bilan, SPC par nuance)','🧪'],['dim','SPC dimensionnel','📐'],['mtrep','SPC contrôle','🎯'],
  ['fiches','Fiches de contrôle','📋'],['atelier','Affichage atelier (SQCDP)','📺'],['rev','Révisions figées','📌'],['cal','Échéances','📅'],['history','Historique révisions','◷'],['data','Données & confidentialité','🔒']);
 buildNav=function(){let h='';menu.forEach(([id,label,ico])=>{if(NAVGRP[id])h+=`<div class="navgrp">${NAVGRP[id]}</div>`;
  h+=`<button class="${active===id?'active':''}" title="${label}" onclick="show('${id}')"><span class="ni">${ico}</span><span class="nl">${label}</span></button>`});$$('nav').innerHTML=h};

@@ -6,8 +6,7 @@ const MELT={
 MODS.comp={n:'Habilitations / polycompétence (niveaux 1 à 4 par opérateur et poste)',get:()=>{try{return JSON.parse(localStorage.getItem('fch_comp_v1')||'null')||{lv:{},log:[]}}catch(e){return{lv:{},log:[]}}},set:d=>{if(!d||typeof d.lv!=='object')throw new Error('Format habilitations invalide');localStorage.setItem('fch_comp_v1',JSON.stringify(d))},reset:()=>{localStorage.removeItem('fch_comp_v1')}};
 Object.keys(MELT).forEach(k=>{FRAMES.push(k);NEWV[k]=[MELT[k].title,'MeltAnalytics intégré — données stockées localement (IndexedDB), partagées entre Rebut, Avancement OF et Temps. Import Excel / CSV depuis l’écran.']});
 {const s0=srcOf;srcOf=function(k){if(!MELT[k])return s0(k);
- const b=atob(MODSRC.meltanalytics),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
- let h=new TextDecoder().decode(u);const acc=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#d9531e';
+ let h=MODSRC.meltanalytics;const acc=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#d9531e';
  const cfg='<script>window.MA='+JSON.stringify({key:k,title:MELT[k].title,tabs:MELT[k].tabs,light:THM.get()==='light',accent:acc})+'<\/script>';
  return h.replace(/<head[^>]*>/i,m=>m+cfg)}}
 {const s=show;show=function(id){s(id);if(MELT[id]){const b=document.getElementById('countbadge');if(b)b.textContent='Données locales partagées'}}}

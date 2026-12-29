@@ -120,3 +120,10 @@ tools/melt_prod.js (publie fch_melt_prod depuis Melt : agrégats mois/jour par o
 ## Mode local sans mot de passe (build 28/12 11h)
 - `cfg.nopw` (défaut vrai) dans `js/99-securite.js` : licence virtuelle, `login()` sans PIN, 5 profils créés au premier lancement (`seedProfiles`). Écran « Qui utilise le site ? » (`SECUI.pickP`). Réglage réversible dans Droits par rôle (demande alors un PIN administrateur et une clé). Les droits par rôle, le journal et les gardes d'écriture sont inchangés.
 - Tests : les en-têtes de test cliquent `.sprof[data-role="admin"]`.
+
+## Essais ↔ chimie ↔ TTH (build 28/12 18h)
+- `js/97-essais-liens.js` : liaison essai → fiche de coulée (`emFiche`, repère + QAD + date) → analyse finale (`emChim`), onglets « Chimie ↔ essais » et « TTH et interactions » de `97-essais-meca.js`, courbes de four stockées dans IndexedDB `fch_emec` (clé `T`, exportées avec le module `emec`), vue `tt` mutualisée avec les essais.
+
+## Optimisation (build 28/12 22h)
+- `tools/build.py` : sources des modules intégrés stockées en texte (plus en base64) ; les fichiers livrés sont **auto-décompressants** (gzip + `DecompressionStream`, ≈ −49 % : 2,9 → 1,5 Mo). Variante non compressée de secours : `dist/*_brut.html` (navigateur ancien).
+- Audits VRS stockés au format compact `v2` (dictionnaire secteur / poste / auditeur, date en jours) : −49 % dans localStorage, sans perte, relecture transparente des anciennes données (`VRZ` dans `js/96-vrs.js`, `FCHCODEC` pour le garde-fou de droits).
